@@ -30,6 +30,7 @@
 }
 
 .mainpage-button:hover{
+    background-color: #2781ff;
     border: yellow solid;
     transform: scale(1.1);
     box-shadow: 1vh 0.5vw black;

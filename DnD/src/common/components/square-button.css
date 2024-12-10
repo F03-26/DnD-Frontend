@@ -1,0 +1,34 @@
+.square-button{
+    background-color: #020051;
+    border: white solid;
+    border-radius: 5vh;
+    border-width: 2px;
+    outline: none;
+}
+
+.square-button:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    transform: scale(1.1);
+    box-shadow: 1vh 0.5vw black;
+}
+
+.square-button-img{
+    height: 12vh;
+    width: auto;
+}
+
+.square-button-name{
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 2vh;
+}
+
+.square-button-selected{
+    background-color: #2781ff;
+    border: yellow solid;
+    border-radius: 5vh;
+    transform: scale(1.1);
+    box-shadow: 1vh 0.5vw black;
+    border-width: 2px;
+    outline: none;
+}

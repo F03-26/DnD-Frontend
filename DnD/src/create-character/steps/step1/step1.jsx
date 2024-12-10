@@ -1,0 +1,74 @@
+import SquareButton from "../../../common/components/square-button";
+import BarbarianIcon from "../../../assets/classes-icons/barbarian-icon.png"
+import BardIcon from "../../../assets/classes-icons/bard-icon.png"
+import ClericIcon from "../../../assets/classes-icons/cleric-icon.png"
+import DruidIcon from "../../../assets/classes-icons/druid-icon.png"
+import FighterIcon from "../../../assets/classes-icons/fighter-icon.png"
+import MonkIcon from "../../../assets/classes-icons/monk-icon.png"
+import PaladinIcon from "../../../assets/classes-icons/paladin-icon.png"
+import RangerIcon from "../../../assets/classes-icons/ranger-icon.png"
+import RogueIcon from "../../../assets/classes-icons/rogue-icon.png"
+import SorcererIcon from "../../../assets/classes-icons/sorcerer-icon.png"
+import WarlockIcon from "../../../assets/classes-icons/warlock-icon.png"
+import WizardIcon from "../../../assets/classes-icons/wizard-icon.png"
+import { useEffect, useState } from "react";
+import Step1Panel from "./step1-panel";
+
+function Step1({character, setCharacter}){
+
+    const [class_, setClass] = useState(character.class);
+    const [overlay, setOverlay] = useState(false);
+
+    const icon_dict = {
+        "Guerrero": FighterIcon,
+        "Pícaro": RogueIcon,
+        "Mago": WizardIcon,
+        "Clérigo": ClericIcon,
+        "Bárbaro": BarbarianIcon,
+        "Explorador": RangerIcon,
+        "Hechicero": SorcererIcon,
+        "Monje": MonkIcon,
+        "Paladín": PaladinIcon,
+        "Druida": DruidIcon,
+        "Brujo": WarlockIcon,
+        "Bardo": BardIcon
+    }
+
+    function changeClass(c){
+        setClass(c);
+        setOverlay(true);
+        console.log(c);     
+    }
+
+    function changeCharClass(){
+        let char = {...character, class: class_};
+        setCharacter(char);
+    }
+
+
+    return(
+        <>
+        <Step1Panel overlay={overlay} setOverlay={setOverlay} title={class_} icon={icon_dict[class_]} />
+
+        <div className="step1-grid">
+            <SquareButton title={"Guerrero"} img={FighterIcon} selected={class_ === "Guerrero"} action={changeClass} />
+            <SquareButton title={"Pícaro"} img={RogueIcon} selected={class_ === "Pícaro"} action={changeClass} />
+            <SquareButton title={"Mago"} img={WizardIcon} selected={class_ === "Mago"} action={changeClass} />
+            <SquareButton title={"Clérigo"} img={ClericIcon} selected={class_ === "Clérigo"} action={changeClass} />
+
+            <SquareButton title={"Bárbaro"} img={BarbarianIcon} selected={class_ === "Bárbaro"} action={changeClass} />
+            <SquareButton title={"Explorador"} img={RangerIcon} selected={class_ === "Explorador"} action={changeClass} />
+            <SquareButton title={"Hechicero"} img={SorcererIcon} selected={class_ === "Hechicero"} action={changeClass} />
+            <SquareButton title={"Monje"} img={MonkIcon} selected={class_ === "Monje"} action={changeClass} />
+
+            <SquareButton title={"Paladín"} img={PaladinIcon} selected={class_ === "Paladín"} action={changeClass} />
+            <SquareButton title={"Druida"} img={DruidIcon} selected={class_ === "Druida"} action={changeClass} />
+            <SquareButton title={"Brujo"} img={WarlockIcon} selected={class_ === "Brujo"} action={changeClass} />
+            <SquareButton title={"Bardo"} img={BardIcon} selected={class_ === "Bardo"} action={changeClass} /> 
+        </div>
+        <br></br><br></br>
+        </>
+    )
+}
+
+export default Step1;
