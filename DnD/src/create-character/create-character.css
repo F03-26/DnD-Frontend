@@ -14,7 +14,8 @@
     border: white solid;
     border-radius: 2vh;
     width: 50vw;
-    height: 75vh;
+    height: 90vh;
+    overflow-y: auto;
 }
 
 .step1-panel-header{
@@ -42,3 +43,73 @@
     border-bottom: white solid;
 }
 
+.step1-panel-primaryAbilities-title{
+    font-size: 5vh;
+}
+
+.step1-panel-primaryAbilities{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1vw;
+
+    padding-bottom: 3vh;
+    margin: 3vh;
+    border-bottom: white solid;
+}
+
+.step1-panel-accept{
+    background-color: #2eb000;
+    border-radius: 3vh;
+    border: white solid;
+    cursor: pointer;
+    
+    height: 8vh;
+    width: 10vw;
+
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 3vh;
+}
+
+.step1-panel-accept:hover{
+    border: yellow solid;
+    background-color: #44ff00;
+    transform: scale(1.1);
+}
+
+.step1-panel-cancel{
+    background-color: #ad0000;
+    border-radius: 3vh;
+    border: white solid;
+    cursor: pointer;
+    
+    height: 8vh;
+    width: 10vw;
+
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 3vh;
+}
+
+.step1-panel-cancel:hover{
+    border: yellow solid;
+    background-color: #ff0000;
+    transform: scale(1.1);
+}
+
+.step1-panel-skilllist{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: justify;
+
+    margin-left: 2vw;
+    border-bottom: white solid;
+}
+
+.step1-panel-primaryAbilities-subtitle{
+    font-size: 4vh;
+}
+
+.step1-panel-list{
+    font-size: 3vh;
+}

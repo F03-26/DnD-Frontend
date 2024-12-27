@@ -12,12 +12,29 @@ import SorcererIcon from "../../../assets/classes-icons/sorcerer-icon.png"
 import WarlockIcon from "../../../assets/classes-icons/warlock-icon.png"
 import WizardIcon from "../../../assets/classes-icons/wizard-icon.png"
 import { useEffect, useState } from "react";
+import axios from "axios";
 import Step1Panel from "./step1-panel";
 
 function Step1({character, setCharacter}){
 
     const [class_, setClass] = useState(character.class);
     const [overlay, setOverlay] = useState(false);
+
+    const [classesInfo, setClassesInfo] = useState([]);
+
+    useEffect(() => {
+        const fetchClasses = async() => {
+            try {
+                const response = await axios.get(`http://localhost:3000/classes/`);
+                setClassesInfo(response.data);
+                console.log(`Classes: ${response.data}`);
+            }
+            catch(error){
+                console.log(`Error: ${error.message}`);
+            }
+        }
+        fetchClasses();
+    }, [])
 
     const icon_dict = {
         "Guerrero": FighterIcon,
@@ -34,6 +51,21 @@ function Step1({character, setCharacter}){
         "Bardo": BardIcon
     }
 
+    const class_dict = {
+        "Guerrero": 0,
+        "Pícaro": 1,
+        "Mago": 2,
+        "Clérigo": 3,
+        "Bárbaro": 4,
+        "Explorador": 5,
+        "Hechicero": 6,
+        "Monje": 7,
+        "Paladín": 8,
+        "Druida": 9,
+        "Brujo": 10,
+        "Bardo": 11
+    }
+
     function changeClass(c){
         setClass(c);
         setOverlay(true);
@@ -48,7 +80,8 @@ function Step1({character, setCharacter}){
 
     return(
         <>
-        <Step1Panel overlay={overlay} setOverlay={setOverlay} title={class_} icon={icon_dict[class_]} />
+        {overlay && <Step1Panel setOverlay={setOverlay} title={class_} icon={icon_dict[class_]} info={classesInfo[class_dict[class_]]}/>}
+        
 
         <div className="step1-grid">
             <SquareButton title={"Guerrero"} img={FighterIcon} selected={class_ === "Guerrero"} action={changeClass} />

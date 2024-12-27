@@ -1,0 +1,23 @@
+.small-display-box{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5vw;
+    
+    height: 8vh;
+    width: 15vw;
+
+    background-color: #2781ff;
+    border: white solid;
+    border-width: 2px;
+    border-radius: 2vh;
+}
+
+.small-display-icon{
+    height: 5vh;
+    width: auto;
+}
+
+.small-display-name{
+    font-size: 3vh;
+}
