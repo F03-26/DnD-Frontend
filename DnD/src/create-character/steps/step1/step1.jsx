@@ -15,7 +15,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import Step1Panel from "./step1-panel";
 
-function Step1({character, setCharacter}){
+function Step1({character, setCharacter, setStep}){
 
     const [class_, setClass] = useState(character.class);
     const [overlay, setOverlay] = useState(false);
@@ -27,7 +27,6 @@ function Step1({character, setCharacter}){
             try {
                 const response = await axios.get(`http://localhost:3000/classes/`);
                 setClassesInfo(response.data);
-                console.log(`Classes: ${response.data}`);
             }
             catch(error){
                 console.log(`Error: ${error.message}`);
@@ -69,7 +68,7 @@ function Step1({character, setCharacter}){
     function changeClass(c){
         setClass(c);
         setOverlay(true);
-        console.log(c);     
+        console.log(classesInfo);     
     }
 
     function changeCharClass(){
@@ -77,11 +76,14 @@ function Step1({character, setCharacter}){
         setCharacter(char);
     }
 
-
     return(
         <>
-        {overlay && <Step1Panel setOverlay={setOverlay} title={class_} icon={icon_dict[class_]} info={classesInfo[class_dict[class_]]}/>}
+        {overlay && <Step1Panel setOverlay={setOverlay} title={class_} icon={icon_dict[class_]} info={classesInfo[class_dict[class_]]} setStep={setStep}/>}
         
+        <span className="mainpage-title">Crear Personaje</span>
+        <br></br>
+        <span className="mainpage-subtitle">Paso 1: Escoge una clase</span>
+        <br></br><br></br>
 
         <div className="step1-grid">
             <SquareButton title={"Guerrero"} img={FighterIcon} selected={class_ === "Guerrero"} action={changeClass} />
@@ -99,7 +101,6 @@ function Step1({character, setCharacter}){
             <SquareButton title={"Brujo"} img={WarlockIcon} selected={class_ === "Brujo"} action={changeClass} />
             <SquareButton title={"Bardo"} img={BardIcon} selected={class_ === "Bardo"} action={changeClass} /> 
         </div>
-        <br></br><br></br>
         </>
     )
 }

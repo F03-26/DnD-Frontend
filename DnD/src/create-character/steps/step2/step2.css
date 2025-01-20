@@ -1,0 +1,62 @@
+.step2{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 5vh;
+}
+
+.step2-ability-box{
+    background-color: #020051;
+    border: white solid;
+    border-radius: 2vh;
+    width: 50vw;
+    min-height: 90vh;
+
+    text-align: start;
+}
+
+.step2-title{
+    font-size: 5vh;
+    margin-left: 2vw;
+}
+
+.step2-buttons{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+}
+
+.step2-background-button{
+    background-color: #2781ff;
+    border: white solid;
+    border-radius: 2vh;
+    text-align: start;
+    font-size: 2.5vh;
+    cursor: pointer;
+
+    width: 45vw;
+    height: 8vh;
+}
+
+.step2-background-button:hover{
+    border: yellow solid;
+    transform: scale(1.05);
+}
+
+.step2-panel{
+    background-color: #020051;
+    border: white solid;
+    border-radius: 2vh;
+    width: 50vw;
+    height: 90vh;
+    overflow-y: auto;
+}
+
+.step2-info-grid{
+    display: grid;
+    grid-template-columns: auto auto auto;
+    column-gap: 1vw;
+    row-gap: 1vw;
+}

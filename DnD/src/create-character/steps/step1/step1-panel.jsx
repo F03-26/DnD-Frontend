@@ -22,8 +22,10 @@ import lightArmorIcon from "../../../assets/armor-icons/light-armor-icon.png";
 import mediumArmorIcon from "../../../assets/armor-icons/medium-armor-icon.png";
 import heavyArmorIcon from "../../../assets/armor-icons/heavy-armor-icon.png";
 import shieldIcon from "../../../assets/armor-icons/shield-icon.png";
+import InformationBox from "../../../common/components/information-box";
+import BigInformationBox from "../../../common/components/big-information-box";
 
-function Step1Panel({setOverlay, title, icon, info}){
+function Step1Panel({setOverlay, title, icon, info, setStep}){
 
     const [primaryAbilities, setPrimaryAbilities] = useState([1, null]);
     const [savingDice, setSavingDice] = useState([1, 2]);
@@ -31,8 +33,11 @@ function Step1Panel({setOverlay, title, icon, info}){
     const [weaponProfs, setWeaponProfs] = useState([info.weapon_profs]);
     const [armorProfs, setArmorProfs] = useState([info.armor_train]);
     const [toolProfs, setToolProfs] = useState([{tool: info.tool_profs}]);
+    const [startEquip, setStartEquip] = useState([[],[]]);
 
     const [selectedAbilities, setSelectedAbilities] = useState([]);
+    const [selectedTools, setSelectedTools] = useState([[],[]]);
+    const [selectedStartEquip, setSelectedStartEquip] = useState(3);
 
     useEffect(() => {
 
@@ -64,6 +69,17 @@ function Step1Panel({setOverlay, title, icon, info}){
             }
         }
 
+        const fetchSkillProfs = async() => {
+            try{
+                const response = await axios.get(`http://localhost:3000/classes/abilities/${info.id}`);
+                const skillArray = response.data[0]["Abilities"];
+                setSkillProfs(skillArray);
+            }
+            catch(error){
+                console.log(`Error: ${error.message}`);
+            }
+        }
+
         const fetchToolProfs = async(type, prompt) => {
             try{
                 const response = await axios.get(`http://localhost:3000/tools/${type}/${prompt}`);
@@ -72,11 +88,6 @@ function Step1Panel({setOverlay, title, icon, info}){
             catch(error){
                 console.log(`Error: ${error.message}`);
             }
-        }
-
-        function separateSkillProfs(){
-            const skillArray = info.skill_profs.split(',');
-            setSkillProfs(skillArray);
         }
 
         function separateWeaponProfs(){
@@ -124,8 +135,89 @@ function Step1Panel({setOverlay, title, icon, info}){
             }
         }
 
+        function handleStartEquip(){
+            
+            let equipment = info.start_equip.split(';');
+            console.log([equipment[0].split(','), equipment[1].split(',')]);
+            setStartEquip([equipment[0].split(','), equipment[1].split(',')]);
+            
+        }
+
+        const fetchStartEquip = async() => {
+            let equipArray1 = []
+            let equipArray2 = []
+
+            try{
+                const response = await axios.get(`http://localhost:3000/classesarmor/${info.id}`);
+                
+                for(let i = 0; i < response.data.length; i++){
+                    if(response.data[i].option === 1){
+                        equipArray1.push(response.data[i]);
+                    }
+                    else if(response.data[i].option === 2){
+                        equipArray2.push(response.data[i]);
+                    }
+                }
+            }
+            catch(error){
+                console.log(`Error: ${error.message}`);
+            }
+
+            try{
+                const response = await axios.get(`http://localhost:3000/classesweapons/${info.id}`);
+                
+                for(let i = 0; i < response.data.length; i++){
+                    if(response.data[i].option === 1){
+                        equipArray1.push(response.data[i]);
+                    }
+                    else if(response.data[i].option === 2){
+                        equipArray2.push(response.data[i]);
+                    }
+                }
+            }
+            catch(error){
+                console.log(`Error: ${error.message}`);
+            }
+
+            try{
+                const response = await axios.get(`http://localhost:3000/classesgear/${info.id}`);
+                
+                for(let i = 0; i < response.data.length; i++){
+                    if(response.data[i].option === 1){
+                        equipArray1.push(response.data[i]);
+                    }
+                    else if(response.data[i].option === 2){
+                        equipArray2.push(response.data[i]);
+                    }
+                }
+            }
+            catch(error){
+                console.log(`Error: ${error.message}`);
+            }
+
+            try{
+                const response = await axios.get(`http://localhost:3000/classescoins/${info.id}`);
+                
+                for(let i = 0; i < response.data.length; i++){
+                    if(response.data[i].option === 1){
+                        equipArray1.push(response.data[i]);
+                    }
+                    else if(response.data[i].option === 2){
+                        equipArray2.push(response.data[i]);
+                    }
+                }
+            }
+            catch(error){
+                console.log(`Error: ${error.message}`);
+            }
+
+            setStartEquip([equipArray1, equipArray2])
+        }
+
         handleToolProfs();
-        separateSkillProfs();
+        //handleStartEquip();
+        fetchStartEquip();
+        fetchSkillProfs();
         separateWeaponProfs();
         separateArmorProfs();
         fetchPrimaryAbilities();
@@ -154,7 +246,7 @@ function Step1Panel({setOverlay, title, icon, info}){
             if(prevSelected.includes(item)){
                 return prevSelected.filter((i) => i !== item);
             }
-            else if(prevSelected.length < skillProfs[0]){
+            else if(prevSelected.length < parseInt(info.skill_profs.split(',')[0])){
                 return [...prevSelected, item];
             }
             else{
@@ -163,13 +255,41 @@ function Step1Panel({setOverlay, title, icon, info}){
         });
     };
 
+    function handleChangeToolCheckbox(item){
+        setSelectedTools((prevSelected) => {
+            if(prevSelected.includes(item)){
+                return prevSelected.filter((i) => i != item);
+            }
+            else if(prevSelected.length < parseInt(toolProfs[0].options)){
+                return [...prevSelected, item];
+            }
+            else{
+                return prevSelected;
+            }
+        })
+    }
+
     function checkAbilityCheckbox(item){
         
         return selectedAbilities.includes(item)
     }
 
     function log(){
-        console.log(toolProfs);
+        console.log(startEquip);
+    }
+
+    function changeSelectedEquip(selection){
+        if(selectedStartEquip === selection){
+            setSelectedStartEquip(3);
+        }
+        else{
+            setSelectedStartEquip(selection);
+        }
+    }
+
+    function Accept(){
+        setOverlay(false);
+        setStep(2);
     }
 
     return(
@@ -188,8 +308,15 @@ function Step1Panel({setOverlay, title, icon, info}){
                 <span className="step1-panel-primaryAbilities-title">Características Principales</span>
                 <br></br><br></br>
                 <div className="step1-panel-primaryAbilities">
-                    <SmallFeatureDisplay icon={icon_dict[primaryAbilities[0].type]} name={primaryAbilities[0].type} />
-                    {primaryAbilities[1] != null && (<SmallFeatureDisplay icon={primaryAbilities[1] != null && (icon_dict[primaryAbilities[1].type])} name={primaryAbilities[1] != null && (primaryAbilities[1].type)} />)} 
+                    
+                    <InformationBox text={primaryAbilities[0].description}>
+                        <SmallFeatureDisplay icon={icon_dict[primaryAbilities[0].type]} name={primaryAbilities[0].type} />
+                    </InformationBox>
+                    {primaryAbilities[1] != null && (
+                        <InformationBox text={primaryAbilities[1].description}>
+                            <SmallFeatureDisplay icon={primaryAbilities[1] != null && (icon_dict[primaryAbilities[1].type])} name={primaryAbilities[1] != null && (primaryAbilities[1].type)} />
+                        </InformationBox>
+                        )} 
                 </div>
                 <span className="step1-panel-primaryAbilities-title">Dados de Golpe</span>
                 <br></br><br></br>
@@ -199,20 +326,26 @@ function Step1Panel({setOverlay, title, icon, info}){
                 <span className="step1-panel-primaryAbilities-title">Tiradas de Salvación</span>
                 <br></br><br></br>
                 <div className="step1-panel-primaryAbilities">
-                    <SmallFeatureDisplay icon={icon_dict[savingDice[0].type]} name={savingDice[0].type} />
-                    <SmallFeatureDisplay icon={icon_dict[savingDice[1].type]} name={savingDice[1].type} /> 
+                    <InformationBox text={savingDice[0].description}>
+                        <SmallFeatureDisplay icon={icon_dict[savingDice[0].type]} name={savingDice[0].type} />
+                    </InformationBox>
+                    <InformationBox text={savingDice[1].description}>
+                        <SmallFeatureDisplay icon={icon_dict[savingDice[1].type]} name={savingDice[1].type} />
+                    </InformationBox>
                 </div>
                 <span className="step1-panel-primaryAbilities-title">Habilidades</span>
                 <br></br>
-                <span className="step1-panel-primaryAbilities-subtitle">Elige {skillProfs[0]}:</span>
+                <span className="step1-panel-primaryAbilities-subtitle">Elige {info.skill_profs.slice(',')[0]}:</span>
                 <br></br>
                 <div className="step1-panel-skilllist">
                     <ul>
                         {skillProfs.map((skill) => (
                             isNaN(skill) &&
-                                <li key={skill}>
-                                    <input type="checkbox" checked={checkAbilityCheckbox(skill)} onChange={() => handleChangeAbilityCheckbox(skill)} />
-                                    <span className="step1-panel-list">{skill}</span>
+                                <li key={parseInt(skill.id)}>
+                                    <input type="checkbox" checked={checkAbilityCheckbox(skill.id)} onChange={() => handleChangeAbilityCheckbox(skill.id)} />
+                                    <InformationBox text={skill.description}>
+                                        <span className="step1-panel-list">{skill.name}</span>
+                                    </InformationBox>
                                 </li>
                         ))}
                     </ul>
@@ -245,23 +378,31 @@ function Step1Panel({setOverlay, title, icon, info}){
                     )}
                 </div>
                 <span className="step1-panel-primaryAbilities-title">Entrenamiento en Herramientas</span>
-                
+                    
                     {toolProfs[0].tools && (
+                        <>
+                        <br></br>
+                        <span className="step1-panel-primaryAbilities-subtitle">Elige {toolProfs[0].options}</span>
                         <div className="step1-panel-skilllist">
                             <ul>
                                 {toolProfs[0].tools.map((tool) => (
                                     <li key={tool.name}>
-                                        <input type="checkbox" />
-                                        <span className="step1-panel-list">{tool.name}</span>
+                                        <input type="checkbox" checked={selectedTools.includes(tool)} onChange={() => handleChangeToolCheckbox(tool)}/>
+                                        <InformationBox text={tool.utilize}>
+                                            <span className="step1-panel-list">{tool.name}</span>
+                                        </InformationBox>
                                     </li>
                                 ))}
                             </ul>
                         </div>
+                        </>
                     )}
                     
                     {toolProfs[0].tool && (
                         <div className="step1-panel-primaryAbilities">
-                            <span className="step1-panel-primaryAbilities-subtitle">{toolProfs[0].tool.name}</span>
+                            <InformationBox text={toolProfs[0].tool.utilize}>
+                                <span className="step1-panel-primaryAbilities-subtitle">{toolProfs[0].tool.name}</span>
+                            </InformationBox>
                         </div>
                     )}
                     {toolProfs[0].tool === null && (
@@ -269,8 +410,39 @@ function Step1Panel({setOverlay, title, icon, info}){
                             <span className="step1-panel-primaryAbilities-subtitle">Ninguna</span>
                         </div>
                     )}
+                <span className="step1-panel-primaryAbilities-title">Equipamiento inicial</span>
+                <br></br>
+                <span className="step1-panel-primaryAbilities-subtitle">Elige 1</span>
+                <br></br><br></br><br></br>
+                <div className="step1-panel-columns">
+                    <div className="step1-panel-option">
+                        <button type="button" className={selectedStartEquip === 1 ? "step1-panel-buttons-selected" : "step1-panel-buttons"} onClick={() => changeSelectedEquip(1)}>Opción 1</button>
+                        <ul>
+                            {startEquip[0].map((equip) => (
+                                <li key={equip.name}>
+                                    <BigInformationBox item={equip.item} data={equip}>
+                                        <span className="step1-panel-list">{`${equip.amount} ${equip.name}`}</span>
+                                    </BigInformationBox>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    <div className="step1-panel-option">
+                        <button type="button" className={selectedStartEquip === 2 ? "step1-panel-buttons-selected" : "step1-panel-buttons"} onClick={() => changeSelectedEquip(2)}>Opción 2</button>
+                        <ul>
+                        {startEquip[1].map((equip) => (
+                                <li key={equip.name}>
+                                    <BigInformationBox item={equip.item} data={equip}>
+                                        <span className="step1-panel-list">{`${equip.amount} ${equip.name}`}</span>
+                                    </BigInformationBox>
+                                </li>
+                            ))}
+                        
+                        </ul>
+                    </div>
+                </div>
                 <div className="step1-panel-primaryAbilities">
-                    <button type="button" className="step1-panel-accept" onClick={log}>Aceptar</button>
+                    <button type="button" className="step1-panel-accept" onClick={Accept}>Aceptar</button>
                     <button type="button" className="step1-panel-cancel" onClick={() => setOverlay(false)}>Volver</button>
                 </div>
                 <br></br><br></br>

@@ -1,11 +1,10 @@
 import { useState } from "react";
 import Navbar from "../common/navbar/Navbar";
 import Step1 from "./steps/step1/step1";
+import Step2 from "./steps/step2/step2";
 import "./create-character.css";
 
 function CreateCharacter(){
-
-    const [subtitle, setSubtitle] = useState("Paso 1: Escoge una clase");
 
     const [character, setCharacter] = useState({
         name: "",
@@ -51,15 +50,15 @@ function CreateCharacter(){
         notes: ""
     });
 
+    const [step, setStep] = useState(1);
+
     return(
         <>
         <Navbar />
         <div className="mainpage-body">
-            <span className="mainpage-title">Crear Personaje</span>
-            <br></br>
-            <span className="mainpage-subtitle">{subtitle}</span>
+            {step === 1 && <Step1 character={character} setCharacter={setCharacter} setStep={setStep}/>}
+            {step === 2 && <Step2 character={character} setCharacter={setCharacter} setStep={setStep}/>}
             <br></br><br></br>
-            <Step1 character={character} setCharacter={setCharacter}/>
         </div>
         </>
     )

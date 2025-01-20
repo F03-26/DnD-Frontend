@@ -6,6 +6,8 @@
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
   background-color: #01002c;
+
+  letter-spacing: 0.5px;
 }
 
 input{
@@ -14,6 +16,10 @@ input{
 
 input:hover{
   border: yellow solid;
+}
+
+button{
+  font-family: "Pixelify Sans", sans-serif;
 }
 
 label{

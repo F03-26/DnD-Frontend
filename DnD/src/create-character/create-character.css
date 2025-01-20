@@ -113,3 +113,51 @@
 .step1-panel-list{
     font-size: 3vh;
 }
+
+.step1-panel-columns{
+    display: flex;
+    flex-direction: row;
+    text-align:start;
+    margin-left: 2vw;
+
+    gap: 1vw;
+}
+
+.step1-panel-buttons{
+    background-color: #020051;
+    outline: none;
+    text-decoration: none;
+    border: white solid;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 3vh;
+    width: 10vw;
+    height: 6vh;
+}
+
+.step1-panel-buttons:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    transform: scale(1.1);
+    box-shadow: 1vh 0.5vw black;
+}
+
+.step1-panel-buttons-selected{
+    background-color: #2eb000;
+    outline: none;
+    text-decoration: none;
+    border: white solid;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 3vh;
+    width: 10vw;
+    height: 6vh;
+    transform: scale(1.1);
+    box-shadow: 1vh 0.5vw black;
+}
+
+.step1-panel-buttons-selected:hover{
+    border: yellow solid;
+}
+
+.step1-panel-option{
+    width: 30vw;
+}

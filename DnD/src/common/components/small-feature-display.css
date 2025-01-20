@@ -3,6 +3,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5vw;
+    cursor: pointer;
     
     height: 8vh;
     width: 15vw;
@@ -16,8 +17,10 @@
 .small-display-icon{
     height: 5vh;
     width: auto;
+    cursor: pointer;
 }
 
 .small-display-name{
     font-size: 3vh;
+    cursor: pointer;
 }
