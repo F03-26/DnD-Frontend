@@ -11,7 +11,7 @@ import wisdomIcon from "../../../assets/abilities-icons/wisdom-icon.png";
 import charismaIcon from "../../../assets/abilities-icons/charisma-icon.png";
 import BigInformationBox from "../../../common/components/big-information-box";
 
-function Step2Panel({info, setOverlay, abilities}){
+function Step2Panel({info, setOverlay, abilities, setStep}){
 
     const [validAbilities, setValidAbilities] = useState([]);
     const [feat, setFeat] = useState({});
@@ -93,6 +93,10 @@ function Step2Panel({info, setOverlay, abilities}){
         console.log(toolProfs);
     }
 
+    function changeStep(){
+        setStep(3)
+    }
+
     function handleChangeToolCheckbox(item){
         setSelectedTools((prevSelected) => {
             if(prevSelected.includes(item)){
@@ -133,7 +137,7 @@ function Step2Panel({info, setOverlay, abilities}){
                         <SmallFeatureDisplay name={feat.name} />
                     </BigInformationBox>
                 </div>
-                <span className="step1-panel-primaryAbilities-title">Habilidades</span>
+                <span className="step1-panel-primaryAbilities-title">Competencia en Habilidades</span>
                 <br></br><br></br>
                 <div className="step1-panel-primaryAbilities">
                     <InformationBox text={abs[0].description}>
@@ -143,7 +147,7 @@ function Step2Panel({info, setOverlay, abilities}){
                         <SmallFeatureDisplay name={abs[1].name} />
                     </InformationBox>
                 </div>
-                <span className="step1-panel-primaryAbilities-title">Herramientas</span>
+                <span className="step1-panel-primaryAbilities-title">Competencia en Herramientas</span>
                 <br></br><br></br>
                 
                 
@@ -173,7 +177,7 @@ function Step2Panel({info, setOverlay, abilities}){
                         </div>}
                 
                 <div className="step1-panel-primaryAbilities">
-                    <button type="button" className="step1-panel-accept" onClick={Log}>Aceptar</button>
+                    <button type="button" className="step1-panel-accept" onClick={changeStep}>Aceptar</button>
                     <button type="button" className="step1-panel-cancel" onClick={() => setOverlay(false)}>Volver</button>
                 </div>
                     

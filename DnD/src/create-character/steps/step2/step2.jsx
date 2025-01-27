@@ -46,7 +46,8 @@ function Step2({character, setCharacter, setStep}){
 
     return(
         <>
-            {overlay && <Step2Panel info={selectedBackground} setOverlay={setOverlay} abilities={abilities}/>}
+            {overlay && <Step2Panel info={selectedBackground} setOverlay={setOverlay} abilities={abilities} setStep={setStep}/>}
+            
             <span className="mainpage-title">Crear Personaje</span>
             <br></br>
             <span className="mainpage-subtitle">Paso 2: Escoge un Trasfondo</span>

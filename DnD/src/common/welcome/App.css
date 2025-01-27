@@ -11,7 +11,7 @@
     border-width: 0.5vh;
 
     width: 40vw;
-    height: 45vh;
+    min-height: 45vh;
 
     display: flex;
     flex-direction: column;
@@ -32,16 +32,34 @@
 
 .signin-field{
     width: 20vw;
+    font-size: 2vh;
+    border: white solid;
 }
 
 .signin-submit{
     background-color: #2eb000;
     border-radius: 5vh;
-    border: white solid;
     padding-left: 2vw;
     padding-right: 2vw;
     padding-top: 1vh;
     padding-bottom: 1vh;
+    font-size: 2vh;
+    border: white solid;
+}
+
+.signin-submit:hover{
+    border: yellow solid;
+    transform: scale(1.1);
+    box-shadow: 0.5vw 1vh black;
+}
+
+.signin-field:hover{
+    border: yellow solid;
+}
+
+.signin-error{
+    color: red;
+    text-align: center;
 }
 
 .welcome-foot{
@@ -49,13 +67,16 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
+    font-size: 2vh;
 }
 
 .sign-up-link{
     color: #646cff;
     text-decoration: inherit;
+    font-size: 2vh;
 }
 
 .sign-up-link:hover{
-    color: #535bf2;
+    color: #303af8;
+    
 }

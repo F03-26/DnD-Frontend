@@ -4,6 +4,7 @@ import WeaponData from "./weapon-data";
 import GearData from "./gear-data";
 import CoinData from "./coin-data";
 import FeatData from "./feat-data";
+import TraitData from "./trait-data";
 
 function BigInformationBox({children, item, data}){
 
@@ -80,6 +81,9 @@ function BigInformationBox({children, item, data}){
                     )}
                     {item === 'feat' && (
                         <FeatData data={data} />
+                    )}
+                    {item === 'trait' && (
+                        <TraitData data={data} />
                     )}
                 </div>
             }

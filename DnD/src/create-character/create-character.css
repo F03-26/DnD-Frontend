@@ -1,3 +1,26 @@
+.create-character-body{
+    text-align: center;
+    margin-top: 3vh;
+}
+
+.create-character-img{
+    height: 8vh;
+    width: auto;
+    cursor: pointer;
+}
+
+.create-character-back{
+    background: none;
+    border: none;
+    position: absolute;
+    top: 12vh;
+    left: 1vw;
+}
+
+.create-character-back:hover{
+    transform: scale(1.1);
+}
+
 .step1-grid{
     display: grid;
     width: fit-content;
@@ -112,6 +135,11 @@
 
 .step1-panel-list{
     font-size: 3vh;
+    cursor: pointer;
+}
+
+.step1-panel-list:hover{
+    color: #646cff;
 }
 
 .step1-panel-columns{
@@ -132,6 +160,7 @@
     font-size: 3vh;
     width: 10vw;
     height: 6vh;
+    cursor: pointer;
 }
 
 .step1-panel-buttons:hover{
@@ -139,6 +168,7 @@
     border: yellow solid;
     transform: scale(1.1);
     box-shadow: 1vh 0.5vw black;
+    cursor: pointer;
 }
 
 .step1-panel-buttons-selected{

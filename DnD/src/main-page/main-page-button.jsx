@@ -1,10 +1,13 @@
 import { useNavigate } from "react-router-dom"
 
-function MainPageButton({img, title, redirect}){
+function MainPageButton({img, title, redirect, action}){
 
     const navigate = useNavigate();
 
     const onClick = () => {
+        if(action){
+            action();
+        }
         navigate(redirect);
     }
 

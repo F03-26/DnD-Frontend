@@ -1,10 +1,16 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Navbar from "../common/navbar/Navbar";
 import Step1 from "./steps/step1/step1";
 import Step2 from "./steps/step2/step2";
 import "./create-character.css";
+import Step3 from "./steps/step3/step3";
+
+import BackIcon from "../assets/common-icons/back-icon.png"
 
 function CreateCharacter(){
+
+    const navigate = useNavigate();
 
     const [character, setCharacter] = useState({
         name: "",
@@ -52,12 +58,26 @@ function CreateCharacter(){
 
     const [step, setStep] = useState(1);
 
+    function back(){
+        if(step > 1){
+            setStep(step - 1);
+        }
+        else{
+            navigate('/home');
+        }
+    }
+
     return(
         <>
         <Navbar />
-        <div className="mainpage-body">
+        <br></br><br></br><br></br>
+        <button type="button" onClick={back} className="create-character-back">
+            <img src={BackIcon} className="create-character-img"/>
+        </button>
+        <div className="create-character-body">
             {step === 1 && <Step1 character={character} setCharacter={setCharacter} setStep={setStep}/>}
             {step === 2 && <Step2 character={character} setCharacter={setCharacter} setStep={setStep}/>}
+            {step === 3 && <Step3 character={character} setCharacter={setCharacter} setStep={setStep}/>}
             <br></br><br></br>
         </div>
         </>

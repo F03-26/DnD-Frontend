@@ -323,7 +323,7 @@ function Step1Panel({setOverlay, title, icon, info, setStep}){
                 <div className="step1-panel-primaryAbilities">
                     <SmallFeatureDisplay icon={dice_icon_dict[info.hit_point_die]} name={info.hit_point_die} />    
                 </div>
-                <span className="step1-panel-primaryAbilities-title">Tiradas de Salvación</span>
+                <span className="step1-panel-primaryAbilities-title">Competencia en Tiradas de Salvación</span>
                 <br></br><br></br>
                 <div className="step1-panel-primaryAbilities">
                     <InformationBox text={savingDice[0].description}>
@@ -333,7 +333,7 @@ function Step1Panel({setOverlay, title, icon, info, setStep}){
                         <SmallFeatureDisplay icon={icon_dict[savingDice[1].type]} name={savingDice[1].type} />
                     </InformationBox>
                 </div>
-                <span className="step1-panel-primaryAbilities-title">Habilidades</span>
+                <span className="step1-panel-primaryAbilities-title">Competencia en Habilidades</span>
                 <br></br>
                 <span className="step1-panel-primaryAbilities-subtitle">Elige {info.skill_profs.slice(',')[0]}:</span>
                 <br></br>
@@ -350,7 +350,7 @@ function Step1Panel({setOverlay, title, icon, info, setStep}){
                         ))}
                     </ul>
                 </div>
-                <span className="step1-panel-primaryAbilities-title">Armas</span>
+                <span className="step1-panel-primaryAbilities-title">Competencia en Armas</span>
                 <div className="step1-panel-primaryAbilities">
                     {weaponProfs.includes('Sencillas') && (
                         <SmallFeatureDisplay icon={simpleWeaponsIcon} name={'Sencillas'} />

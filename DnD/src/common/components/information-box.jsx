@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import "./information-box.css"
 
 function InformationBox({children, text}){
 
@@ -40,7 +41,7 @@ function InformationBox({children, text}){
                         padding: "2vh"
                     }}
                 >
-                    {text}
+                    <span className="info-box-content">{text}</span>
                 </div>
             }
         </div>

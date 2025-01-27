@@ -12,10 +12,8 @@
 
 input{
   font-family: "Pixelify Sans", sans-serif;
-}
-
-input:hover{
-  border: yellow solid;
+  font-size: 2vh;
+  letter-spacing: 0.5px;
 }
 
 button{

@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Navbar from "../common/navbar/Navbar";
 import "./main-page.css"
+import AuthContext from "../auth/AuthContext";
 import MainPageButton from "./main-page-button";
 import CreateCharacter from "../assets/main-page-icons/create-character-icon.png"
 import ShowCharacters from "../assets/main-page-icons/show-characters-icon.png"
@@ -9,7 +10,7 @@ import CloseSession from "../assets/main-page-icons/exit-export.png"
 
 function MainPage(){
 
-    const [username, setUsername] = useState("F0326");
+    const {token, logout, username} = useContext(AuthContext);
 
     return(
         <>
@@ -23,7 +24,7 @@ function MainPage(){
                     <MainPageButton title={"Crear Personaje"} img={CreateCharacter} redirect={"/create-character"} />
                     <MainPageButton title={"Ver Personajes"} img={ShowCharacters} redirect={"/show-characters"} />
                     <MainPageButton title={"Ver Clases"} img={ClassesIcon} redirect={"/classes"} />
-                    <MainPageButton title={"Cerrar Sesión"} img={CloseSession} redirect={"/"} />
+                    <MainPageButton title={"Cerrar Sesión"} img={CloseSession} redirect={"/"} action={logout}/>
                 </div>
             </div>
             
