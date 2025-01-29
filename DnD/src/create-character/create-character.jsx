@@ -5,6 +5,7 @@ import Step1 from "./steps/step1/step1";
 import Step2 from "./steps/step2/step2";
 import "./create-character.css";
 import Step3 from "./steps/step3/step3";
+import Step4 from "./steps/step4/step4";
 
 import BackIcon from "../assets/common-icons/back-icon.png"
 
@@ -14,11 +15,11 @@ function CreateCharacter(){
 
     const [character, setCharacter] = useState({
         name: "",
-        class: "",
+        class: null,
         level: 1,
         xp_points: 0,
-        background: "",
-        race: "",
+        background: null,
+        race: null,
         alignment: "",
         strength: "",
         dexterity: "",
@@ -28,7 +29,7 @@ function CreateCharacter(){
         proficiency_bonus: "",
         inspiration: 0,
         pasive_wisdom: 0,
-        armor: "",
+        armor: [],
         armor_class: 0,
         initiative: 0,
         speed: 0,
@@ -42,8 +43,9 @@ function CreateCharacter(){
         light_armor_train: false,
         medium_armor_train: false,
         heavy_armor_train: false,
-        weapons: "",
-        tools: "",
+        weapons: [],
+        tools: [],
+        gear: [],
         backstory: "",
         personality: "",
         feats: "",
@@ -78,6 +80,7 @@ function CreateCharacter(){
             {step === 1 && <Step1 character={character} setCharacter={setCharacter} setStep={setStep}/>}
             {step === 2 && <Step2 character={character} setCharacter={setCharacter} setStep={setStep}/>}
             {step === 3 && <Step3 character={character} setCharacter={setCharacter} setStep={setStep}/>}
+            {step === 4 && <Step4 character={character} setCharacter={setCharacter} setStep={setStep}/>}
             <br></br><br></br>
         </div>
         </>

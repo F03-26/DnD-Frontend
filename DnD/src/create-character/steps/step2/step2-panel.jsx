@@ -11,7 +11,7 @@ import wisdomIcon from "../../../assets/abilities-icons/wisdom-icon.png";
 import charismaIcon from "../../../assets/abilities-icons/charisma-icon.png";
 import BigInformationBox from "../../../common/components/big-information-box";
 
-function Step2Panel({info, setOverlay, abilities, setStep}){
+function Step2Panel({info, setOverlay, abilities, setStep, character, setCharacter}){
 
     const [validAbilities, setValidAbilities] = useState([]);
     const [feat, setFeat] = useState({});
@@ -89,10 +89,6 @@ function Step2Panel({info, setOverlay, abilities, setStep}){
         fetchToolProfs();
     }, [info]);
 
-    function Log(){
-        console.log(toolProfs);
-    }
-
     function changeStep(){
         setStep(3)
     }
@@ -111,6 +107,13 @@ function Step2Panel({info, setOverlay, abilities, setStep}){
         })
     }
 
+    function Accept(){
+        let char = {...character, background: info};
+        setCharacter(char);
+        setOverlay(false);
+        changeStep();
+    }
+
     return(
         <>
         <div className="overlay">
@@ -125,7 +128,7 @@ function Step2Panel({info, setOverlay, abilities, setStep}){
                 
                 <div className="step1-panel-primaryAbilities">
                     {validAbilities.map((ability) => (
-                        <InformationBox text={ability.description}>
+                        <InformationBox text={ability.description} key={ability.id}>
                             <SmallFeatureDisplay icon={icon_dict[ability.type]} name={ability.type} />
                         </InformationBox>
                     ))}
@@ -177,7 +180,7 @@ function Step2Panel({info, setOverlay, abilities, setStep}){
                         </div>}
                 
                 <div className="step1-panel-primaryAbilities">
-                    <button type="button" className="step1-panel-accept" onClick={changeStep}>Aceptar</button>
+                    <button type="button" className="step1-panel-accept" onClick={Accept}>Aceptar</button>
                     <button type="button" className="step1-panel-cancel" onClick={() => setOverlay(false)}>Volver</button>
                 </div>
                     

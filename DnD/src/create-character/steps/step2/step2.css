@@ -16,9 +16,21 @@
     text-align: start;
 }
 
+.step2-header{
+    display: flex;
+    align-items: center;
+}
+
 .step2-title{
     font-size: 5vh;
     margin-left: 2vw;
+}
+
+.step2-note{
+    font-size: 3vh;
+    color: rgb(0, 205, 0);
+    position: absolute;
+    left: 62vw;
 }
 
 .step2-buttons{

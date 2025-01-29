@@ -44,17 +44,22 @@ function Step2({character, setCharacter, setStep}){
         setSelectedBackground(background)
     }
 
+    function Log(){
+        console.log(character);
+    }
+
     return(
         <>
-            {overlay && <Step2Panel info={selectedBackground} setOverlay={setOverlay} abilities={abilities} setStep={setStep}/>}
+            {overlay && <Step2Panel info={selectedBackground} setOverlay={setOverlay} abilities={abilities} setStep={setStep} character={character} setCharacter={setCharacter}/>}
             
             <span className="mainpage-title">Crear Personaje</span>
             <br></br>
             <span className="mainpage-subtitle">Paso 2: Escoge un Trasfondo</span>
+            <button type="button" onClick={Log}>Log</button>
             <br></br><br></br>
             <div className="step2">
                 {abilities.map((ability) => (
-                    <Step2Ability title={ability.type} key={ability.id} id={ability.id} backgrounds={backgrounds} setOverlay={changeSelectedBackground}/>
+                    <Step2Ability title={ability.type} key={ability.id} id={ability.id} backgrounds={backgrounds} setOverlay={changeSelectedBackground} class_={character.class}/>
             ))}
             </div>
         </>

@@ -67,18 +67,19 @@ function Step1({character, setCharacter, setStep}){
 
     function changeClass(c){
         setClass(c);
-        setOverlay(true);
-        console.log(classesInfo);     
+        setOverlay(true);    
     }
 
     function changeCharClass(){
-        let char = {...character, class: class_};
+        let char = {...character, class: classesInfo[class_dict[class_]]};
         setCharacter(char);
     }
 
     return(
         <>
-        {overlay && <Step1Panel setOverlay={setOverlay} title={class_} icon={icon_dict[class_]} info={classesInfo[class_dict[class_]]} setStep={setStep}/>}
+        {overlay && <Step1Panel setOverlay={setOverlay} title={class_} icon={icon_dict[class_]} 
+                                info={classesInfo[class_dict[class_]]} setStep={setStep} 
+                                setCharacter={changeCharClass}/>}
         
         <span className="mainpage-title">Crear Personaje</span>
         <br></br>

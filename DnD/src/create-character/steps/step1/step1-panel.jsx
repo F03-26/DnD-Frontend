@@ -25,7 +25,7 @@ import shieldIcon from "../../../assets/armor-icons/shield-icon.png";
 import InformationBox from "../../../common/components/information-box";
 import BigInformationBox from "../../../common/components/big-information-box";
 
-function Step1Panel({setOverlay, title, icon, info, setStep}){
+function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter}){
 
     const [primaryAbilities, setPrimaryAbilities] = useState([1, null]);
     const [savingDice, setSavingDice] = useState([1, 2]);
@@ -288,6 +288,7 @@ function Step1Panel({setOverlay, title, icon, info, setStep}){
     }
 
     function Accept(){
+        setCharacter();
         setOverlay(false);
         setStep(2);
     }

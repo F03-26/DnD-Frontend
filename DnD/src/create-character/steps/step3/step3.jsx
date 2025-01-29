@@ -24,9 +24,13 @@ function Step3({character, setCharacter, setStep}){
         setOverlay(true);
     }
 
+    function Log(){
+        console.log(character);
+    }
+
     return(
         <>
-        {overlay && <Step3Panel setOverlay={setOverlay} index={raceIndex}/>}
+        {overlay && <Step3Panel setOverlay={setOverlay} index={raceIndex} character={character} setCharacter={setCharacter} setStep={setStep}/>}
         <span className="mainpage-title">Crear Personaje</span>
         <br></br>
         <span className="mainpage-subtitle">Paso 3: Escoge una Raza</span>

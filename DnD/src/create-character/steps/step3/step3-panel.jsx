@@ -17,11 +17,11 @@ import SmallFeatureDisplay from "../../../common/components/small-feature-displa
 import InformationBox from "../../../common/components/information-box";
 import BigInformationBox from "../../../common/components/big-information-box";
 
-function Step3Panel({index, setOverlay}){
+function Step3Panel({index, setOverlay, character, setCharacter, setStep}){
 
     const [race, setRace] = useState({Traits: []});
     const [sizes, setSizes] = useState([]);
-    const [sizeRanges, setSizeRanges] = useState([]);
+    const [selectedSize, setSelectedSize] = useState(null);
 
     useEffect(() => {
 
@@ -31,8 +31,6 @@ function Step3Panel({index, setOverlay}){
                 setRace(response.data);
                 let size = response.data.size.split(',');
                 setSizes(size);
-                let size_ranges = response.data.size_range.split(',');
-                setSizeRanges(size_ranges);
                 console.log(response.data)
             }
             catch(error){
@@ -47,6 +45,12 @@ function Step3Panel({index, setOverlay}){
 
     function Log(){
         console.log(race);
+    }
+
+    function Accept(){
+        setCharacter({...character, race: race});
+        setOverlay(false);
+        setStep(4);
     }
 
     const imgDict = {
@@ -84,7 +88,7 @@ function Step3Panel({index, setOverlay}){
                     <ul>
                        {sizes.map((size) => (
                             <li key={size}>
-                                <input type="checkbox" />
+                                <input type="checkbox" onChange={() => setSelectedSize(size)} checked={selectedSize === size}/>
                                 <span className="step1-panel-list">{size}</span>
                             </li>
                     ))} 
@@ -110,7 +114,7 @@ function Step3Panel({index, setOverlay}){
                 </div>
             </div>
             <div className="step1-panel-primaryAbilities">
-                    <button type="button" className="step1-panel-accept" onClick={Log}>Aceptar</button>
+                    <button type="button" className="step1-panel-accept" onClick={Accept}>Aceptar</button>
                     <button type="button" className="step1-panel-cancel" onClick={() => setOverlay(false)}>Volver</button>
                 </div>
             </div>

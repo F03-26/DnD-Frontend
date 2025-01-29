@@ -1,0 +1,80 @@
+.step4{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.step4-selected{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1vw;
+}
+
+.step4-box{
+    background-color: #020051;
+    border: white solid;
+    border-radius: 2vh;
+    width: 50vw;
+    min-height: 90vh;
+
+    text-align: start;
+}
+
+.step4-button{
+    background-color: #2781ff;
+    border: white solid;
+    border-radius: 2vh;
+    text-align: start;
+    font-size: 3vh;
+    cursor: pointer;
+
+    width: 45vw;
+    height: 8vh;
+}
+
+.step4-button:hover{
+    border: yellow solid;
+    transform: scale(1.05);
+    color: yellow;
+}
+
+.step4-button-selected{
+    background-color: #2eb000;
+    border: white solid;
+    border-radius: 2vh;
+    text-align: start;
+    font-size: 3vh;
+    cursor: pointer;
+    transform: scale(1.05);
+
+    width: 45vw;
+    height: 8vh;
+}
+
+.step4-button-selected:hover{
+    border: yellow solid;
+    color: yellow;
+}
+
+.step4-panel-accept{
+    background-color: #2eb000;
+    border-radius: 3vh;
+    border: white solid;
+    cursor: pointer;
+    
+    height: 8vh;
+    width: 10vw;
+
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 3vh;
+}
+.step4-panel-accept:hover{
+    border: yellow solid;
+    background-color: #44ff00;
+    transform: scale(1.1);
+}
+
+.step4-panel-accept:disabled{
+    background-color: #165200;
+}
