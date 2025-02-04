@@ -1,0 +1,156 @@
+.step5{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5vw;
+}
+
+.step5-button{
+    background-color: #020051;
+    border: white solid;
+    border-radius: 2vh;
+
+    width: 50vh;
+    height: 50vh;
+}
+
+.step5-button:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    transform: scale(1.05);
+}
+
+.step5-title{
+    font-size: 4vh;
+    font-weight: 1000;
+    height: 20vh;
+}
+
+.step5-desc{
+    font-size: 3vh;
+    height: 20vh;
+}
+
+.step5-text{
+    text-align: center;
+    margin-left: 1vw;
+    margin-right: 1vw;
+}
+
+.step5-img{
+    height: 3vh;
+    width: auto;
+    margin-right: 0.5vw;
+}
+
+.step5-panel-sublist{
+    font-size: 2vh;
+    cursor: pointer;
+}
+
+.step5-panel-sublist:hover{
+    color: #646cff;
+}
+
+.step5-panel-expand-img{
+    height: 2vh;
+    width: 2vh;
+    cursor: pointer;
+}
+
+.step5-panel-expand{
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.step5-panel-expand:hover{
+    transform: scale(1.5);
+}
+
+.step5-panel-dice{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5vw;
+
+}
+
+.step5-panel-die{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    margin-top: 2vh;
+    
+}
+
+.step5-panel-die-img{
+    height: 6vh;
+    width: auto;
+}
+
+.step5-panel-roll{
+    background-color: #020051;
+    border: white solid;
+    border-radius: 1vh;
+    cursor: pointer;
+    margin-bottom: 2vh;
+    margin-top: 2vh;
+
+    height: 4vh;
+    width: 7vw;
+
+    font-size: 2vh;
+}
+
+.step5-panel-roll:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    transform: scale(1.1);
+    color: yellow;
+}
+
+.step5-panel-result{
+    font-size: 3vh;
+    color: white;
+    cursor: pointer;
+}
+
+.step5-panel-result-lowest{
+    font-size: 3vh;
+    color: red;
+}
+
+.step5-panel-abilities{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1vw;
+}
+
+.step5-abilities-img{
+    height: 6vh;
+    width: auto;
+    margin-right: 0.5vw;
+}
+
+.step5-panel-price{
+    left: 50vw;
+}
+
+.step5-panel-score{
+    left: 30vw;
+}
+
+.step5-table{
+    width: 40vw;
+}
+
+.step5-table-cell{
+    width: 10vw;
+    text-align: center;
+    vertical-align: top;
+}

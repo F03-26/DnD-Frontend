@@ -25,7 +25,7 @@ import shieldIcon from "../../../assets/armor-icons/shield-icon.png";
 import InformationBox from "../../../common/components/information-box";
 import BigInformationBox from "../../../common/components/big-information-box";
 
-function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter}){
+function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter, character}){
 
     const [primaryAbilities, setPrimaryAbilities] = useState([1, null]);
     const [savingDice, setSavingDice] = useState([1, 2]);
@@ -36,8 +36,12 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter}){
     const [startEquip, setStartEquip] = useState([[],[]]);
 
     const [selectedAbilities, setSelectedAbilities] = useState([]);
-    const [selectedTools, setSelectedTools] = useState([[],[]]);
+    const [selectedTools, setSelectedTools] = useState([]);
     const [selectedStartEquip, setSelectedStartEquip] = useState(3);
+
+    const [selectedEquipTool, setSelectedEquipTool] = useState({});
+
+    const [errors, setError] = useState([]);
 
     useEffect(() => {
 
@@ -133,14 +137,6 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter}){
                 //console.log(toolArray);
                 setToolProfs(toolArray);
             }
-        }
-
-        function handleStartEquip(){
-            
-            let equipment = info.start_equip.split(';');
-            console.log([equipment[0].split(','), equipment[1].split(',')]);
-            setStartEquip([equipment[0].split(','), equipment[1].split(',')]);
-            
         }
 
         const fetchStartEquip = async() => {
@@ -275,7 +271,7 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter}){
     }
 
     function log(){
-        console.log(startEquip);
+        console.log(savingDice);
     }
 
     function changeSelectedEquip(selection){
@@ -287,10 +283,99 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter}){
         }
     }
 
+    function addType(list, item){
+        let array = [];
+        for(let i = 0; i < list.length; i++){
+            array.push({data: list[i], type: item});
+        }
+        return array;
+    }
+
+    function changeCharacter(){
+        let c = {...character};
+
+        // Clase
+        c.class = info;
+
+        // Armadura
+        let armor = startEquip[selectedStartEquip - 1].filter((equip) => equip.item === 'armor');
+        c.armor = armor;
+        c.armor_class = armor.armor_class;
+
+        // Armas
+        let weapons = startEquip[selectedStartEquip - 1].filter((equip) => equip.item === 'weapon');
+        c.weapons = weapons;
+        
+        // Equipo
+        let gear = startEquip[selectedStartEquip - 1].filter((equip) => equip.item === 'gear');
+        c.gear = gear;
+
+        // Herramientas
+        c.tools = [selectedEquipTool];
+
+        // Monedas
+        let coins = startEquip[selectedStartEquip - 1].filter((equip) => equip.item === 'coin');
+        
+        c.gold_pieces = coins[0].amount;
+
+        // Competencias
+        let sd = addType(savingDice, 'saving die');
+
+        let profs = [...sd];
+
+        let skills = [];
+        for(let i = 0; i < selectedAbilities.length; i++){
+            for(let j = 0; j < skillProfs.length; j++){
+                if(selectedAbilities[i] === skillProfs[j].id){
+                    skills.push({data: skillProfs[j], type: 'skill'});
+                }
+            }
+        }
+        profs = profs.concat(skills);
+
+        let wp = addType(weaponProfs, 'weapon');
+        profs = profs.concat(wp);
+
+        let ap = addType(armorProfs, 'armor');
+        profs = profs.concat(ap);
+
+        if(toolProfs[0].tool){
+            profs.push({data: toolProfs[0].tool, type: 'tool'});
+        }
+        else{
+            let tp = addType(toolProfs, 'tool');
+            profs = profs.concat(tp);
+        }
+        
+        c.profs = profs;
+        
+        setCharacter(c);
+    }
+
+    function verify(){
+        let errors = [];
+        if(selectedAbilities.length !== parseInt(info.skill_profs.slice(',')[0])){
+            errors.push(`Debes seleccionar ${info.skill_profs.slice(',')[0]} habilidades en Competencia en Habilidades.`);
+        }
+
+        if(toolProfs[0].options > 1 && selectedTools.length !== parseInt(toolProfs[0].options)){
+            errors.push(`Debes seleccionar ${toolProfs[0].options} herramientas en Entrenamiento en Herramientas.`);
+        }
+
+        if(selectedStartEquip !== 1 && selectedStartEquip !== 2){
+            errors.push(`Debes seleccionar un equipamiento inicial.`);
+        }
+        setError(errors);
+
+        return (errors.length > 0);
+    }
+
     function Accept(){
-        setCharacter();
-        setOverlay(false);
-        setStep(2);
+        if(!verify()){
+            changeCharacter();
+            setOverlay(false);
+            setStep(2);
+        }
     }
 
     return(
@@ -441,6 +526,33 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter}){
                         
                         </ul>
                     </div>
+                </div>
+                {selectedTools.length > 0 &&
+                <>
+                <br></br><br></br><br></br>
+                <span className="step1-panel-primaryAbilities-title">Herramientas</span>
+                <br></br>
+                <span className="step1-panel-primaryAbilities-subtitle">Elige 1</span>
+                <div className="step1-panel-skilllist">
+                    <ul>
+                        {selectedTools.map((tool, index) => (
+                        <li key={'tool-' + index}>
+                            <input type="checkbox" checked={tool.id === selectedEquipTool.id} onChange={() => setSelectedEquipTool(tool)}/>
+                            <InformationBox text={tool.utilize}>
+                                <span className="step1-panel-list">{tool.name}</span>
+                            </InformationBox>
+                        </li>
+                    ))}
+                    </ul>
+                </div>
+                </>
+                }
+                <div className="step1-panel-skilllist">
+                {errors.map((error, index) => (
+                    <li key={'error-' + index}>
+                        <span className="step1-panel-error">{error}</span>
+                    </li>
+                ))}
                 </div>
                 <div className="step1-panel-primaryAbilities">
                     <button type="button" className="step1-panel-accept" onClick={Accept}>Aceptar</button>

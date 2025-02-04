@@ -1,0 +1,13 @@
+.step8-field{
+    margin-left: 2vw;
+    border: white solid;
+    width: 45vw;
+    font-size: 10vh;
+}
+
+.step8-buttons{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5vw;
+}

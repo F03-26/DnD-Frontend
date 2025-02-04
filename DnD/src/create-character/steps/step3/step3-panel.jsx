@@ -23,6 +23,8 @@ function Step3Panel({index, setOverlay, character, setCharacter, setStep}){
     const [sizes, setSizes] = useState([]);
     const [selectedSize, setSelectedSize] = useState(null);
 
+    const [errors, setErrors] = useState([]);
+
     useEffect(() => {
 
         const fetchRace = async() => {
@@ -31,7 +33,6 @@ function Step3Panel({index, setOverlay, character, setCharacter, setStep}){
                 setRace(response.data);
                 let size = response.data.size.split(',');
                 setSizes(size);
-                console.log(response.data)
             }
             catch(error){
                 console.log(`Error: ${error.message}`);
@@ -47,10 +48,37 @@ function Step3Panel({index, setOverlay, character, setCharacter, setStep}){
         console.log(race);
     }
 
+    function changeCharacter(){
+        let c = {...character, race: race};
+
+        c.traits = c.traits.concat(race.Traits);
+        c.speed = race.speed;
+
+        if(sizes.length > 1){
+            c.size = selectedSize;
+        }
+        else{
+            c.size = sizes[0];
+        }
+        setCharacter(c);
+    }
+
+    function verify(){
+        let error = [];
+        if(sizes.length > 1 && selectedSize === null){
+            error.push('Debes seleccionar un tamaño.');
+        }
+        setErrors(error);
+        return (error.length > 0);
+    }
+
     function Accept(){
-        setCharacter({...character, race: race});
-        setOverlay(false);
-        setStep(4);
+        if(!verify()){
+            changeCharacter();
+            setOverlay(false);
+            setStep(4);
+        }
+        
     }
 
     const imgDict = {
@@ -112,6 +140,13 @@ function Step3Panel({index, setOverlay, character, setCharacter, setStep}){
                         </BigInformationBox>
                 ))}
                 </div>
+            </div>
+            <div className="step1-panel-skilllist">
+                {errors.map((error, index) => (
+                    <li key={'error-' + index}>
+                        <span className="step1-panel-error">{error}</span>
+                    </li>
+                ))}
             </div>
             <div className="step1-panel-primaryAbilities">
                     <button type="button" className="step1-panel-accept" onClick={Accept}>Aceptar</button>

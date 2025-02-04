@@ -6,6 +6,10 @@ import Step2 from "./steps/step2/step2";
 import "./create-character.css";
 import Step3 from "./steps/step3/step3";
 import Step4 from "./steps/step4/step4";
+import Step5 from "./steps/step5/step5";
+import Step6 from "./steps/step6/step6";
+import Step7 from "./steps/step7/step7";
+import Step8 from "./steps/step8/step8";
 
 import BackIcon from "../assets/common-icons/back-icon.png"
 
@@ -15,17 +19,18 @@ function CreateCharacter(){
 
     const [character, setCharacter] = useState({
         name: "",
-        class: null,
+        class: {},
         level: 1,
         xp_points: 0,
-        background: null,
-        race: null,
-        alignment: "",
-        strength: "",
-        dexterity: "",
-        constitution: "",
-        inteligence: "",
-        wisdom: "",
+        background: {},
+        race: {},
+        size: '',
+        alignment: {},
+        strength: {},
+        dexterity: {},
+        constitution: {},
+        inteligence: {},
+        wisdom: {},
         proficiency_bonus: "",
         inspiration: 0,
         pasive_wisdom: 0,
@@ -48,8 +53,12 @@ function CreateCharacter(){
         gear: [],
         backstory: "",
         personality: "",
-        feats: "",
-        spells: "",
+        appearance: "",
+        feats: [],
+        profs: [],
+        spells: [],
+        proficiencies: [],
+        traits: [],
         copper_pieces: 0,
         silver_pieces: 0,
         electrum_pieces: 0,
@@ -81,6 +90,10 @@ function CreateCharacter(){
             {step === 2 && <Step2 character={character} setCharacter={setCharacter} setStep={setStep}/>}
             {step === 3 && <Step3 character={character} setCharacter={setCharacter} setStep={setStep}/>}
             {step === 4 && <Step4 character={character} setCharacter={setCharacter} setStep={setStep}/>}
+            {step === 5 && <Step5 character={character} setCharacter={setCharacter} setStep={setStep}/>}
+            {step === 6 && <Step6 character={character} setCharacter={setCharacter} setStep={setStep}/>}
+            {step === 7 && <Step7 character={character} setCharacter={setCharacter} setStep={setStep}/>}
+            {step === 8 && <Step8 character={character} setCharacter={setCharacter} setStep={setStep}/>}
             <br></br><br></br>
         </div>
         </>

@@ -56,7 +56,7 @@ function Step4({character, setCharacter, setStep}){
         <div className="step4">
             <div className="step4-selected">
                 {selected.map((select) => (
-                    <SmallFeatureDisplay name={select} />
+                    <SmallFeatureDisplay name={select} key={select}/>
                 ))}
             </div>
             <br></br>

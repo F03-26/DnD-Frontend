@@ -20,6 +20,8 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
 
     const [toolProfs, setToolProfs] = useState([]);
 
+    const [errors, setErrors] = useState([]);
+
     const icon_dict = {
         "Fuerza": strengthIcon,
         "Destreza": dexterityIcon,
@@ -71,7 +73,6 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
                 let tools = info.tool_profs.split(',');
                 if(tools.length > 1){
                     const response = await axios.get(`http://localhost:3000/tools/profesion/${tools[1]}`);
-                    console.log('Profesion')
                     setToolProfs(response.data);
                 }
                 else{
@@ -107,11 +108,42 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
         })
     }
 
+    function verify(){
+        let error = [];
+        if(info.tool_profs.split(',').length > 1 && selectedTools.length !== parseInt(info.tool_profs.split(',')[0])){
+            error.push(`Debes seleccionar ${info.tool_profs.split(',')[0]} herramientas en Competencia en Herramientas`);
+        }
+        setErrors(error);
+        return error.length > 0;
+    }
+
+    function addType(list, item){
+        let array = [];
+        for(let i = 0; i < list.length; i++){
+            array.push({data: list[i], type: item});
+        }
+        return array;
+    }
+
+    function changeCharacter(){
+            let char = {...character, background: info};
+            char.feats = [feat];
+
+            // Skill profs
+            char.profs = char.profs.concat(addType(abs, 'skill'));
+            
+            if(info.tool_profs.split(',').length > 1){
+                char.profs = char.profs.concat(addType(selectedTools, 'tool'));
+            }
+            setCharacter(char);
+    }
+
     function Accept(){
-        let char = {...character, background: info};
-        setCharacter(char);
-        setOverlay(false);
-        changeStep();
+        if(!verify()){
+            changeCharacter();
+            setOverlay(false);
+            changeStep();
+        }
     }
 
     return(
@@ -151,9 +183,7 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
                     </InformationBox>
                 </div>
                 <span className="step1-panel-primaryAbilities-title">Competencia en Herramientas</span>
-                <br></br><br></br>
-                
-                
+                <br></br><br></br>                
                     {info.tool_profs.split(',').length > 1 && (
                         <div className="step1-panel-skilllist">
                         <ul>
@@ -177,7 +207,14 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
                             </InformationBox>
                         
                     ))}
-                        </div>}
+                </div>}
+                <div className="step1-panel-skilllist">
+                {errors.map((error, index) => (
+                    <li key={'error-' + index}>
+                        <span className="step1-panel-error">{error}</span>
+                    </li>
+                ))}
+                </div>
                 
                 <div className="step1-panel-primaryAbilities">
                     <button type="button" className="step1-panel-accept" onClick={Accept}>Aceptar</button>

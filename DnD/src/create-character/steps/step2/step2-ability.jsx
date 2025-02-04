@@ -35,7 +35,6 @@ function Step2Ability({id, title, backgrounds, setOverlay, class_}){
     }, [class_])
 
     function Log(){
-        console.log(id);
         console.log(validBackgrounds);
     }
 
@@ -49,8 +48,8 @@ function Step2Ability({id, title, backgrounds, setOverlay, class_}){
             </div>
             
             <br></br><br></br>
-            {validBackgrounds.map((background) => (
-                <div className="step2-buttons" key={background.id}>
+            {validBackgrounds.map((background, index) => (
+                <div className="step2-buttons" key={background.id || `background-${index}`}>
                     <Step2Background info={background} setOverlay={setOverlay}/>
                     <br></br>
                 </div>

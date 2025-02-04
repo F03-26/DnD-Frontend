@@ -191,3 +191,7 @@
 .step1-panel-option{
     width: 30vw;
 }
+
+.step1-panel-error{
+    color: red;
+}

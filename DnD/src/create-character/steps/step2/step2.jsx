@@ -55,7 +55,6 @@ function Step2({character, setCharacter, setStep}){
             <span className="mainpage-title">Crear Personaje</span>
             <br></br>
             <span className="mainpage-subtitle">Paso 2: Escoge un Trasfondo</span>
-            <button type="button" onClick={Log}>Log</button>
             <br></br><br></br>
             <div className="step2">
                 {abilities.map((ability) => (
