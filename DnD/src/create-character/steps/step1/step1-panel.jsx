@@ -299,8 +299,15 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter, chara
 
         // Armadura
         let armor = startEquip[selectedStartEquip - 1].filter((equip) => equip.item === 'armor');
-        c.armor = armor;
-        c.armor_class = armor.armor_class;
+        console.log(armor);
+        if(armor.length > 0){
+            c.armor = armor[0];
+            c.armor_class = armor[0].armor_class;
+        }
+        else{
+            c.armor = null;
+            c.armor_class = 15;
+        }
 
         // Armas
         let weapons = startEquip[selectedStartEquip - 1].filter((equip) => equip.item === 'weapon');
@@ -346,6 +353,9 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter, chara
             let tp = addType(toolProfs, 'tool');
             profs = profs.concat(tp);
         }
+
+        // Hit point die
+        c.hit_die = info.hit_point_die;
         
         c.profs = profs;
         

@@ -127,37 +127,37 @@ function Step5Panel2({setOverlay, character, setCharacter, setStep, abilities}){
 
     function setModifier(score){
         if(score === 1){
-            return "-5";
+            return -5;
         }
         else if(score === 2 || score === 3){
-            return "-4";
+            return -4;
         }
         else if(score === 4 || score === 5){
-            return "-3";
+            return -3;
         }
         else if(score === 6 || score === 7){
-            return "-2";
+            return -2;
         }
         else if(score === 8 || score === 9){
-            return "-1";
+            return -1;
         }
         else if(score === 10 || score === 11){
-            return "0";
+            return 0;
         }
         else if(score === 11 || score === 12){
-            return "+1";
+            return 1;
         }
         else if(score === 13 || score === 14){
-            return "+2";
+            return 2;
         }
         else if(score === 15 || score === 16){
-            return "+3";
+            return 3;
         }
         else if(score === 17 || score === 18){
-            return "+4";
+            return 4;
         }
         else if(score === 19 || score === 20){
-            return "+5";
+            return 5;
         }
     }
 
@@ -202,6 +202,26 @@ function Step5Panel2({setOverlay, character, setCharacter, setStep, abilities}){
         c.inteligence = list[3];
         c.wisdom = list[4];
         c.charisma = list[5];
+
+        c.passive_perception = 10 + c.wisdom;
+
+        // Max Hit points
+        if(c.class.name === 'Bárbaro'){
+            c.max_hit_points = 12 + c.constitution.modifier;
+        }
+        else if(c.class.name === 'Guerrero' || c.class.name === 'Paladín' || c.class.name === 'Explorador'){
+            c.max_hit_points = 10 + c.constitution.modifier;
+        }
+        else if(c.class.name === 'Bardo' || c.class.name === 'Clérigo' || c.class.name === 'Druida' 
+                || c.class.name === 'Monje'|| c.class.name === 'Pícaro'|| c.class.name === 'Brujo'){
+            c.max_hit_points = 8 + c.constitution.modifier;
+        }
+        else if(c.class.name === 'Mago'|| c.class.name === 'Hechicero'){
+            c.max_hit_points = 6 + c.constitution.modifier;
+        }
+        else{
+            c.max_hit_points = 'error';
+        }
 
         setCharacter(c);
     }

@@ -1,10 +1,25 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import "./step8.css"
 
 function Step8({character, setCharacter}){
 
     const [name, setName] = useState('');
+    const [gender, setGender] = useState('Selecciona');
+    const [isOpen, setIsOpen] = useState(false);
     const [errors, setErrors] = useState([]);
+
+    const dropdownRef = useRef(null);
+
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+          if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+            setIsOpen(false);
+          }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+      }, []);
+    
 
     function verify(){
         let error = [];
@@ -19,12 +34,29 @@ function Step8({character, setCharacter}){
         if(!verify()){
             let c = {...character};
             c.name = name;
+            c.gender = gender;
             setCharacter(c);
         }
     }
 
     function characterLog(){
         console.log(character);
+    }
+
+    function toggleDropdown(){
+        let open = isOpen;
+        setIsOpen(!open);
+    }
+
+    function selectGender(gender){
+        if(gender === 'Hombre'){
+            console.log('a');
+        }
+        else{
+            console.log('b')
+        }
+        setGender(gender);
+        setIsOpen(false);
     }
 
     return(
@@ -39,7 +71,22 @@ function Step8({character, setCharacter}){
                 <span className="step6-instructions">Nombre del personaje:</span>
                 <br></br><br></br>
                 <input type="text" className="step8-field" value={name} onChange={e => setName(e.target.value)}/>
-                <br></br><br></br><br></br><br></br>
+                <br></br><br></br>
+                <span className="step6-instructions">Género del personaje:</span>
+                <br></br>
+                <button type="button" className="step8-gender-button" onClick={toggleDropdown} ref={dropdownRef}>{gender}</button>
+                {isOpen && 
+                    <div className="step8-dropdown-box" ref={dropdownRef}>
+                        <button type="button" className="step8-dropdown-option" onClick={() => selectGender('Hombre')}>
+                            Hombre
+                        </button>
+                        <br></br>
+                        <button type="button" className="step8-dropdown-option" onClick={() => selectGender('Mujer')}>
+                            Mujer
+                        </button>
+                    </div>
+                }
+                <br></br><br></br>
                 <span className="step6-instructions">Imagen del personaje:</span>
                 <br></br><br></br>
                 <input type="file" style={{marginLeft: '2vw'}}/>

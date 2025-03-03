@@ -12,6 +12,7 @@ import Step7 from "./steps/step7/step7";
 import Step8 from "./steps/step8/step8";
 
 import BackIcon from "../assets/common-icons/back-icon.png"
+import CharacterCard from "./character-card/character-card";
 
 function CreateCharacter(){
 
@@ -19,6 +20,7 @@ function CreateCharacter(){
 
     const [character, setCharacter] = useState({
         name: "",
+        gender: "",
         class: {},
         level: 1,
         xp_points: 0,
@@ -26,14 +28,15 @@ function CreateCharacter(){
         race: {},
         size: '',
         alignment: {},
-        strength: {},
-        dexterity: {},
-        constitution: {},
-        inteligence: {},
-        wisdom: {},
-        proficiency_bonus: "",
+        strength: {type: "Fuerza", score: 0, modifier: 0},
+        dexterity: {type: "Destreza", score: 0, modifier: 0},
+        constitution: {type: "Constitución", score: 0, modifier: 0},
+        inteligence: {type: "Inteligencia", score: 0, modifier: 0},
+        wisdom: {type: "Sabiduría", score: 0, modifier: 0},
+        charisma: {type: "Carisma", score: 0, modifier: 0},
+        proficiency_bonus: 2,
         inspiration: 0,
-        pasive_wisdom: 0,
+        passive_perception: 0,
         armor: [],
         armor_class: 0,
         initiative: 0,
@@ -44,10 +47,6 @@ function CreateCharacter(){
         hit_die: "",
         success_saves: 0,
         failed_saves: 0,
-        shield: false,
-        light_armor_train: false,
-        medium_armor_train: false,
-        heavy_armor_train: false,
         weapons: [],
         tools: [],
         gear: [],
@@ -59,6 +58,7 @@ function CreateCharacter(){
         spells: [],
         proficiencies: [],
         traits: [],
+        languages: [],
         copper_pieces: 0,
         silver_pieces: 0,
         electrum_pieces: 0,
@@ -85,6 +85,7 @@ function CreateCharacter(){
         <button type="button" onClick={back} className="create-character-back">
             <img src={BackIcon} className="create-character-img"/>
         </button>
+        <CharacterCard character={character}/>
         <div className="create-character-body">
             {step === 1 && <Step1 character={character} setCharacter={setCharacter} setStep={setStep}/>}
             {step === 2 && <Step2 character={character} setCharacter={setCharacter} setStep={setStep}/>}

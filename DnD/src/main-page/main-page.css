@@ -27,6 +27,7 @@
     border: white solid;
     border-width: 2px;
     outline: none;
+    cursor: pointer;
 }
 
 .mainpage-button:hover{

@@ -12,7 +12,7 @@
 .create-character-back{
     background: none;
     border: none;
-    position: absolute;
+    position: fixed;
     top: 12vh;
     left: 1vw;
 }

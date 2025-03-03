@@ -6,11 +6,13 @@ function Step6({character, setCharacter, setStep}){
 
     const [personality, setPersonality] = useState('');
     const [appearance, setAppearance] = useState('');
+    const [backstory, setBackstory] = useState('');
 
     function Accept(){
         let c = {...character};
         c.personality = personality;
         c.appearance = appearance;
+        c.backstory = backstory;
         setCharacter(c);
         setStep(7);
     }
@@ -35,7 +37,17 @@ function Step6({character, setCharacter, setStep}){
                 <span className="step6-instructions">Describe la apariencia de tu personaje:</span>
                 <br></br><br></br>
                 <textarea className='step6-textarea' value={appearance} onChange={e => setAppearance(e.target.value)}></textarea>
+
                 <br></br><br></br>
+
+                <br></br>
+                <span className="step6-instructions">Describe la historia de tu personaje:</span>
+                <br></br><br></br>
+                <textarea className='step6-textarea' value={backstory} onChange={e => setBackstory(e.target.value)}></textarea>
+
+
+                <br></br><br></br>
+
             </div>
         </div>
         <br></br><br></br>

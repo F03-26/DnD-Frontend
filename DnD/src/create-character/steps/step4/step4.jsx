@@ -42,8 +42,20 @@ function Step4({character, setCharacter, setStep}){
         }
     }
 
+    function handleLanguges(list){
+        let array = [];
+        for(let i = 0; i < languages.length; i++){
+            for(let j = 0; j < 2; j++){
+                if(languages[i].name === list[j]){
+                    array.push(languages[i]);
+                }
+            }
+        }
+        return array;
+    }
+
     function Accept(){
-        setCharacter({...character, languages: languages});
+        setCharacter({...character, languages: handleLanguges(selected)});
         setStep(5);
     }
 
