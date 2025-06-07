@@ -1,0 +1,41 @@
+.saving-throws-card-content{
+    display: flex;
+    flex-direction: column;
+    gap: 0vh;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.saving-throws-card-title{
+    font-size: 3vh;
+    text-align: center;
+    margin-bottom: 2vh;
+}
+
+.saving-throws-list-item{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 80%;
+    padding: 0.5rem;
+    gap: 1vw;
+}
+
+.saving-throws-bonus-box{
+    border: white solid;
+    height: 8px;
+    width: 8px;
+}
+
+.saving-throws-bonus-box-filled{
+    background-color: white;
+    border: white solid;
+    height: 8px;
+    width: 8px;
+}
+
+.saving-throws-icon{
+    height: 3vh;
+    width: auto;
+}

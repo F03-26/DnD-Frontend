@@ -1,0 +1,22 @@
+.initiative-card-content{
+    display: flex;
+    flex-direction: column;
+    gap: 0vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.initiative-name-text{
+    font-size: 4vh;
+    text-align: center;
+    width: 12vw;
+    margin-top: 1vh;
+}
+
+.initiative-value-text{
+    font-size: 8vh;
+    text-align: center;
+    height: 9.7vh;
+    border-width: 5px;
+    margin-bottom: 1.5vh;
+}

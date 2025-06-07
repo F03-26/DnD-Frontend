@@ -17,7 +17,7 @@
     margin: 0 auto;
     margin-bottom: 0;
     gap: 5em;
-    grid-template-columns: 20vh 20vh;
+    grid-template-columns: 20vh 20vh 20vh;
     grid-template-rows: 20vh 20vh;
     z-index: 4;
 }

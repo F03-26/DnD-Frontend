@@ -56,7 +56,6 @@ function CreateCharacter(){
         feats: [],
         profs: [],
         spells: [],
-        proficiencies: [],
         traits: [],
         languages: [],
         copper_pieces: 0,

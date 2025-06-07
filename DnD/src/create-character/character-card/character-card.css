@@ -1,4 +1,4 @@
-.card.open{
+.card-character.open{
     position: fixed;
     top: 25vh;
     left: 2vw;
@@ -8,7 +8,7 @@
     display: flex;
 }
 
-.card.close{
+.card-character.close{
     position: fixed;
     top: 25vh;
     left: -49vw;
@@ -19,7 +19,7 @@
     pointer-events: none;
 }
 
-.card{
+.card-character{
     transition: all 1s ease;
 }
 

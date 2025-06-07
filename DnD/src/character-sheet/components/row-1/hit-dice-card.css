@@ -1,0 +1,78 @@
+.hit-dice-card-content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2vw;
+}
+
+.hit-dice-content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hit-dice-number{
+    font-size: 5vh;
+    border-bottom: white solid;
+    text-align: center;
+    border-width: 4px;
+
+    height: 6.5vh;
+    width: 4vw;
+}
+
+.hit-dice-buttons{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hit-dice-use{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1vw;
+    margin-bottom: 2vh;
+}
+
+.recover-dice-button{
+    background-color: #2eb000;
+    border: white solid;
+    border-radius: 1vh;
+    height: 5vh;
+}
+
+.recover-dice-button:hover{
+    background-color: #2eb000;
+    border: yellow solid;
+    transform: scale(1.1, 1.1)
+}
+
+.recover-dice-button:active{
+    transform: scale(1, 1)
+}
+
+.use-die-button{
+    background-color: #ad0000;
+    border: white solid;
+    border-radius: 1vh;
+    height: 4vh;
+}
+
+.use-die-button:hover{
+    background-color: #ff0000;
+    border: yellow solid;
+    transform: scale(1.1, 1.1)
+}
+
+.use-die-button:active{
+    transform: scale(1, 1)
+}
+
+.dice-input-field{
+    border: white solid;
+    width: 4vw;
+    font-size: 3vh;
+    text-align: center;
+}

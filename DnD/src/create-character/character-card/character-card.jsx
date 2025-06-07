@@ -254,7 +254,7 @@ function CharacterCard({character}){
 
     return(
         <>
-        <div className={`card ${isOpen ? 'open' : 'close'}`}>
+        <div className={`card-character ${isOpen ? 'open' : 'close'}`}>
             <div className="character-card" ref={cardRef}>
                 <div className="character-card-header">
                     <br></br>

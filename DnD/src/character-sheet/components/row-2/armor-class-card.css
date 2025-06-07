@@ -1,0 +1,34 @@
+.card-name-3{
+    display: flex;
+    flex-direction: column;
+    gap: 0vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.armor-name-text{
+    font-size: 4vh;
+    text-align: center;
+    width: 12vw;
+    margin-top: 1vh;
+}
+
+.armor-class-text{
+    font-size: 8vh;
+    text-align: center;
+    height: 9.7vh;
+    border-width: 5px;
+    margin-bottom: 1.5vh;
+}
+
+.armor-class-content{
+    display: flex;
+    gap: 0.5vw;
+    justify-content: center;
+    align-items: center;
+}
+
+.armor-icon{
+    height: 10vh;
+    width: auto;
+}

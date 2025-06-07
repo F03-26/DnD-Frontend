@@ -164,6 +164,8 @@ function Step5Panel1({setOverlay, character, setCharacter, setStep, abilities}){
             c.max_hit_points = 'error';
         }
 
+        c.hit_points = c.max_hit_points;
+
         // Initiative
         c.initiative = c.dexterity.modifier;
 
