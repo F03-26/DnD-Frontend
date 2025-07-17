@@ -19,11 +19,13 @@ function AbilitiesCard({ character }){
         false, false, false, false, false, false
     ]);
 
+    const apiUrl = import.meta.env.VITE_API_URL;
+
     useEffect(() => {
 
         const config = {
             'method': 'GET',
-            'url': `http://localhost:3000/abilities/`,
+            'url': `${apiUrl}/abilities/`,
         }
 
         axios(config).then(response => {

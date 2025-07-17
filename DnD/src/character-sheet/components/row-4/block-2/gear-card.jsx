@@ -6,6 +6,7 @@ import BigInformationBox from "../../../../common/components/big-information-box
 function GearCard({character}){
 
     const [gear, setGear] = useState(character.Gears);
+    const apiUrl = import.meta.env.VITE_API_URL;
 
     function getWeight(){
         let totalWeight = 0;
@@ -30,7 +31,7 @@ function GearCard({character}){
 
         async function fetchGear(id) {
             try{
-                const response = await axios.get(`http://localhost:3000/gear/${id}`);
+                const response = await axios.get(`${apiUrl}/gear/${id}`);
                 return response.data;
             }
             catch(error) {
