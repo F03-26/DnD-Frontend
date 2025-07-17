@@ -17,10 +17,12 @@ function SignUp(){
 
     const navigate = useNavigate();
 
+    const apiUrl = import.meta.env.VITE_API_URL;
+
     function handleSubmit(event) {
         event.preventDefault();
         if(!validateForm()) return;
-        axios.post(`http://localhost:3000/signup`, {
+        axios.post(`${apiUrl}/signup`, {
             username,
             email,
             password,
@@ -28,7 +30,7 @@ function SignUp(){
         }).then((response) => {
             console.log(response);
             setError('');
-            axios.post(`http://localhost:3000/login`, {
+            axios.post(`${apiUrl}/login`, {
                 email,
                 password
             }).then((response) => {
