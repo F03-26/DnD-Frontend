@@ -1,12 +1,12 @@
 import "./saving-throws-card.css";
 import { useEffect, useState } from 'react';
 
-import strengthIcon from "../../../assets/abilities-icons/strength-icon.png";
-import dexterityIcon from "../../../assets/abilities-icons/dexterity-icon.png";
-import constitutionIcon from "../../../assets/abilities-icons/constitution-icon.png";
-import inteligenceIcon from "../../../assets/abilities-icons/inteligence-icon.png";
-import wisdomIcon from "../../../assets/abilities-icons/wisdom-icon.png";
-import charismaIcon from "../../../assets/abilities-icons/charisma-icon.png";
+import strengthIcon from "../../../../assets/abilities-icons/strength-icon.png";
+import dexterityIcon from "../../../../assets/abilities-icons/dexterity-icon.png";
+import constitutionIcon from "../../../../assets/abilities-icons/constitution-icon.png";
+import inteligenceIcon from "../../../../assets/abilities-icons/inteligence-icon.png";
+import wisdomIcon from "../../../../assets/abilities-icons/wisdom-icon.png";
+import charismaIcon from "../../../../assets/abilities-icons/charisma-icon.png";
 
 function SavingThrowsCard({ character, abilities }){
 

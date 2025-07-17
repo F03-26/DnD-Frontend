@@ -1,0 +1,18 @@
+.languages-card {
+    padding: 1rem;
+}
+
+.languages-card-title{
+    font-size: 5vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.languages-card-name{
+    font-size: 3vh;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}

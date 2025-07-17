@@ -1,0 +1,137 @@
+.spells-page{
+    margin-top: 12vh;
+    text-align: center;
+    padding: 1rem;
+}
+
+.spells-page-title{
+    font-size: 8vh;
+}
+
+.spells-page-view-buttons-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2vh;
+}
+
+.spells-page-view-buttons{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #020051;
+    border-radius: 1vh;
+    border: white solid;
+}
+
+.spells-page-view-buttons:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
+}
+
+.spells-page-view-buttons img{
+    height: 5vh;
+    width: auto;
+}
+
+.spells-page-pagination{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2vh;
+    gap: 1rem;
+}
+
+.spells-page-pagination button{
+    background-color: #020051;
+    color: white;
+    border: 2px white solid;
+    padding: 1vh 2vw;
+    border-radius: 0.2rem;
+    cursor: pointer;
+}
+
+.spells-page-pagination button:hover{
+    background-color: #2781ff;
+    border: 2px yellow solid;
+    box-shadow: 0 0 10px yellow;
+}
+
+.spells-list{
+    background-color: #020051;
+    border-radius: 3vh;
+    border: white solid;
+    border-width: 0.5vh;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+}
+
+.spells-list table {
+    width: 100%;
+    border-spacing: 0.5rem 0.5rem;
+    border-collapse: separate;
+    font-size: 3vh;
+}
+
+.spells-list-item{
+    background-color: #194f99;
+    border: white solid;
+    height: 8vh;
+}
+
+.spells-list-item img{
+    height: 3vh;
+    width: auto;
+}
+
+.spell-list-item-school{
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.spells-list tbody tr:hover td {
+    border: yellow solid;
+    background-color: #2781ff;
+    box-shadow: 0 0 10px yellow;
+}
+
+.spells-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 1rem; /* 1vw horizontal space between columns, 1vh vertical space between rows */
+    padding: 2rem;
+}
+
+.spell-box{
+    background-color: #020051;
+    border: white solid;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    color: white;
+    border-radius: 1vh;
+    padding: 2%;
+}
+
+.spell-name{
+    font-size: 5vh;
+}
+
+.spell-category{
+    font-size: 2vh;
+    font-weight: 1000;
+    color: yellow;
+}
+
+.spell-info{
+    font-size: 2vh;
+    text-align: justify;
+}

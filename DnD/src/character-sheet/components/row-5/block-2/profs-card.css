@@ -1,0 +1,23 @@
+.profs-card{
+    padding: 1rem;
+}
+
+.profs-card-title{
+    font-size: 5vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.profs-card-item-name{
+    font-size: 3vh;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.profs-card-item-icon{
+    height: 3vh;
+    width: auto;
+}

@@ -14,13 +14,23 @@ import ProficiencyBonusCard from "./components/row-2/proficiency-bonus-card";
 import PassivePerceptionCard from "./components/row-2/passive-perception-card";
 import InitiativeCard from "./components/row-2/initiative-card";
 import AbilityBoxCard from "./components/row-3/ability-box-card";
-import SavingThrowsCard from "./components/block-1/saving-throws-card";
+import SavingThrowsCard from "./components/row-4/block-1/saving-throws-card";
+import AbilitiesCard from "./components/row-4/block-1/abilities-card";
+import AttacksCard from "./components/row-4/block-2/attacks-card";
+import GearCard from "./components/row-4/block-2/gear-card";
+import FeatsTraitsCard from "./components/row-5/block-1/feats-traits-card";
+import ProfsCard from "./components/row-5/block-2/profs-card";
+import LanguagesCard from "./components/row-5/block-2/languages-card";
+import PlayerOptions from "./player-options";
+import DiceRollCard from "./dice-roll-card";
 
 function CharacterSheet(){
 
     const { id } = useParams();
     const [character, setCharacter] = useState(null);
     const [abilities, setAbilities] = useState([]);
+    const [rollDice, setRollDice] = useState(false);
+    const [dieSelected, setDieSelected] = useState(null);
 
     useEffect(() => {
 
@@ -51,7 +61,7 @@ function CharacterSheet(){
 
     }, [character]);
 
-    if(!character) return <p>Loading...</p>;
+    if(!character || !character.strength) return <p>Loading...</p>;
 
     function Log(){
         console.log(character);
@@ -61,6 +71,7 @@ function CharacterSheet(){
     return(
         <>
         <Navbar />
+        {rollDice && <DiceRollCard die={dieSelected} closeCard={() => setRollDice(false)}/>}
         <div className="sheet-container">
             <div className="sheet-grid">
                 <GridBox span={7}><NameCard name={character.name} class_={character.Class.name} race={character.Race.name} level={character.level} xp={character.xp_points}/></GridBox>
@@ -86,9 +97,30 @@ function CharacterSheet(){
             </div>
             <br></br>
             <div className="sheet-grid">
-                <GridBox span={8}><SavingThrowsCard character={character} abilities={abilities}/></GridBox>
+                <div className="sheet-column span-8">
+                    <GridBox><SavingThrowsCard character={character} abilities={abilities}/></GridBox>
+                    <br></br>
+                    <GridBox><AbilitiesCard character={character} /></GridBox>
+                </div>
+                <div className="sheet-column span-16">
+                    <GridBox><AttacksCard character={character} weapons={character.Weapons}/></GridBox>
+                    <br></br>
+                    <GridBox><GearCard character={character} /></GridBox>
+                </div>
+            </div>
+            <br></br>
+            <div className="sheet-grid">
+                <div className="sheet-column span-12">
+                    <GridBox><FeatsTraitsCard character={character}/></GridBox>
+                </div>
+                <div className="sheet-column span-12">
+                    <GridBox><ProfsCard character={character}/></GridBox>
+                    <br></br>
+                    <GridBox><LanguagesCard character={character}/></GridBox>
+                </div>
             </div>
         </div>
+        <PlayerOptions setDieSelected={setDieSelected} setGeneralRollDice={setRollDice}/>
         <button onClick={Log}>Log</button>
         </>
     )

@@ -1,5 +1,5 @@
 :root {
-  font-family: "Pixelify Sans", sans-serif;
+  font-family: "Jersey 10", sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
@@ -7,17 +7,18 @@
   color: rgba(255, 255, 255, 0.87);
   background-color: #01002c;
 
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
 }
 
 input{
-  font-family: "Pixelify Sans", sans-serif;
+  font-family: "Jersey 10", sans-serif;
   font-size: 2vh;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
 }
 
 button{
-  font-family: "Pixelify Sans", sans-serif;
+  font-family: "Jersey 10", sans-serif;
+  cursor: pointer;
 }
 
 label{
@@ -35,4 +36,19 @@ label{
   justify-content: center;
   align-items: center;
   z-index: 1000;
+}
+
+.close-button{
+  background-color: red;
+  border: white solid;
+  font-size: 4vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 5vh;
+  height: 5vh;
+  position: relative;
+  top: 0%;
+  right: -47%;
 }

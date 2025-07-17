@@ -28,13 +28,6 @@ function Step8({character, setCharacter}){
         document.addEventListener("mousedown", handleClickOutside);
         return () => document.removeEventListener("mousedown", handleClickOutside);
       }, []);
-    
-
-    useEffect(() => {
-
-        createCharacter();
-
-    }, [character])
 
     useEffect(() => {
 
@@ -68,7 +61,7 @@ function Step8({character, setCharacter}){
             let c = {...character};
             c.name = name;
             c.gender = gender;
-            setCharacter(c);
+            createCharacter(name, gender);
         }
     }
 
@@ -92,7 +85,7 @@ function Step8({character, setCharacter}){
         setIsOpen(false);
     }
 
-    async function createCharacter(){
+    async function createCharacter(name, gender){
 
         try{
             const ability_scores_id = await createAbilityScoresAndGetIds();
@@ -110,7 +103,7 @@ function Step8({character, setCharacter}){
 
             const character_data = {
                 uid: userId,
-                name: character.name,
+                name: name,
                 class_id: class_id,
                 level: character.level,
                 background_id: background_id,
@@ -364,6 +357,14 @@ function Step8({character, setCharacter}){
                         method: 'POST',
                         url: `http://localhost:3000/proficiencies`,
                         data: {type: prof.type, data: prof.data.type, character_id: characterId}
+                    };
+                    return axios(config);
+                }
+                else{
+                    const config = {
+                        method: 'POST',
+                        url: `http://localhost:3000/proficiencies`,
+                        data: {type: prof.type, data: prof.data, character_id: characterId}
                     };
                     return axios(config);
                 }

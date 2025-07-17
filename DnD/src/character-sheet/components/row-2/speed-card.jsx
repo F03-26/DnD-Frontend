@@ -3,7 +3,7 @@ function SpeedCard({character}){
 
     return(
         <>
-        <div className="speed-card-sheet">
+        <div className="speed-card-content">
             <div className="card-name-3">
                 <span className='speed-name-text'>Velocidad</span>
                 <span className='speed-text'>{character.speed} pies</span>

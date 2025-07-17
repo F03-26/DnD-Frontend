@@ -1,0 +1,97 @@
+.player-options{
+    position: fixed;
+    bottom: -5%;
+    z-index: 1000;
+    width: 100%;
+    transition: bottom 0.1s ease-in-out;
+}
+
+.player-options:hover{
+    bottom: 0;
+}
+
+.player-options-banner{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    height: 5rem;
+
+    background-color: #020051;
+    border-top: white solid;
+}
+
+.player-options button{
+    border: white solid;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 3vh;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.roll-dice-button{
+    background-color: #020051;
+}
+
+.exit-button{
+    background-color: #9c0202;
+}
+
+.exit-button:hover{
+    background-color: #ff0000;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
+}
+
+.roll-dice-button:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
+}
+
+.roll-dice-modal{
+    background-color: #020051;
+    border: white solid;
+    position: relative;
+    left: 38%;
+    width: 17%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1rem;
+    font-size: 3vh;
+}
+
+.roll-dice-modal button{
+    background-color: #020051;
+    color: white;
+    border: white solid;
+    padding: 0.5rem 1rem;
+    border-radius: 3vh;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.roll-dice-modal button:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
+}
+
+.roll-dice-modal-buttons{
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 1rem;
+}
+
+.roll-dice-modal img{
+    height: 5vh;
+    width: auto;
+}

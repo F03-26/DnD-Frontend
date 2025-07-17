@@ -1,0 +1,89 @@
+.attacks-card-content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.attacks-card-title{
+    font-size: 5vh;
+    text-align: center;
+    margin-bottom: 2vh;
+
+    width: 100%;
+    border-bottom: white solid;
+}
+
+.attacks-table{
+    width: 100%;
+    overflow-y: scroll;
+}
+
+.gear-card-table-container{
+    width: 100%;
+    height: 50vh;
+    overflow-y: scroll;
+}
+
+.attacks-table-header{
+    display: flex;
+    justify-content: space-between;
+    background-color: #020051;
+    color: white;
+    padding: 0.5vh 0.5vw;
+    font-size: 4vh;
+}
+
+.attacks-list-item{
+    background-color: #2781ff;
+    border: white solid;
+    font-size: 3vh;
+    padding: 0.5vh 0.5vw;
+}
+
+.names-column{
+    width: 40%;
+}
+
+.ranges-column{
+    width: 20%;
+}
+
+.bonus-column{
+    width: 10%;
+}
+
+.damage-column{
+    width: 30%;
+}
+
+.attacks-list-die{
+    display: flex;
+    align-items: center;
+    gap: 0.5vw;
+}
+
+.attacks-list-img{
+    width: 3vh;
+    height: 3vh;
+}
+
+.attacks-card-textarea-title{
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 2.5vh;
+    margin-bottom: 1vh;
+}
+
+.attacks-card-notes{
+    width: 100%;
+}
+
+.attacks-card-textarea{
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 2vh;
+    border: white solid;
+    height: 25vh;
+    width: 100%;
+    resize: none;
+}

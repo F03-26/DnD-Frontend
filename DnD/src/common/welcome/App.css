@@ -4,6 +4,13 @@
     margin-top: 20vh;
 }
 
+.sign-in-label{
+    text-align: start;
+    display: flex;
+    align-items: start;
+    justify-content: start;
+}
+
 .signin-box{
     background-color: #020051;
     border-radius: 3vh;
