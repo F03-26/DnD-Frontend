@@ -9,11 +9,13 @@ function CharactersPage() {
     const [userId, setUserId] = useState(localStorage.getItem("id"));
     const [characters, setCharacters] = useState([]);
 
+    const apiUrl = import.meta.env.VITE_API_URL;
+
     useEffect(() => {
 
         const config = {
             method: 'GET',
-            url: `http://localhost:3000/character/user/${userId}`,
+            url: `${apiUrl}/character/user/${userId}`,
         }
 
         axios(config).then(response => {

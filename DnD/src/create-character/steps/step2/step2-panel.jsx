@@ -22,6 +22,8 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
 
     const [errors, setErrors] = useState([]);
 
+    const apiUrl = import.meta.env.VITE_API_URL;
+
     const icon_dict = {
         "Fuerza": strengthIcon,
         "Destreza": dexterityIcon,
@@ -49,7 +51,7 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
 
         const fetchFeat = async(ctx) => {
             try{
-                const response = await axios.get(`http://localhost:3000/feats/${info.feat_id}`);
+                const response = await axios.get(`${apiUrl}/feats/${info.feat_id}`);
                 setFeat(response.data);
             }
             catch(error){
@@ -59,8 +61,8 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
 
         const fetchAbilities = async(ctx) => {
             try {
-                const response1 = await axios.get(`http://localhost:3000/abilities/${info.skill_prof_1}`);
-                const response2 = await axios.get(`http://localhost:3000/abilities/${info.skill_prof_2}`);
+                const response1 = await axios.get(`${apiUrl}/abilities/${info.skill_prof_1}`);
+                const response2 = await axios.get(`${apiUrl}/abilities/${info.skill_prof_2}`);
                 setAbs([response1.data, response2.data]);
             }
             catch(error){
@@ -72,11 +74,11 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
             try {
                 let tools = info.tool_profs.split(',');
                 if(tools.length > 1){
-                    const response = await axios.get(`http://localhost:3000/tools/profesion/${tools[1]}`);
+                    const response = await axios.get(`${apiUrl}/tools/profesion/${tools[1]}`);
                     setToolProfs(response.data);
                 }
                 else{
-                    const response = await axios.get(`http://localhost:3000/tools/name/${tools[0]}`);
+                    const response = await axios.get(`${apiUrl}/tools/name/${tools[0]}`);
                     setToolProfs([response.data]);
                 }                
             }

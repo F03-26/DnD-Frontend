@@ -32,11 +32,13 @@ function CharacterSheet(){
     const [rollDice, setRollDice] = useState(false);
     const [dieSelected, setDieSelected] = useState(null);
 
+    const apiUrl = import.meta.env.VITE_API_URL;
+
     useEffect(() => {
 
         const config = {
             'method': 'GET',
-            'url': `http://localhost:3000/character/${id}`,
+            'url': `${apiUrl}/character/${id}`,
         }
 
         axios(config).then(response => {

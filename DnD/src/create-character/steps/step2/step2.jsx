@@ -13,11 +13,13 @@ function Step2({character, setCharacter, setStep}){
 
     const [selectedBackground, setSelectedBackground] = useState({});
 
+    const apiUrl = import.meta.env.VITE_API_URL;
+
     useEffect(() => {
 
         const fetchBackgrounds = async() => {
             try{
-                const response = await axios.get(`http://localhost:3000/backgrounds/`);
+                const response = await axios.get(`${apiUrl}/backgrounds/`);
                 setBackgrounds(response.data);
             }
             catch(error){
@@ -27,7 +29,7 @@ function Step2({character, setCharacter, setStep}){
 
         const fetchAbilities = async() => {
             try{
-                const response = await axios.get(`http://localhost:3000/ability_scores/`);
+                const response = await axios.get(`${apiUrl}/ability_scores/`);
                 setAbilities(response.data);
             }
             catch(error){

@@ -21,11 +21,13 @@ function Step7({character, setCharacter, setStep}){
 
     const [overlay, setOverlay] = useState(false);
 
+    const apiUrl = import.meta.env.VITE_API_URL;
+
     useEffect(() => {
 
         const fetchAlignments = async() => {
             try{
-                const response = await axios.get(`http://localhost:3000/alignments`);
+                const response = await axios.get(`${apiUrl}/alignments`);
                 setAlignments(response.data);
             }
             catch(error){

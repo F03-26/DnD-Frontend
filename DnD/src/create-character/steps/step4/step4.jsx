@@ -10,11 +10,13 @@ function Step4({character, setCharacter, setStep}){
     const [selected, setSelected] = useState([]);
     const [overlay, setOverlay] = useState(false);
 
+    const apiUrl = import.meta.env.VITE_API_URL;
+
     useEffect(() => {
 
         const fetchLanguages = async() => {
             try{
-                const response = await axios.get(`http://localhost:3000/languages/common`);
+                const response = await axios.get(`${apiUrl}/languages/common`);
                 const validLanguages = response.data.filter((_, i) => i !== 0);
                 setLanguages(validLanguages);
             }

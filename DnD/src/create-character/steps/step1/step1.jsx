@@ -22,10 +22,12 @@ function Step1({character, setCharacter, setStep}){
 
     const [classesInfo, setClassesInfo] = useState([]);
 
+    const apiUrl = import.meta.env.VITE_API_URL;
+
     useEffect(() => {
         const fetchClasses = async() => {
             try {
-                const response = await axios.get(`http://localhost:3000/classes/`);
+                const response = await axios.get(`${apiUrl}/classes/`);
                 setClassesInfo(response.data);
             }
             catch(error){

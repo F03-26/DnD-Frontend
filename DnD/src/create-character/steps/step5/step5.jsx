@@ -13,12 +13,14 @@ function Step5({character, setCharacter, setStep}){
     const [overlay3, setOverlay3] = useState(false);
 
     const [abilities, setAbilities] = useState([{}]);
+
+    const apiUrl = import.meta.env.VITE_API_URL;
     
     useEffect(() => {
 
         const fetchAbilities = async() => {
             try{
-                const response = await axios.get(`http://localhost:3000/ability_scores/abilities`);
+                const response = await axios.get(`${apiUrl}/ability_scores/abilities`);
                 setAbilities(response.data);
             }
             catch(error){

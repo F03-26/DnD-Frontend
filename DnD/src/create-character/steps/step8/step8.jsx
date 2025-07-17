@@ -17,6 +17,8 @@ function Step8({character, setCharacter}){
 
     const dropdownRef = useRef(null);
 
+    const apiUrl = import.meta.env.VITE_API_URL;
+
     useEffect(() => {
         setUserId(localStorage.getItem('id'));
 
@@ -136,7 +138,7 @@ function Step8({character, setCharacter}){
 
             const config = {
                 'method': 'POST',
-                'url': 'http://localhost:3000/character',
+                'url': `${apiUrl}/character`,
                 'data': character_data
             };
 
@@ -211,7 +213,7 @@ function Step8({character, setCharacter}){
             ability_scores.map(score => {
                 const config = {
                     method: 'POST',
-                    url: `http://localhost:3000/ability_scores`,
+                    url: `${apiUrl}/ability_scores`,
                     data: score
                 };
                 return axios(config);
@@ -225,7 +227,7 @@ function Step8({character, setCharacter}){
     function createArmor(){
         const config = {
             'method': 'POST',
-            'url': 'http://localhost:3000/characterarmor',
+            'url': `${apiUrl}/characterarmor`,
             'data': {character_id: characterId, armor_id: character.armor.id}
         };
         axios(config).then(response => {
@@ -240,7 +242,7 @@ function Step8({character, setCharacter}){
             character.weapons.map(weapon => {
                 const config = {
                     method: 'POST',
-                    url: `http://localhost:3000/characterweapon`,
+                    url: `${apiUrl}/characterweapon`,
                     data: {character_id: characterId, weapon_id: weapon.id}
                 };
                 return axios(config);
@@ -256,7 +258,7 @@ function Step8({character, setCharacter}){
             character.tools.map(tool => {
                 const config = {
                     method: 'POST',
-                    url: `http://localhost:3000/charactertool`,
+                    url: `${apiUrl}/charactertool`,
                     data: {character_id: characterId, tool_id: tool.id}
                 };
                 return axios(config);
@@ -271,7 +273,7 @@ function Step8({character, setCharacter}){
             character.gear.map(g => {
                 const config = {
                     method: 'POST',
-                    url: `http://localhost:3000/charactergear`,
+                    url: `${apiUrl}/charactergear`,
                     data: {character_id: characterId, gear_id: g.id}
                 };
                 return axios(config);
@@ -286,7 +288,7 @@ function Step8({character, setCharacter}){
             character.feats.map(feat => {
                 const config = {
                     method: 'POST',
-                    url: `http://localhost:3000/characterfeat`,
+                    url: `${apiUrl}/characterfeat`,
                     data: {character_id: characterId, feat_id: feat.id}
                 };
                 return axios(config);
@@ -301,7 +303,7 @@ function Step8({character, setCharacter}){
             character.spells.map(spell => {
                 const config = {
                     method: 'POST',
-                    url: `http://localhost:3000/characterspell`,
+                    url: `${apiUrl}/characterspell`,
                     data: {character_id: characterId, spell_id: spell.id}
                 };
                 return axios(config);
@@ -316,7 +318,7 @@ function Step8({character, setCharacter}){
             character.traits.map(trait => {
                 const config = {
                     method: 'POST',
-                    url: `http://localhost:3000/charactertrait`,
+                    url: `${apiUrl}/charactertrait`,
                     data: {character_id: characterId, trait_id: trait.id}
                 };
                 return axios(config);
@@ -331,7 +333,7 @@ function Step8({character, setCharacter}){
             character.languages.map(language => {
                 const config = {
                     method: 'POST',
-                    url: `http://localhost:3000/characterlanguage`,
+                    url: `${apiUrl}/characterlanguage`,
                     data: {character_id: characterId, language_id: language.id}
                 };
                 return axios(config);
@@ -347,7 +349,7 @@ function Step8({character, setCharacter}){
                 if(prof.type === 'skill'){
                         const config = {
                         method: 'POST',
-                        url: `http://localhost:3000/proficiencies`,
+                        url: `${apiUrl}/proficiencies`,
                         data: {type: prof.type, data: prof.data.name, character_id: characterId}
                     };
                     return axios(config);
@@ -355,7 +357,7 @@ function Step8({character, setCharacter}){
                 else if(prof.type === 'saving die'){
                     const config = {
                         method: 'POST',
-                        url: `http://localhost:3000/proficiencies`,
+                        url: `${apiUrl}/proficiencies`,
                         data: {type: prof.type, data: prof.data.type, character_id: characterId}
                     };
                     return axios(config);
@@ -363,7 +365,7 @@ function Step8({character, setCharacter}){
                 else{
                     const config = {
                         method: 'POST',
-                        url: `http://localhost:3000/proficiencies`,
+                        url: `${apiUrl}/proficiencies`,
                         data: {type: prof.type, data: prof.data, character_id: characterId}
                     };
                     return axios(config);

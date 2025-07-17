@@ -25,11 +25,13 @@ function Step3Panel({index, setOverlay, character, setCharacter, setStep}){
 
     const [errors, setErrors] = useState([]);
 
+    const apiUrl = import.meta.env.VITE_API_URL;
+
     useEffect(() => {
 
         const fetchRace = async() => {
             try {
-                const response = await axios.get(`http://localhost:3000/races/${index}`);
+                const response = await axios.get(`${apiUrl}/races/${index}`);
                 setRace(response.data);
                 let size = response.data.size.split(',');
                 setSizes(size);

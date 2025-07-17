@@ -16,12 +16,14 @@ function SpellsPage(){
     const [page, setPage] = useState(1);
     const [pageSpells, setPageSpells] = useState([]);
 
+    const apiUrl = import.meta.env.VITE_API_URL;
+
     const pageSize = 20;
 
     useEffect(() => {
         const config = {
             method: 'GET',
-            url: 'http://localhost:3000/spells',
+            url: `${apiUrl}/spells`,
         }
         axios(config).then(response => {
             setSpells(response.data);
