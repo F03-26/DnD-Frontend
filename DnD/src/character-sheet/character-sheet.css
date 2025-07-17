@@ -1,0 +1,104 @@
+.card{
+    background-color: #020051;
+    border-radius: 3vh;
+    border: white solid;
+    border-width: 0.5vh;
+}
+
+.sheet-container{
+    margin-top: 15vh;
+    padding: 1rem;
+}
+
+.sheet-grid{
+    display: grid;
+    grid-template-columns: repeat(24, 1fr);
+    gap: 1rem;
+}
+
+.sheet-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-box {
+    background-color: #020051;
+    border-radius: 3vh;
+    border: white solid;
+    border-width: 0.5vh;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 1%;
+}
+
+.span-1  { grid-column: span 1; }
+.span-2  { grid-column: span 2; }
+.span-3  { grid-column: span 3; }
+.span-4  { grid-column: span 4; }
+.span-5  { grid-column: span 5; }
+.span-6  { grid-column: span 6; }
+.span-7  { grid-column: span 7; }
+.span-8  { grid-column: span 8; }
+.span-9  { grid-column: span 9; }
+.span-10 { grid-column: span 10; }
+.span-11 { grid-column: span 11; }
+.span-12 { grid-column: span 12; }
+.span-13  { grid-column: span 13; }
+.span-14  { grid-column: span 14; }
+.span-15  { grid-column: span 15; }
+.span-16  { grid-column: span 16; }
+.span-17  { grid-column: span 17; }
+.span-18  { grid-column: span 18; }
+.span-19  { grid-column: span 19; }
+.span-20  { grid-column: span 20; }
+.span-21  { grid-column: span 21; }
+.span-22 { grid-column: span 22; }
+.span-23 { grid-column: span 23; }
+.span-24 { grid-column: span 24; }
+
+.attacks-table,
+.gear-card-table-container,
+.attacks-card-textarea,
+.gear-card-content,
+.abilities-card-content,
+.saving-throws-card-content {
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+}
+
+@media (max-width: 700px) {
+    .attacks-card-title,
+    .gear-card-title {
+        font-size: 3vh;
+    }
+    .attacks-list-item,
+    .gear-card-subtitle {
+        font-size: 2vh;
+    }
+    .attacks-card-textarea,
+    .gear-card-table-container {
+        font-size: 1.5vh;
+    }
+}
+
+/* Reduce font sizes for mobile */
+@media (max-width: 700px) {
+    .card-name-text,
+    .card-race-class,
+    .card-health-text,
+    .hit-dice-number,
+    .health-input-field,
+    .temp-health-input {
+        font-size: 2.5vh !important;
+    }
+}
+
+/* Hide the log button on mobile */
+@media (max-width: 700px) {
+    button {
+        font-size: 2vh;
+        padding: 0.5em 1em;
+    }
+}

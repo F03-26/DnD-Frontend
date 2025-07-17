@@ -1,0 +1,22 @@
+.proficiency-card-content{
+    display: flex;
+    flex-direction: column;
+    gap: 0vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.proficiency-name-text{
+    font-size: 4vh;
+    text-align: center;
+    margin-top: 1vh;
+}
+
+.proficiency-bonus-text{
+    font-size: 8vh;
+    text-align: center;
+    height: 9.7vh;
+    border-bottom: white solid;
+    border-width: 5px;
+    margin-bottom: 1.5vh;
+}

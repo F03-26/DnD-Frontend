@@ -1,0 +1,54 @@
+.ability-card-content{
+    display: flex;
+    flex-direction: column;
+    gap: 0vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.ability-card-name{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1vh;
+    margin-top: 1vh;
+    margin-bottom: 2vh;
+}
+
+.ability-card-name-text{
+    font-size: 4.5vh;
+    text-align: center;
+    margin-top: 1vh;
+}
+
+.ability-card-icon{
+    height: 3vh;
+    width: auto;
+}
+
+.ability-modifier-box{
+    background-color: #2781ff;
+    border: white solid;
+    width: 4vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ability-modifier-text{
+    font-size: 5vh;
+    text-align: center;
+    border-width: 5px;
+    color: white;
+}
+
+.ability-score-text{
+    font-size: 4vh;
+    text-align: center;
+    height: 5vh;
+    width: 3vw;
+    border-bottom: white solid;
+    border-width: 3px;
+    margin-bottom: 1.5vh;
+    margin-top: 1vh;
+}

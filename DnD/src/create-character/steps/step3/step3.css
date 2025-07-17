@@ -1,0 +1,32 @@
+.step3-panel{
+    background-color: #020051;
+    border: white solid;
+    border-radius: 2vh;
+    width: 65vw;
+    height: 90vh;
+    overflow-y: auto;
+}
+
+.step3-panel-desc{
+    font-size: 3vh;
+    text-align: justify;
+    margin: 2vh;
+    padding: 1vh;
+    border-top: white solid;
+    border-bottom: white solid;
+
+    display: flex;
+    gap: 2vw;
+}
+
+.step3-panel-icon{
+    height: 50vh;
+    width: auto;
+}
+
+.step3-panel-grid{
+    display: grid;
+    grid-template-columns: auto auto auto;
+    column-gap: 1vw;
+    row-gap: 1vw;
+}

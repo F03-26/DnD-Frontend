@@ -1,0 +1,34 @@
+.feats-traits-card{
+    padding: 1rem;
+}
+
+.feats-traits-card-title{
+    font-size: 5vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.feats-traits-feat-name{
+    font-weight: 1000;
+    color: yellow;
+    cursor: pointer;
+    font-size: 3vh;
+}
+
+
+.feats-traits-feat-benefits{
+    font-size: 3vh;
+}
+
+.feats-traits-trait-description{
+    font-size: 3vh;
+}
+
+.feats-traits-trait-name{
+    font-weight: 1000;
+    color: greenyellow;
+    cursor: pointer;
+    font-size: 3vh;
+}

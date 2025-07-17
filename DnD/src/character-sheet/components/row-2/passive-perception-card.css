@@ -1,0 +1,20 @@
+.perception-card-content{
+    display: flex;
+    flex-direction: column;
+    gap: 0vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.perception-name-text{
+    font-size: 4vh;
+    text-align: center;
+    margin-top: 1vh;
+}
+
+.perception-text{
+    font-size: 8vh;
+    text-align: center;
+    height: 9.7vh;
+    margin-top: 1vh;
+}

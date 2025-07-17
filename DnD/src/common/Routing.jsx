@@ -1,0 +1,30 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import App from "./welcome/App";
+import MainPage from "../main-page/main-page";
+import CreateCharacter from "../create-character/create-character";
+import SpellsPage from "../spells-page/spells-page";
+import CharacterSheet from "../character-sheet/character-sheet";
+import CharactersPage from "../characers-page/characters-page";
+import SignUp from "./welcome/sign-up";
+
+function Routing(){
+
+    return(
+        <>
+        <BrowserRouter>
+            <Routes>
+                <Route path={"/"} element={<App />}/>
+                <Route path={"/sign-in"} element={<App />}/>
+                <Route path={"/sign-up"} element={<SignUp />}/>
+                <Route path={"/home"} element={<MainPage />} />
+                <Route path={"/create-character"} element={<CreateCharacter />} />
+                <Route path={"/characters-page"} element={<CharactersPage />} />
+                <Route path={"/spells"} element={<SpellsPage />} />
+                <Route path={"/character-sheet/:id"} element={<CharacterSheet />} />
+            </Routes>
+        </BrowserRouter>
+        </>
+    )
+}
+
+export default Routing;

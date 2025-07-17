@@ -1,0 +1,190 @@
+.card-character.open{
+    position: fixed;
+    top: 25vh;
+    left: 2vw;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+}
+
+.card-character.close{
+    position: fixed;
+    top: 25vh;
+    left: -49vw;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    pointer-events: none;
+}
+
+.card-character{
+    transition: all 1s ease;
+}
+
+.character-card-button{
+    height: fit-content;
+    width: fit-content;
+
+    background-color: #020051;
+    outline: none;
+    text-decoration: none;
+    border: white solid;
+
+    pointer-events: all;
+}
+
+.character-card-button:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+.character-card-icon{
+    height: 7vh;
+    width: auto;
+}
+
+.character-card{
+    background-color: #2781ff;
+    border: white solid;
+    width: 50vw;
+    height: 72vh;
+    overflow-y: auto;
+}
+
+.character-card-header{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.character-card-title{
+    font-size: 6vh;
+    text-align: center;
+}
+
+.character-card-title-box{
+    border-bottom: white solid; 
+}
+
+.character-card-content{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    margin-left: 3vw;
+}
+
+.character-card-subtitle{
+    font-size: 4vh;
+    display: flex;
+    justify-content: center;
+}
+
+.character-card-img{
+    height: 5vh;
+    width: auto;
+    margin-left: 0.5vw;
+}
+
+.character-card-grid{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.character-card-abilities{
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto auto;
+    row-gap: 3vh;
+    column-gap: 2vw;
+}
+
+.character-card-ability{
+    background-color: #020051;
+    border: white solid;
+    height: 35vh;
+    width: 20vw;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.character-card-ability-name{
+    font-size: 4vh;
+}
+
+.character-card-ability-score{
+    font-size: 10vh;
+}
+
+.character-card-ability-list{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: justify;
+}
+
+.character-card-ability-item{
+    font-size: 3vh;
+    cursor: pointer;
+}
+
+.character-card-weapons-table{
+    width: 40vw;
+    gap: 0.5vw;
+}
+
+.character-card-weapons-element{
+    background-color: #020051;
+    border: white solid;
+    height: 6vh;
+    padding: 1%;
+}
+
+.character-card-armortrain{
+    display: grid;
+    grid-template-columns: auto auto;
+
+    gap: 1vw;
+}
+
+.character-card-center{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.character-card-pieces{
+    display: flex;
+    align-items: center;
+
+    gap: 0.5vw;
+}
+
+.character-card-pieces-item{
+    background-color: #020051;
+    border: white solid;
+    width: 8vw;
+    height: 16vh;
+    text-align: center;
+    border-radius: 2vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.character-card-pieces-img{
+    height: 4vh;
+    width: min-content;
+}
+
+.character-card-pieces-amount{
+    font-size: 6vh;
+}
