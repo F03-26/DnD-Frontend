@@ -25,7 +25,7 @@ function MainPage(){
                     <MainPageButton title={"Crear Personaje"} img={CreateCharacter} redirect={"/create-character"} />
                     <MainPageButton title={"Ver Personajes"} img={ShowCharacters} redirect={"/characters-page"} />
                     <MainPageButton title={"Ver Conjuros"} img={SpellsIcon} redirect={"/spells"} />
-                    <MainPageButton title={"Ver Objetos"} img={ClassesIcon} redirect={"/Gear"} />
+                    <MainPageButton title={"Ver Objetos"} img={ClassesIcon} redirect={"/gears"} />
                     <MainPageButton title={"Ver Clases"} img={ClassesIcon} redirect={"/classes"} />
                     <MainPageButton title={"Cerrar Sesión"} img={CloseSession} redirect={"/"} action={logout}/>
                 </div>

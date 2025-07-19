@@ -14,11 +14,12 @@ function PlayerOptions({setDieSelected, setGeneralRollDice}) {
     const [rollDice, setRollDice] = useState(false);
     const diceIcons = [D20Icon, D12Icon, D10Icon, D8Icon, D6Icon, D4Icon];
     const rollDiceRef = useRef(null);
+    const buttonRef = useRef(null);
 
     const navigate = useNavigate();
 
     const handleClickOutside = (event) => {
-        if (rollDiceRef.current && !rollDiceRef.current.contains(event.target)) {
+        if (rollDiceRef.current && !rollDiceRef.current.contains(event.target) && !buttonRef.current.contains(event.target)) {
             setRollDice(false);
         }
     };
@@ -58,7 +59,7 @@ function PlayerOptions({setDieSelected, setGeneralRollDice}) {
                 </div>
             )}
             <div className="player-options-banner">
-                <button className="roll-dice-button" onClick={() => setRollDice(!rollDice)}>Tirar Dados
+                <button className="roll-dice-button" ref={buttonRef} onClick={() => setRollDice(!rollDice)}>Tirar Dados
 
                     
                 </button>

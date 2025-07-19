@@ -31,7 +31,7 @@ function GearCard({character}){
 
         async function fetchGear(id) {
             try{
-                const response = await axios.get(`${apiUrl}/gear/${id}`);
+                const response = await axios.get(`${apiUrl}/gears/${id}`);
                 return response.data;
             }
             catch(error) {

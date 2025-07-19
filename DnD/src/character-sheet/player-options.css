@@ -56,7 +56,7 @@
     border: white solid;
     position: relative;
     left: 38%;
-    width: 17%;
+    width: fit-content;
     display: flex;
     flex-direction: column;
     justify-content: center;
