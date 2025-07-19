@@ -7,7 +7,7 @@ const XPBar = ({ xp, minXp, maxXp, current_level, next_level }) => {
     <div style={{
       color: 'white',
       padding: '10px',
-      width: '300px',
+      width: '90%',
       textAlign: 'center'
     }}>
       <div style={{

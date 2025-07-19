@@ -33,20 +33,22 @@ function Step8({character, setCharacter}){
 
     useEffect(() => {
 
-        if(characterId != 0){
-            createArmor();
-            createWeapons();
-            createGear();
-            createFeats();
-            createSpells();
-            createTools();
-            createTraits();
-            createLanguages();
-            createProfs();
-            navigate(`/character-sheet/${characterId}`);
+        async function createCharacterAttributes(){
+            if(characterId != 0){
+                await createArmor();
+                await createWeapons();
+                await createGear();
+                await createFeats();
+                await createSpells();
+                await createTools();
+                await createTraits();
+                await createLanguages();
+                await createProfs();
+                navigate(`/character-sheet/${characterId}`);
+            }
         }
-        
 
+        createCharacterAttributes();
     }, [characterId])
 
     function verify(){
@@ -225,6 +227,7 @@ function Step8({character, setCharacter}){
     }
 
     function createArmor(){
+        if(!character.armor) return;
         const config = {
             'method': 'POST',
             'url': `${apiUrl}/characterarmor`,
