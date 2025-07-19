@@ -5,6 +5,7 @@ import CreateCharacter from "../create-character/create-character";
 import SpellsPage from "../spells-page/spells-page";
 import CharacterSheet from "../character-sheet/character-sheet";
 import CharactersPage from "../characers-page/characters-page";
+import GearsPage from "../gears-page/gears-page";
 import SignUp from "./welcome/sign-up";
 
 function Routing(){
@@ -20,6 +21,7 @@ function Routing(){
                 <Route path={"/create-character"} element={<CreateCharacter />} />
                 <Route path={"/characters-page"} element={<CharactersPage />} />
                 <Route path={"/spells"} element={<SpellsPage />} />
+                <Route path={"/gears"} element={<GearsPage />} />
                 <Route path={"/character-sheet/:id"} element={<CharacterSheet />} />
             </Routes>
         </BrowserRouter>

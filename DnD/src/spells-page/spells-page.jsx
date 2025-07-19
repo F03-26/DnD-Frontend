@@ -60,8 +60,8 @@ function SpellsPage(){
             <span>Cantidad de conjuros: {spells.length}</span>
             <br></br>
             <div className="spells-page-view-buttons-container">
-            <button onClick={() => setView("list")} className="spells-page-view-buttons"><img src={ListView}/></button>
-            <button onClick={() => setView("grid")} className="spells-page-view-buttons"><img src={GridView}/></button>
+                <button onClick={() => setView("list")} className="spells-page-view-buttons"><img src={ListView}/></button>
+                <button onClick={() => setView("grid")} className="spells-page-view-buttons"><img src={GridView}/></button>
             </div>
             <br></br><br></br><br></br>
             <div className="spells-page-pagination">
