@@ -7,18 +7,19 @@ import IllusionIcon from "../assets/spells-icons/illusion-icon.png";
 import NecromancyIcon from "../assets/spells-icons/necromancy-icon.png";
 import TransmutationIcon from "../assets/spells-icons/transmutation-icon.png";
 
+import BigInformationBox from "../common/components/big-information-box.jsx";
 
 function SpellsList({spells}){
 
     const iconDict = {
-        "Abjuración": AbjurationIcon,
-        "Conjuración": ConjurationIcon,
-        "Adivinación": DivinationIcon,
-        "Encantamiento": EnchantmentIcon,
-        "Evocación": EvocationIcon,
-        "Ilusión": IllusionIcon,
-        "Nigromancia": NecromancyIcon,
-        "Transmutación": TransmutationIcon
+        "Abjuration": AbjurationIcon,
+        "Conjuration": ConjurationIcon,
+        "Divination": DivinationIcon,
+        "Enchantment": EnchantmentIcon,
+        "Evocation": EvocationIcon,
+        "Illusion": IllusionIcon,
+        "Necromancy": NecromancyIcon,
+        "Transmutation": TransmutationIcon
     }
 
     function schoolIcon(school){
@@ -49,7 +50,9 @@ function SpellsList({spells}){
                 <tbody>
                     {spells.map((spell, index) => (
                         <tr key={index}>
-                            <td className="spells-list-item">{spell.name}</td>
+                            <td className="spells-list-item">
+                                <BigInformationBox item={"spell"} data={spell}><span>{spell.name}</span></BigInformationBox>
+                            </td>
                             <td className="spells-list-item">{spell.level}</td>
                             <td className="spells-list-item">
                                 <div className="spell-list-item-school">
@@ -62,7 +65,6 @@ function SpellsList({spells}){
                             <td className="spells-list-item">{spell.components}</td>
                             <td className="spells-list-item">{spell.duration}</td>
                         </tr>
-                        
                     ))}
                 </tbody>
             </table>

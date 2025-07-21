@@ -1,0 +1,79 @@
+.weapons-page{
+    margin-top: 12vh;
+    text-align: center;
+    padding: 1rem;
+}
+
+.weapons-page-title{
+    font-size: 8vh;
+}
+
+.weapons-page-search-form{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.weapons-page-search-form input{
+    width: 30vw;
+    height: 5vh;
+    border-radius: 0.2rem;
+    padding-left: 0.5rem;
+    border: 2px white solid;
+    font-size: 1rem;
+}
+
+.weapons-page-search-form button{
+    background-color: #020051;
+    color: white;
+    border: 2px white solid;
+    padding: 1.5vh 2vw;
+    border-radius: 0.2rem;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.weapons-list{
+    background-color: #020051;
+    border-radius: 3vh;
+    border: white solid;
+    border-width: 0.5vh;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+}
+
+.weapons-list table{
+    width: 100%;
+    border-spacing: 0.5rem 0.5rem;
+    border-collapse: separate;
+    font-size: 3vh;
+}
+
+.weapons-list-item{
+    background-color: #194f99;
+    border: white solid;
+    height: 8vh;
+}
+
+.weapons-list-item-name{
+    background-color: #194f99;
+    border: white solid;
+    height: 8vh;
+    text-align: justify;
+    padding-left: 1rem;
+}
+
+.weapons-list-item-category{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.weapons-list-item-category img{
+    height: 3vh;
+    width: auto;
+}
