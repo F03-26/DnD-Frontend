@@ -1,0 +1,57 @@
+import Navbar from "../common/navbar/Navbar";
+import { useEffect, useState } from 'react';
+import axios from 'axios';
+import "./armor-page.css";
+import ArmorList from "./armor-list";
+
+function ArmorPage(){
+
+    const [armor, setArmor] = useState([]);
+    const [filteredArmor, setFilteredArmor] = useState([]);
+    const [searchTerm, setSearchTerm] = useState('');
+    const [page, setPage] = useState(1);
+    const apiUrl = import.meta.env.VITE_API_URL;
+
+    useEffect(() => {
+        const config = {
+            method: 'GET',
+            url: `${apiUrl}/armor`,
+        }
+
+        axios(config).then(response => {
+            setArmor(response.data);
+            setFilteredArmor(response.data);
+            console.log(response.data);
+        }).catch(error => {
+            console.error(error);
+        })
+    }, []);
+
+    function handleSearch(event) {
+        event.preventDefault();
+        const search = searchTerm.toLowerCase();
+        const filtered = armor.filter(item => item.name.toLowerCase().includes(search));
+        setFilteredArmor(filtered);
+        setPage(1);
+    }
+
+    return (
+        <>
+        <Navbar />
+        <div className="armor-page">
+            <span className="armor-page-title">Armaduras</span>
+            <br></br>
+            <span>Cantidad de armaduras: {filteredArmor.length}</span>
+            <br></br><br></br>
+            <form className="armor-page-search-form" onSubmit={handleSearch}>
+                <input type="text" placeholder="Buscar armaduras..." className="armor-page-search-bar" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+                <button type="submit" className="armor-page-search-button">Buscar</button>
+            </form>
+            <br></br>
+            <ArmorList armors={filteredArmor} />
+        </div>
+        </>
+    )
+}
+
+export default ArmorPage;
