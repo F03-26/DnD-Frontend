@@ -7,6 +7,7 @@ import CharacterSheet from "../character-sheet/character-sheet";
 import CharactersPage from "../characers-page/characters-page";
 import GearsPage from "../gears-page/gears-page";
 import WeaponsPage from "../weapons-page/weapons-page";
+import ArmorPage from "../armor-page/armor-page";
 import SignUp from "./welcome/sign-up";
 
 function Routing(){
@@ -24,6 +25,7 @@ function Routing(){
                 <Route path={"/spells"} element={<SpellsPage />} />
                 <Route path={"/gears"} element={<GearsPage />} />
                 <Route path={"/weapons"} element={<WeaponsPage />} />
+                <Route path={"/armors"} element={<ArmorPage />} />
                 <Route path={"/character-sheet/:id"} element={<CharacterSheet />} />
             </Routes>
         </BrowserRouter>
