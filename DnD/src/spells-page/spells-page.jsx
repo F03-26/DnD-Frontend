@@ -8,6 +8,7 @@ import axios from 'axios';
 import ListView from "../assets/common-icons/list-view.png";
 import GridView from "../assets/common-icons/grid-view.png";
 import SpellsClassesDropbox from "./spells-classes-dropbox";
+import SpellsLevelsDropdown from "./spell-levels-dropdown";
 
 function SpellsPage(){
 
@@ -15,7 +16,9 @@ function SpellsPage(){
     const [classes, setClasses] = useState([]);
     const [filteredSpells, setFilteredSpells] = useState([]);
     const [classSearch, setClassSearch] = useState(null);
-    const [isOpen, setIsOpen] = useState(false);
+    const [levelSearch, setLevelSearch] = useState(null);
+    const [isOpenClass, setIsOpenClass] = useState(false);
+    const [isOpenLevel, setIsOpenLevel] = useState(false);
     const [view, setView] = useState("list");
 
     const [page, setPage] = useState(1);
@@ -50,8 +53,8 @@ function SpellsPage(){
         fetchClasses();
 
         const handleClickOutside = (event) => {
-          if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-            setIsOpen(false);
+          if (dropdownRef.current && !dropdownRef.current.contains(event.target) && !dropdownButtonRef.current.contains(event.target)) {
+            setIsOpenClass(false);
           }
         };
         document.addEventListener("mousedown", handleClickOutside);
@@ -80,7 +83,7 @@ function SpellsPage(){
 
     function handleSearch(event) {
         event.preventDefault();
-        filterSpells(filteredSpells);
+        filterSpells(spells);
     }
 
     function fetchAllSpells(){
@@ -92,7 +95,6 @@ function SpellsPage(){
             setSpells(response.data);
             setFilteredSpells(response.data);
             changePage(response.data);
-            console.log(response.data);
         }).catch(error => {
             console.error(error);
         })
@@ -104,7 +106,6 @@ function SpellsPage(){
             url: `${apiUrl}/classes/spells/all`,
         }
         axios(config).then(response => {
-            console.log(response.data);
             setClasses(response.data);
         }).catch(error => {
             if(error.response && error.response.status === 404) {
@@ -138,8 +139,17 @@ function SpellsPage(){
         return fspells;
     }
 
+    function filterByLevel(spellList, level){
+        if(level === null) {
+            return spellList;
+        }
+        const fspells = spellList.filter(spell => spell.level === level);
+        return fspells;
+    }
+
     function filterSpells(fspells){
         fspells = filterByName(fspells, searchTerm);
+        fspells = filterByLevel(fspells, levelSearch);
         setFilteredSpells(fspells);
         changePage(fspells);
         setPage(1);
@@ -147,7 +157,17 @@ function SpellsPage(){
 
     function filterByClass(classId){
         setClassSearch(classId);
-        setIsOpen(false);
+        setIsOpenClass(false);
+        if(classId) {
+            fetchClassSpells(classId);
+        } else {
+            fetchAllSpells();
+        }
+    }
+
+    function changeLevel(level){
+        setLevelSearch(level);
+        setIsOpenLevel(false);
     }
 
     function Log(){
@@ -167,12 +187,20 @@ function SpellsPage(){
             <span>Cantidad de conjuros: {filteredSpells.length}</span>
             <br></br><br></br>
             <form className="spells-page-search-form" onSubmit={handleSearch}>
-                <input type="text" placeholder="Buscar objetos..." className="spells-page-search-bar" value={searchTerm} onChange={e => setSearchTerm(e.target.value)}/>
+                <input type="text" placeholder="Buscar conjuros..." className="spells-page-search-bar" value={searchTerm} onChange={e => setSearchTerm(e.target.value)}/>
                 <div style={{ position: 'relative', display: 'inline-block' }}>
-                  <button type="button" className="spells-page-search-button" onClick={() => setIsOpen(!isOpen)}>{"Clase: "}{classSearch ? class_dict[classSearch] : "Todas"}</button>
-                  {isOpen && (
+                  <button type="button" className="spells-page-search-button" onClick={() => setIsOpenClass(!isOpenClass)} ref={dropdownButtonRef}>{"Clase: "}{classSearch ? class_dict[classSearch] : "Todas"}</button>
+                  {isOpenClass && (
                         <div ref={dropdownRef}>
                             <SpellsClassesDropbox classes={classes} changeClass={filterByClass}/>
+                        </div>
+                  )}
+                </div>
+                <div style={{ position: 'relative', display: 'inline-block' }}>
+                  <button type="button" className="spells-page-search-button" onClick={() => setIsOpenLevel(!isOpenLevel)}>{"Nivel: "}{levelSearch === null ? "Todos" : levelSearch}</button>
+                  {isOpenLevel && (
+                        <div>
+                            <SpellsLevelsDropdown changeLevel={changeLevel}/>
                         </div>
                   )}
                 </div>
