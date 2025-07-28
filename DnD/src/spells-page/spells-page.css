@@ -135,3 +135,74 @@
     font-size: 2vh;
     text-align: justify;
 }
+
+.spells-page-search-form{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.spells-page-search-form input{
+    width: 30vw;
+    height: 5vh;
+    border-radius: 0.2rem;
+    padding-left: 0.5rem;
+    border: 2px white solid;
+    font-size: 1rem;
+}
+
+.spells-page-search-button{
+    background-color: #020051;
+    color: white;
+    border: 2px white solid;
+    padding: 1.5vh 2vw;
+    border-radius: 0.2rem;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.spells-page-search-button:hover{
+    background-color: #2781ff;
+    border: 2px yellow solid;
+    box-shadow: 0 0 10px yellow;
+}
+
+.spells-page-class-dropdown{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    z-index: 10;
+    width: max-content;
+    min-width: 120px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.spells-page-class-dropdown button{
+    background-color: #020051;
+    color: white;
+    border: 2px white solid;
+    padding: 1vh 2vw;
+    cursor: pointer;
+    font-size: 1.5rem;
+    text-align: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.spells-page-class-dropdown button img{
+    height: 1.5rem;
+    width: auto;
+}
+
+.spells-page-class-dropdown button:hover{
+    background-color: #2781ff;
+    border: 2px yellow solid;
+    box-shadow: 0 0 10px yellow;
+}

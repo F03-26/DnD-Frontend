@@ -1,17 +1,21 @@
 import Navbar from "../common/navbar/Navbar";
 import "./spells-page.css";
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import SpellsList from "./spells-list";
 import SpellsGrid from "./spells-grid";
 import axios from 'axios';
 
 import ListView from "../assets/common-icons/list-view.png";
 import GridView from "../assets/common-icons/grid-view.png";
+import SpellsClassesDropbox from "./spells-classes-dropbox";
 
 function SpellsPage(){
 
     const [spells, setSpells] = useState([]);
+    const [classes, setClasses] = useState([]);
     const [filteredSpells, setFilteredSpells] = useState([]);
+    const [classSearch, setClassSearch] = useState(null);
+    const [isOpen, setIsOpen] = useState(false);
     const [view, setView] = useState("list");
 
     const [page, setPage] = useState(1);
@@ -22,7 +26,64 @@ function SpellsPage(){
 
     const pageSize = 20;
 
+    const dropdownRef = useRef(null);
+
+    const dropdownButtonRef = useRef(null);
+
+    const class_dict = {
+        1: "Guerrero",
+        2: "Pícaro",
+        3: "Mago",
+        4: "Clérigo",
+        5: "Bárbaro",
+        6: "Explorador",
+        7: "Hechicero",
+        8: "Monje",
+        9: "Paladín",
+        10: "Druida",
+        11: "Brujo",
+        12: "Bardo"
+    }
+
     useEffect(() => {
+        fetchAllSpells();
+        fetchClasses();
+
+        const handleClickOutside = (event) => {
+          if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+            setIsOpen(false);
+          }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
+
+    useEffect(() => {
+        changePage(filteredSpells);
+    }, [page]);
+
+    useEffect(() => {
+
+        if(classSearch) {
+            fetchClassSpells(classSearch);
+        } else {
+            fetchAllSpells();
+        }
+
+    }, [classSearch])
+
+    function changePage(spellList){
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+        setPageSpells(spellList.slice(start, end));
+    }
+
+    function handleSearch(event) {
+        event.preventDefault();
+        filterSpells(filteredSpells);
+    }
+
+    function fetchAllSpells(){
         const config = {
             method: 'GET',
             url: `${apiUrl}/spells`,
@@ -35,31 +96,65 @@ function SpellsPage(){
         }).catch(error => {
             console.error(error);
         })
-    }, []);
-
-    useEffect(() => {
-        changePage(filteredSpells);
-    }, [page]);
-
-    function changePage(spellList){
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
-        setPageSpells(spellList.slice(start, end));
     }
 
-    function handleSearch(event) {
-        event.preventDefault();
-        const search = searchTerm.toLowerCase();
-        const filteredSpells = spells.filter(spell => spell.name.toLowerCase().includes(search));
-        setFilteredSpells(filteredSpells);
-        changePage(filteredSpells);
-        setPage(1);
+    function fetchClasses(){
+        const config = {
+            method: 'GET',
+            url: `${apiUrl}/classes/spells/all`,
+        }
+        axios(config).then(response => {
+            console.log(response.data);
+            setClasses(response.data);
+        }).catch(error => {
+            if(error.response && error.response.status === 404) {
+                return null;
+            }
+            console.error(error);
+        })
     }
     
+    function fetchClassSpells(classId){
+        const config = {
+            method: 'GET',
+            url: `${apiUrl}/spells/class/${classId}`,
+        }
+        axios(config).then(response => {
+            setSpells(response.data);
+            setFilteredSpells(response.data);
+            changePage(response.data);
+            console.log(response.data);
+        }).catch(error => {
+            if(error.response && error.response.status === 404) {
+                console.error(error);
+                return null;
+            }
+            console.error(error);
+        })
+    }
+
+    function filterByName(spellList, name){
+        const fspells = spellList.filter(spell => spell.name.toLowerCase().includes(name.toLowerCase()));
+        return fspells;
+    }
+
+    function filterSpells(fspells){
+        fspells = filterByName(fspells, searchTerm);
+        setFilteredSpells(fspells);
+        changePage(fspells);
+        setPage(1);
+    }
+
+    function filterByClass(classId){
+        setClassSearch(classId);
+        setIsOpen(false);
+    }
 
     function Log(){
         console.log("Spells: ", spells);
         console.log("Page Spells: ", pageSpells);
+        console.log("Class Search: ", classSearch);
+        console.log("Classes: ", classes);
         console.log("Page: ", page);
     }
 
@@ -71,8 +166,16 @@ function SpellsPage(){
             <br></br>
             <span>Cantidad de conjuros: {filteredSpells.length}</span>
             <br></br><br></br>
-            <form className="gears-page-search-form" onSubmit={handleSearch}>
+            <form className="spells-page-search-form" onSubmit={handleSearch}>
                 <input type="text" placeholder="Buscar objetos..." className="spells-page-search-bar" value={searchTerm} onChange={e => setSearchTerm(e.target.value)}/>
+                <div style={{ position: 'relative', display: 'inline-block' }}>
+                  <button type="button" className="spells-page-search-button" onClick={() => setIsOpen(!isOpen)}>{"Clase: "}{classSearch ? class_dict[classSearch] : "Todas"}</button>
+                  {isOpen && (
+                        <div ref={dropdownRef}>
+                            <SpellsClassesDropbox classes={classes} changeClass={filterByClass}/>
+                        </div>
+                  )}
+                </div>
                 <button type="submit" className="spells-page-search-button">Buscar</button>
             </form>
             <br></br><br></br>
@@ -86,13 +189,13 @@ function SpellsPage(){
                     if(page > 1) {
                         setPage(page - 1);
                     }
-                }} className="spells-paginagion-button">{"<"}</button>
+                }} className="spells-pagination-button">{"<"}</button>
                 <span>Página {page}</span>
                 <button onClick={() => {
                     if((page * pageSize) < spells.length) {
                         setPage(page + 1);
                     }
-                }}>{">"}</button>
+                }} className="spells-pagination-button">{">"}</button>
             </div>
             
             <br></br><br></br>
