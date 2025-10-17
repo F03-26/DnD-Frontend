@@ -26,7 +26,7 @@ This repository has the code for the frontend of a Dungeons & Dragons character 
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/dnd-character-creator.git
+   git clone https://github.com/F03-26/DnD-Frontend.git
    ```
 2. Install dependencies:
    ```bash
