@@ -41,3 +41,8 @@ This repository has the code for the frontend of a Dungeons & Dragons character 
 5. Open http://localhost:5173 in your browser.
 
 **Note: It is required to have the Backend server running locally to work correctly. Consult the DnD_Backend repository to get instruccions on how to run its server locally: https://github.com/F03-26/DnD_Backend**
+
+## Author
+
+Fernando Arévalo
+Software Engineering Student @ Pontificia Universidad Católica de Chile
