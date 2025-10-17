@@ -45,4 +45,5 @@ This repository has the code for the frontend of a Dungeons & Dragons character 
 ## Author
 
 Fernando Arévalo
+
 Software Engineering Student @ Pontificia Universidad Católica de Chile
