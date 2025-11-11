@@ -1,6 +1,7 @@
 import axios from "axios";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import SmallFeatureDisplay from "../../../common/components/small-feature-display";
+import CloseCardButton from "../../../common/components/close-card-button";
 import "../../create-character.css";
 
 import strengthIcon from "../../../assets/abilities-icons/strength-icon.png";
@@ -44,6 +45,19 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter, chara
     const [errors, setError] = useState([]);
 
     const apiUrl = import.meta.env.VITE_API_URL;
+
+    const cardRef = useRef(null);
+
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (cardRef.current && !cardRef.current.contains(event.target)) {
+                setOverlay(false);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+
+    }, []);
 
     useEffect(() => {
 
@@ -393,7 +407,8 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter, chara
     return(
         <>
         <div className="overlay">
-            <div className="step1-panel">
+            <div className="step1-panel" ref={cardRef}>
+                <CloseCardButton closeCard={() => setOverlay(false)} />
                 <br></br>
                 <div className="step1-panel-header">
                     <img src={icon} className="step1-panel-img"></img>

@@ -23,6 +23,7 @@
     font-family: "Pixelify Sans", sans-serif;
     font-size: 2vh;
     border: white solid;
+    background-color: black;
 
     margin-left: 2vw;
     height: 25vh;
@@ -32,4 +33,10 @@
 
 .step6-textarea:hover:focus{
     border: yellow solid;
+}
+
+.step6-button{
+    background-color: #020051;
+    border: white solid;
+    font-size: 4vh;
 }

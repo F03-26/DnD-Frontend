@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import Step2Ability from "./step2-ability";
 import Step2Panel from "./step2-panel";
-import "./step2.css"
+import "./step2.css";
+import Step2Background from "./step2-background.jsx";
 
 function Step2({character, setCharacter, setStep}){
 
@@ -41,8 +41,7 @@ function Step2({character, setCharacter, setStep}){
         fetchAbilities();
     }, []);
 
-    function changeSelectedBackground(background, overlay){
-        setOverlay(overlay);
+    function changeSelectedBackground(background){
         setSelectedBackground(background)
     }
 
@@ -59,9 +58,11 @@ function Step2({character, setCharacter, setStep}){
             <span className="mainpage-subtitle">Paso 2: Escoge un Trasfondo</span>
             <br></br><br></br>
             <div className="step2">
-                {abilities.map((ability) => (
-                    <Step2Ability title={ability.type} key={ability.id} id={ability.id} backgrounds={backgrounds} setOverlay={changeSelectedBackground} class_={character.class}/>
-            ))}
+                <div className="step2-ability-box">
+                    {backgrounds.map((background, index) => (
+                        <Step2Background info={background} setOverlay={setOverlay} key={index} changeBackground={changeSelectedBackground}/>
+                    ))}
+                </div>
             </div>
         </>
     )

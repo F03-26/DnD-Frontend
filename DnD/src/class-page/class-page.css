@@ -1,3 +1,14 @@
+.class-page{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 15vh;
+}
+
+.class-page-title{
+    font-size: 4rem;
+}
+
 .class-list-item{
     background-color: #194f99;
     border: white solid;

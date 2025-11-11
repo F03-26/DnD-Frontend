@@ -1,7 +1,8 @@
 import Navbar from "../common/navbar/Navbar";
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import BackButton from "../common/components/back-button";
 import GridBox from "./components/grid-box";
 import NameCard from "./components/row-1/name-card";
 import "./character-sheet.css"
@@ -31,6 +32,8 @@ function CharacterSheet(){
     const [abilities, setAbilities] = useState([]);
     const [rollDice, setRollDice] = useState(false);
     const [dieSelected, setDieSelected] = useState(null);
+
+    const navigate = useNavigate();
 
     const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -70,9 +73,14 @@ function CharacterSheet(){
         console.log(abilities);
     }
 
+    function back(){
+        navigate(-1);
+    }
+
     return(
         <>
         <Navbar />
+        <BackButton back={back} />
         {rollDice && <DiceRollCard die={dieSelected} closeCard={() => setRollDice(false)}/>}
         <div className="sheet-container">
             <div className="sheet-grid">

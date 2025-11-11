@@ -39,6 +39,7 @@
     width: 50vw;
     height: 90vh;
     overflow-y: auto;
+    padding: 1rem;
 }
 
 .step1-panel-header{

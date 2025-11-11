@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from "react-router-dom";
+import BackButton from '../common/components/back-button';
 import Navbar from '../common/navbar/Navbar';
 import axios from 'axios';
 import './weapons-page.css';
@@ -10,6 +12,8 @@ function WeaponsPage(){
     const [filteredWeapons, setFilteredWeapons] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
     const [page, setPage] = useState(1);
+
+    const navigate = useNavigate();
 
     useEffect(() => {
         const apiUrl = import.meta.env.VITE_API_URL;
@@ -34,10 +38,15 @@ function WeaponsPage(){
         setPage(1);
     }
 
+    function back(){
+        navigate(-1);
+    }
+
     return(
         <>
         <Navbar />
         <div className="weapons-page">
+            <BackButton back={back} />
             <span className="weapons-page-title">Armas</span>
             <br></br>
             <span>Cantidad de armas: {filteredWeapons.length}</span>

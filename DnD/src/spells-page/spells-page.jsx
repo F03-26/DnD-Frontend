@@ -1,6 +1,7 @@
 import Navbar from "../common/navbar/Navbar";
 import "./spells-page.css";
 import { useEffect, useState, useRef } from 'react';
+import { useNavigate } from "react-router-dom";
 import SpellsList from "./spells-list";
 import SpellsGrid from "./spells-grid";
 import axios from 'axios';
@@ -9,6 +10,7 @@ import ListView from "../assets/common-icons/list-view.png";
 import GridView from "../assets/common-icons/grid-view.png";
 import SpellsClassesDropbox from "./spells-classes-dropbox";
 import SpellsLevelsDropdown from "./spell-levels-dropdown";
+import BackButton from "../common/components/back-button";
 
 function SpellsPage(){
 
@@ -24,6 +26,8 @@ function SpellsPage(){
     const [page, setPage] = useState(1);
     const [pageSpells, setPageSpells] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
+
+    const navigate = useNavigate();
 
     const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -178,10 +182,15 @@ function SpellsPage(){
         console.log("Page: ", page);
     }
 
+    function back(){
+        navigate(-1);
+    }
+
     return(
         <>
         <Navbar />
         <div className="spells-page">
+            <BackButton back={back} />
             <span className="spells-page-title">Conjuros</span>
             <br></br>
             <span>Cantidad de conjuros: {filteredSpells.length}</span>

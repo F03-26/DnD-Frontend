@@ -42,13 +42,9 @@ label{
   background-color: red;
   border: white solid;
   font-size: 4vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
   width: 5vh;
   height: 5vh;
-  position: relative;
-  top: 0%;
-  right: -47%;
+  position: absolute;
+  top: 5%;
+  right: 20%;
 }

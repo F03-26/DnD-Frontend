@@ -11,8 +11,8 @@ import Step6 from "./steps/step6/step6";
 import Step7 from "./steps/step7/step7";
 import Step8 from "./steps/step8/step8";
 
-import BackIcon from "../assets/common-icons/back-icon.png"
 import CharacterCard from "./character-card/character-card";
+import BackButton from "../common/components/back-button";
 
 function CreateCharacter(){
 
@@ -81,9 +81,7 @@ function CreateCharacter(){
         <>
         <Navbar />
         <br></br><br></br><br></br>
-        <button type="button" onClick={back} className="create-character-back">
-            <img src={BackIcon} className="create-character-img"/>
-        </button>
+        <BackButton back={back} />
         <CharacterCard character={character}/>
         <div className="create-character-body">
             {step === 1 && <Step1 character={character} setCharacter={setCharacter} setStep={setStep}/>}
