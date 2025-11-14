@@ -15,6 +15,21 @@ import XPBar from "./xp-bar";
 
 function NameCard({name, class_, race, level, xp}){
 
+    const iconDict = {
+            "Guerrero": FighterIcon,
+            "Pícaro": RogueIcon,
+            "Mago": WizardIcon,
+            "Clérigo": ClericIcon,
+            "Bárbaro": BarbarianIcon,
+            "Explorador": RangerIcon,
+            "Hechicero": SorcererIcon,
+            "Monje": MonkIcon,
+            "Paladín": PaladinIcon,
+            "Druida": DruidIcon,
+            "Brujo": WarlockIcon,
+            "Bardo": BardIcon
+        }
+
     return(
         <>
         <div className="card-sheet">
@@ -23,7 +38,7 @@ function NameCard({name, class_, race, level, xp}){
             </div>
             <div className="card-race-class" >
                 <span className="card-race-class">{race} {class_}</span>
-                <img src={FighterIcon} className="card-class-img"/>
+                <img src={iconDict[class_]} className="card-class-img"/>
             </div>
             <div className="xp-bar">
                 <XPBar xp={xp} minXp={0} maxXp={200} current_level={level} next_level={level + 1}/>
