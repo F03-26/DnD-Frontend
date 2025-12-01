@@ -9,6 +9,7 @@ import SheetMainPage from "./sheet-main-page";
 import SheetLevelsPage from "./sheet-levels-page";
 import SheetSpellsPage from "./sheet-spells-page";
 import "./character-sheet.css";
+import SheetSpellsListPage from "./sheet-spells-list-page";
 
 function CharacterSheet(){
 
@@ -106,7 +107,8 @@ function CharacterSheet(){
                 <SheetLevelsPage character={character} setCharacter={setCharacter} class_={class_}/>
             }
             {page === "Conjuros" && 
-                <SheetSpellsPage character={character} class_={class_}/>
+                <SheetSpellsListPage character={character} />
+                //<SheetSpellsPage character={character} class_={class_}/>
             }
         </div>
         <PlayerOptions setDieSelected={setDieSelected} setGeneralRollDice={setRollDice}/>
