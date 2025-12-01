@@ -26,7 +26,7 @@ import shieldIcon from "../../../assets/armor-icons/shield-icon.png";
 import InformationBox from "../../../common/components/information-box";
 import BigInformationBox from "../../../common/components/big-information-box";
 
-function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter, character}){
+function Step1Panel({setOverlay, title, icon, info, setCharacter, character, acceptClassSelection}){
 
     const [primaryAbilities, setPrimaryAbilities] = useState([1, null]);
     const [savingDice, setSavingDice] = useState([1, 2]);
@@ -54,6 +54,7 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter, chara
                 setOverlay(false);
             }
         };
+
         document.addEventListener("mousedown", handleClickOutside);
         return () => document.removeEventListener("mousedown", handleClickOutside);
 
@@ -150,7 +151,6 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter, chara
                     }
                 }
 
-                //console.log(toolArray);
                 setToolProfs(toolArray);
             }
         }
@@ -227,7 +227,6 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter, chara
         }
 
         handleToolProfs();
-        //handleStartEquip();
         fetchStartEquip();
         fetchSkillProfs();
         separateWeaponProfs();
@@ -370,7 +369,6 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter, chara
             profs = profs.concat(tp);
         }
 
-        // Hit point die
         c.hit_die = info.hit_point_die;
         
         c.profs = profs;
@@ -399,8 +397,7 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter, chara
     function Accept(){
         if(!verify()){
             changeCharacter();
-            setOverlay(false);
-            setStep(2);
+            acceptClassSelection();
         }
     }
 
@@ -455,10 +452,14 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter, chara
                         {skillProfs.map((skill) => (
                             isNaN(skill) &&
                                 <li key={parseInt(skill.id)}>
-                                    <input type="checkbox" checked={checkAbilityCheckbox(skill.id)} onChange={() => handleChangeAbilityCheckbox(skill.id)} />
-                                    <InformationBox text={skill.description}>
-                                        <span className="step1-panel-list">{skill.name}</span>
-                                    </InformationBox>
+                                    <label className="custom-checkbox">
+                                        <input type="checkbox" checked={checkAbilityCheckbox(skill.id)} onChange={() => handleChangeAbilityCheckbox(skill.id)} />
+                                        <span className="checkmark"></span>
+                                        <InformationBox text={skill.description}>
+                                            <span className="step1-panel-list">{skill.name}</span>
+                                        </InformationBox>
+                                    </label>
+                                    
                                 </li>
                         ))}
                     </ul>
@@ -500,10 +501,13 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter, chara
                             <ul>
                                 {toolProfs[0].tools.map((tool) => (
                                     <li key={tool.name}>
-                                        <input type="checkbox" checked={selectedTools.includes(tool)} onChange={() => handleChangeToolCheckbox(tool)}/>
-                                        <InformationBox text={tool.utilize}>
-                                            <span className="step1-panel-list">{tool.name}</span>
-                                        </InformationBox>
+                                        <label className="custom-checkbox">
+                                            <input type="checkbox" checked={selectedTools.includes(tool)} onChange={() => handleChangeToolCheckbox(tool)}/>
+                                            <span className="checkmark"></span>
+                                            <InformationBox text={tool.utilize}>
+                                                <span className="step1-panel-list">{tool.name}</span>
+                                            </InformationBox>
+                                        </label>
                                     </li>
                                 ))}
                             </ul>
@@ -564,10 +568,14 @@ function Step1Panel({setOverlay, title, icon, info, setStep, setCharacter, chara
                     <ul>
                         {selectedTools.map((tool, index) => (
                         <li key={'tool-' + index}>
-                            <input type="checkbox" checked={tool.id === selectedEquipTool.id} onChange={() => setSelectedEquipTool(tool)}/>
-                            <InformationBox text={tool.utilize}>
-                                <span className="step1-panel-list">{tool.name}</span>
-                            </InformationBox>
+                            <label className="custom-checkbox">
+                                <input type="checkbox" checked={tool.id === selectedEquipTool.id} onChange={() => setSelectedEquipTool(tool)}/>
+                                <span className="checkmark"></span>
+                                <InformationBox text={tool.utilize}>
+                                    <span className="step1-panel-list">{tool.name}</span>
+                                </InformationBox>
+                            </label>
+                            
                         </li>
                     ))}
                     </ul>

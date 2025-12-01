@@ -1,6 +1,6 @@
 import SpellBox from "./spell-box";
 
-function SpellsList({spells}){
+function SpellsList({spells, selectable=false, addSpell=null, isSelected=null}) {
 
     return(
         <>
@@ -8,7 +8,10 @@ function SpellsList({spells}){
             {spells.map((spell, index) => (
                 <SpellBox
                     key={spell.name + index}
-                    spell={spell} />
+                    spell={spell}
+                    selectable={selectable}
+                    addSpell={addSpell}
+                    isSelected={isSelected} />
             ))}
         </div>
         </>

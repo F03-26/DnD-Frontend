@@ -39,7 +39,7 @@ label{
 }
 
 .close-button{
-  background-color: red;
+  background-color: #a00000;
   border: white solid;
   font-size: 4vh;
   width: 5vh;
@@ -47,4 +47,9 @@ label{
   position: absolute;
   top: 5%;
   right: 20%;
+}
+
+.close-button:hover{
+  background-color: red;
+  transform: scale(1.1);
 }
