@@ -1,0 +1,64 @@
+.sheet-class-table-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.sheet-class-table{
+    width: 90%;
+}
+
+.sheet-class-table-header{
+    background-color: #020051;
+    color: white;
+    padding: 0.5vh 0.5vw;
+    font-size: 4vh;
+}
+
+.level-column{
+    width: 10%;
+    border: white solid;
+}
+
+.proficiency-bonus-column{
+    width: 30%;
+    border: white solid;
+}
+
+.feature-1-column{
+    width: 20%;
+    border: white solid;
+}
+
+.feature-2-column{
+    width: 20%;
+    border: white solid;
+}
+
+.feature-3-column{
+    width: 20%;
+    border: white solid;
+}
+
+.current-level-row{
+    border: #ffcc00 solid;
+    transform: scale(1.02);
+    box-shadow: 1vh 0.5vw black;
+}
+
+.sheet-class-table-item{
+    background-color: #194d95;
+    font-size: 2em;
+    padding: 0.5vh 0.5vw;
+    text-align: center;
+}
+
+.sheet-class-table-item-current-level{
+    background-color: #2781ff;
+    border: #ffcc00 solid;
+    font-size: 2em;
+    padding: 0.5vh 0.5vw;
+    text-align: center;
+
+}

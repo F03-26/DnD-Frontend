@@ -9,6 +9,8 @@ import D8Icon from "../assets/dice-icons/d8.png";
 import D6Icon from "../assets/dice-icons/d6.png";
 import D4Icon from "../assets/dice-icons/d4.png";
 
+import CloseCardButton from "../common/components/close-card-button";
+
 function DiceRollCard({ die, closeCard }) {
 
     const [rolling, setRolling] = useState(false);
@@ -55,7 +57,7 @@ function DiceRollCard({ die, closeCard }) {
     return (
         <div className="overlay">
             <div className="dice-roll-card">
-                <button className="close-button" onClick={closeCard}>X</button>
+                <CloseCardButton closeCard={closeCard} />
                 <span className="dice-roll-result">{result}</span>
                 <br></br>
                 

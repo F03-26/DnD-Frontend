@@ -1,7 +1,9 @@
 import "./gears-page.css";
 import Navbar from "../common/navbar/Navbar";
 import { useEffect, useState } from 'react';
+import { useNavigate } from "react-router-dom";
 import axios from 'axios';
+import BackButton from "../common/components/back-button";
 import GearsList from "./gears-list";
 import ListView from "../assets/common-icons/list-view.png";
 import GridView from "../assets/common-icons/grid-view.png";
@@ -15,6 +17,8 @@ function GearsPage() {
     const [view, setView] = useState("list");
     const [searchTerm, setSearchTerm] = useState('');
     const apiUrl = import.meta.env.VITE_API_URL;
+
+    const navigate = useNavigate();
 
     const pageSize = 20;
 
@@ -56,10 +60,15 @@ function GearsPage() {
         console.log("Page: ", page);
     }
 
+    function back(){
+        navigate(-1);
+    }
+
     return (
         <>
         <Navbar />
         <div className="spells-page">
+            <BackButton back={back} />
             <span className="spells-page-title">Objetos</span>
             <br></br>
             <span>Cantidad de objetos: {gears.length}</span>

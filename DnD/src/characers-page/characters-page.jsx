@@ -1,7 +1,9 @@
 import "./characters-page.css";
 import Navbar from "../common/navbar/Navbar";
+import BackButton from "../common/components/back-button";
 import CharactersBox from "./characters-box";
 import { useEffect, useState } from 'react';
+import { useNavigate } from "react-router-dom";
 import axios from 'axios';
 
 function CharactersPage() {
@@ -10,6 +12,8 @@ function CharactersPage() {
     const [characters, setCharacters] = useState([]);
 
     const apiUrl = import.meta.env.VITE_API_URL;
+
+    const navigate = useNavigate();
 
     useEffect(() => {
 
@@ -27,10 +31,15 @@ function CharactersPage() {
 
     }, []);
 
+    function back(){
+        navigate(-1);
+    }
+
     return (
         <>
         <Navbar />
         <div className="characters-page-body">
+            <BackButton back={back} />
             <span className="characters-page-title">Tus Personajes</span>
             <div className="characters-box-grid">
                 {characters.length > 0 ? (

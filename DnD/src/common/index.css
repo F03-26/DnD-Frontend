@@ -39,16 +39,17 @@ label{
 }
 
 .close-button{
-  background-color: red;
+  background-color: #a00000;
   border: white solid;
   font-size: 4vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
   width: 5vh;
   height: 5vh;
-  position: relative;
-  top: 0%;
-  right: -47%;
+  position: absolute;
+  top: 5%;
+  right: 20%;
+}
+
+.close-button:hover{
+  background-color: red;
+  transform: scale(1.1);
 }

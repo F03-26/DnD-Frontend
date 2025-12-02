@@ -349,29 +349,43 @@ function Step8({character, setCharacter}){
     async function createProfs(){
         const responses = await Promise.all(
             character.profs.map(prof => {
-                if(prof.type === 'skill'){
+                try{
+                    if(prof.type === 'skill'){
+                            const config = {
+                            method: 'POST',
+                            url: `${apiUrl}/proficiencies`,
+                            data: {type: prof.type, data: prof.data.name, character_id: characterId}
+                        };
+                        return axios(config);
+                    }
+                    else if(prof.type === 'saving die'){
                         const config = {
-                        method: 'POST',
-                        url: `${apiUrl}/proficiencies`,
-                        data: {type: prof.type, data: prof.data.name, character_id: characterId}
-                    };
-                    return axios(config);
+                            method: 'POST',
+                            url: `${apiUrl}/proficiencies`,
+                            data: {type: prof.type, data: prof.data.type, character_id: characterId}
+                        };
+                        return axios(config);
+                    }
+                    else if(prof.type === 'tool'){
+                        const config = {
+                            method: 'POST',
+                            url: `${apiUrl}/proficiencies`,
+                            data: {type: prof.type, data: prof.data.name, character_id: characterId}
+                        };
+                        return axios(config);
+                    }
+                    else{
+                        const config = {
+                            method: 'POST',
+                            url: `${apiUrl}/proficiencies`,
+                            data: {type: prof.type, data: prof.data, character_id: characterId}
+                        };
+                        console.log({type: prof.type, data: prof.data, character_id: characterId})
+                        return axios(config);
+                    }
                 }
-                else if(prof.type === 'saving die'){
-                    const config = {
-                        method: 'POST',
-                        url: `${apiUrl}/proficiencies`,
-                        data: {type: prof.type, data: prof.data.type, character_id: characterId}
-                    };
-                    return axios(config);
-                }
-                else{
-                    const config = {
-                        method: 'POST',
-                        url: `${apiUrl}/proficiencies`,
-                        data: {type: prof.type, data: prof.data, character_id: characterId}
-                    };
-                    return axios(config);
+                catch(error){
+                    console.log("Prof:", prof.type);
                 }
             })
         )

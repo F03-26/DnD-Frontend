@@ -31,8 +31,8 @@ function SignIn(){
             setUsername(response.data.username);
             navigate('/home');
         }).catch((error) => {
-            console.log(error);
-            setError(error.response.data.error)
+            console.log("Error:", error);
+            setError(error.message)
         })
     };
 

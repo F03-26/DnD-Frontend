@@ -1,7 +1,9 @@
 import Navbar from "../common/navbar/Navbar";
 import { useEffect, useState } from 'react';
+import { useNavigate } from "react-router-dom";
 import axios from 'axios';
 import "./armor-page.css";
+import BackButton from "../common/components/back-button";
 import ArmorList from "./armor-list";
 
 function ArmorPage(){
@@ -10,6 +12,7 @@ function ArmorPage(){
     const [filteredArmor, setFilteredArmor] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
     const [page, setPage] = useState(1);
+    const navigate = useNavigate();
     const apiUrl = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
@@ -35,10 +38,15 @@ function ArmorPage(){
         setPage(1);
     }
 
+    function back(){
+        navigate(-1);
+    }
+
     return (
         <>
         <Navbar />
         <div className="armor-page">
+            <BackButton back={back} />
             <span className="armor-page-title">Armaduras</span>
             <br></br>
             <span>Cantidad de armaduras: {filteredArmor.length}</span>

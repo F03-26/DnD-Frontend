@@ -343,7 +343,8 @@ function CharacterCard({character}){
                             </td>
                         </tr></thead>
                         {character.weapons.map((weapon, index) => (
-                            <tbody><tr key={'weapons-' + index}>
+                            <tbody key={'weapons-' + index}>
+                                <tr>
                                 <td className="character-card-weapons-element">
                                     <BigInformationBox item={'weapon'} data={weapon}>
                                         <span className="character-card-ability-item">{weapon.name}</span>
@@ -357,7 +358,8 @@ function CharacterCard({character}){
                                 <td className="character-card-weapons-element">
                                     <span className="character-card-ability-item">{weapon.damage_die} {weapon.damage_type}</span>
                                 </td>
-                            </tr></tbody>
+                            </tr>
+                            </tbody>
                         ))}
                     </table>
                     <br></br><br></br>

@@ -24,11 +24,13 @@ import OrcIcon from "../assets/races-icons/orc-icon.png";
 import TieflingIcon from "../assets/races-icons/tiefling-icon.png";
 
 
-import { useNavigate } from "react-router-dom"
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 function CharactersBox({ character }){
 
     const navigate = useNavigate();
+    const apiUrl = import.meta.env.VITE_API_URL;
 
     function onClick() {
         navigate(`/character-sheet/${character.id}`);
@@ -64,6 +66,16 @@ function CharactersBox({ character }){
             "Semiorco": OrcIcon
         }
 
+    async function deleteCharacter(){
+        try{
+            const response = await axios.delete(`${apiUrl}/character/${character.id}`);
+            console.log(response.status);
+        }
+        catch(error){
+            console.log(error);
+        }
+    }
+
     return(
         <>
         <div className="characters-box-button">
@@ -86,7 +98,7 @@ function CharactersBox({ character }){
             <div className="characters-box-buttons-container">
                 <button className="characters-box-button-view" onClick={onClick}>Ver</button>
                 <button className="characters-box-button-edit">Editar</button>
-                <button className="characters-box-button-delete">Eliminar</button>
+                <button className="characters-box-button-delete" onClick={deleteCharacter}>Eliminar</button>
             </div>
         </div>
         </>

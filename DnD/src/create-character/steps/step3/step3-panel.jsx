@@ -115,14 +115,20 @@ function Step3Panel({index, setOverlay, character, setCharacter, setStep}){
             <span className="step1-panel-primaryAbilities-title">Tamaño</span>
             <div className="step1-panel-primaryAbilities">
                 {sizes.length > 1 && 
+                <div className="step1-panel-skilllist">
                     <ul>
                        {sizes.map((size) => (
                             <li key={size}>
-                                <input type="checkbox" onChange={() => setSelectedSize(size)} checked={selectedSize === size}/>
-                                <span className="step1-panel-list">{size}</span>
+                                <label className="custom-checkbox">
+                                    <input type="checkbox" onChange={() => setSelectedSize(size)} checked={selectedSize === size}/>
+                                    <span className="checkmark"></span>
+                                    <span className="step1-panel-list">{size}</span>
+                                </label>
+                                
                             </li>
                     ))} 
                     </ul>
+                </div>
                 }
                 {sizes.length === 1 && 
                     <SmallFeatureDisplay name={sizes[0]} />

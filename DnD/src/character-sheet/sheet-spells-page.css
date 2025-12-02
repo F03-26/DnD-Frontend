@@ -1,0 +1,58 @@
+.sheet-spells-table-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.sheet-spells-table{
+    width: 90%;
+}
+
+.sheet-spells-table-header{
+    background-color: #020051;
+    color: white;
+    padding: 0.5vh 0.5vw;
+    font-size: 4vh;
+}
+
+.level-column{
+    width: 10%;
+    border: white solid;
+}
+
+.cantrips-column{
+    width: 5%;
+    border: white solid;
+}
+
+.prepared-spells-column{
+    width: 10%;
+    border: white solid;
+}
+
+.spell-slot-column{
+    width: 5%;
+    border: white solid;
+}
+
+.current-level-row{
+    border: #ffcc00 solid;
+    transform: scale(1.02);
+    box-shadow: 1vh 0.5vw black;
+}
+
+.sheet-spells-table-item{
+    background-color: #194d95;
+    font-size: 2em;
+    padding: 0.5vh 0.5vw;
+    text-align: center;
+}
+
+.sheet-spells-table-item-current-level{
+    background-color: #2781ff;
+    border: #ffcc00 solid;
+    font-size: 2em;
+    padding: 0.5vh 0.5vw;
+    text-align: center;
+}

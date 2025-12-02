@@ -14,6 +14,8 @@ import WizardIcon from "../../../assets/classes-icons/wizard-icon.png"
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Step1Panel from "./step1-panel";
+import SpellSelection from "../../spell-selection";
+import "./step1.css";
 
 function Step1({character, setCharacter, setStep}){
 
@@ -21,6 +23,9 @@ function Step1({character, setCharacter, setStep}){
     const [overlay, setOverlay] = useState(false);
 
     const [classesInfo, setClassesInfo] = useState([]);
+    const [classInfo, setClassInfo] = useState(null);
+
+    const [spellsOverlay, setSpellsOverlay] = useState(false);
 
     const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -29,13 +34,25 @@ function Step1({character, setCharacter, setStep}){
             try {
                 const response = await axios.get(`${apiUrl}/classes/`);
                 setClassesInfo(response.data);
+                console.log(response.data);
             }
             catch(error){
                 console.log(`Error: ${error.message}`);
             }
         }
         fetchClasses();
-    }, [])
+    }, []);
+
+    async function fetchClassInfo(info){
+        try {
+            const response = await axios.get(`${apiUrl}/classes/${info.id}`);
+            setClassInfo(response.data);
+            console.log(response.data);
+        }
+        catch(error){
+            console.log(`Error: ${error.message}`);
+        }
+    }
 
     const icon_dict = {
         "Guerrero": FighterIcon,
@@ -69,14 +86,39 @@ function Step1({character, setCharacter, setStep}){
 
     function changeClass(c){
         setClass(c);
-        setOverlay(true);    
+        fetchClassInfo(classesInfo[class_dict[c]]);
+        setOverlay(true);
+    }
+
+    function changeSpellsOverlay(){
+        setSpellsOverlay(false);
+        console.log("Closed spells overlay");
+    }
+
+    function acceptClassSelection(){
+        setOverlay(false);
+        if(classInfo.ClassesLevelSpells.length > 0){
+            setSpellsOverlay(true);
+        }
+        else{
+            setStep(2);
+        }
+    }
+
+    function acceptSpellSelection(spells){
+        console.log("Accepted spell selection:", spells);
+        setCharacter({...character, spells: spells});
+        setSpellsOverlay(false);
+        setStep(2);
     }
 
     return(
         <>
+        {spellsOverlay && <SpellSelection class_={classesInfo[class_dict[class_]]} setOverlay={changeSpellsOverlay}
+                                          acceptSpellSelection={acceptSpellSelection}/>}
         {overlay && <Step1Panel setOverlay={setOverlay} title={class_} icon={icon_dict[class_]} 
-                                info={classesInfo[class_dict[class_]]} setStep={setStep} 
-                                setCharacter={setCharacter} character={character}/>}
+                                info={classesInfo[class_dict[class_]]} setCharacter={setCharacter}
+                                character={character} acceptClassSelection={acceptClassSelection}/>}
         
         <span className="mainpage-title">Crear Personaje</span>
         <br></br>

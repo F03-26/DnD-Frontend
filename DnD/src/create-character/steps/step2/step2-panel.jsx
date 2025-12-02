@@ -191,10 +191,13 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
                         <ul>
                             {toolProfs.map((tool) => (
                                 <li key={tool.id}>
-                                    <input type="checkbox" checked={selectedTools.includes(tool)} onChange={() => handleChangeToolCheckbox(tool)}/>
-                                    <InformationBox text={tool.utilize}>
-                                        <span className="step1-panel-list">{tool.name}</span>
-                                    </InformationBox>
+                                    <label className="custom-checkbox">
+                                        <input type="checkbox" checked={selectedTools.includes(tool)} onChange={() => handleChangeToolCheckbox(tool)}/>
+                                        <span className="checkmark"></span>
+                                        <InformationBox text={tool.utilize}>
+                                            <span className="step1-panel-list">{tool.name}</span>
+                                        </InformationBox>
+                                    </label>
                                 </li>
                             ))}
                             </ul>
