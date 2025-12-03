@@ -12,6 +12,14 @@
 
 input{
   font-family: "Jersey 10", sans-serif;
+  background-color: black;
+  font-size: 2vh;
+  letter-spacing: 1px;
+}
+
+textarea{
+  font-family: "Jersey 10", sans-serif;
+  background-color: black;
   font-size: 2vh;
   letter-spacing: 1px;
 }

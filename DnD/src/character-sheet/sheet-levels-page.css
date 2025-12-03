@@ -1,8 +1,23 @@
+.sheet-levels-page{
+    display: flex;
+    gap: 0.5%;
+}
+
+.sheet-levels-page-content{
+    width: 100%;
+    margin-left: 20%;
+    display: flex;
+    flex-direction: column;
+    gap: 0%;
+
+}
+
 .sheet-class-table-container{
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
 }
 
 .sheet-class-table{
@@ -61,4 +76,56 @@
     padding: 0.5vh 0.5vw;
     text-align: center;
 
+}
+
+.sheet-levels-page-options{
+    width: 15%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 2vh 1vw;
+    background-color: #020051;
+    border: white solid;
+    box-shadow: 0.5vh 0.5vw 1vh black;
+    position: fixed;
+}
+
+.sheet-levels-feature-group{
+    display: flex;
+    flex-direction: column;
+    background-color: #020051;
+    border: white solid;
+    padding: 2%;
+    gap: 2vh;
+    margin-bottom: 4vh;
+}
+
+.sheet-levels-feature-group-active{
+    display: flex;
+    flex-direction: column;
+    background-color: #194d95;
+    border: yellow solid;
+    padding: 2%;
+    gap: 2vh;
+    margin-bottom: 4vh;
+}
+
+.sheet-levels-feature-level-header{
+    font-size: 5rem;
+    text-align: center;
+}
+
+.sheet-levels-feature-item{
+    font-size: 3rem;
+}
+
+.sheet-levels-feature-description{
+    font-size: 1rem;
+}
+
+.sheet-levels-feature-list-strong{
+    font-weight: bold;
+    color: yellow;
 }

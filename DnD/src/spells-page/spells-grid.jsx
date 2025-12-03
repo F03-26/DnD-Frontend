@@ -1,6 +1,6 @@
 import SpellBox from "./spell-box";
 
-function SpellsList({spells, selectable=false, addSpell=null, isSelected=null}) {
+function SpellsGrid({spells, selectable=false, addSpell=null, isSelected=null}) {
 
     return(
         <>
@@ -19,4 +19,4 @@ function SpellsList({spells, selectable=false, addSpell=null, isSelected=null}) 
     )
 }
 
-export default SpellsList;
+export default SpellsGrid;
