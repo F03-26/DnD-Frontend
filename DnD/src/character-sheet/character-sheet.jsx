@@ -2,14 +2,13 @@ import Navbar from "../common/navbar/Navbar";
 import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import BackButton from "../common/components/back-button";
 import PlayerOptions from "./player-options";
-import DiceRollCard from "./dice-roll-card";
 import SheetMainPage from "./sheet-main-page";
+import SheetPersonalityPage from "./sheet-personality-page";
 import SheetLevelsPage from "./sheet-levels-page";
 import SheetSpellsPage from "./sheet-spells-page";
+import DiceRollCard from "./dice-roll-card";
 import "./character-sheet.css";
-import SheetSpellsListPage from "./sheet-spells-list-page";
 
 function CharacterSheet(){
 
@@ -57,9 +56,10 @@ function CharacterSheet(){
 
         async function fetchClass(){
             try{
-                const response = await axios.get(`${apiUrl}/classes/${character.Class.id}`);
-                console.log(response.data);
-                setClass(response.data);
+                if(character){
+                    const response = await axios.get(`${apiUrl}/classes/${character.Class.id}`);
+                    setClass(response.data)
+                };
             }
             catch(error){
                 console.log(error);
@@ -74,6 +74,7 @@ function CharacterSheet(){
 
     function changePage(pageName){
         setPage(pageName);
+        window.scrollTo(0, 0);
     }
 
     function Log(){
@@ -88,30 +89,23 @@ function CharacterSheet(){
     return(
         <>
         <Navbar />
-        <BackButton back={back} />
         {rollDice && <DiceRollCard die={dieSelected} closeCard={() => setRollDice(false)}/>}
-        <div className="sheet-pages-buttons">
-            {pagesList.map((p, index) => (
-                <button type="button"
-                 className={page === p ? "sheet-pages-button-selected" : "sheet-pages-button"}
-                 onClick={() => changePage(p)} key={index}>
-                    {p}
-                </button>
-            ))}
-        </div>
         <div className="sheet-container">
             {page === "Principal" && 
                 <SheetMainPage character={character} setCharacter={setCharacter} abilities={abilities} />
             }
+            {page === "Personalidad" && 
+                <SheetPersonalityPage character={character} setCharacter={setCharacter}/>
+            }
             {page === "Niveles" && 
                 <SheetLevelsPage character={character} setCharacter={setCharacter} class_={class_}/>
             }
-            {page === "Conjuros" && 
-                <SheetSpellsListPage character={character} />
-                //<SheetSpellsPage character={character} class_={class_}/>
+            {page === "Conjuros" &&
+                <SheetSpellsPage character={character} class_={class_}/>
             }
+
         </div>
-        <PlayerOptions setDieSelected={setDieSelected} setGeneralRollDice={setRollDice}/>
+        <PlayerOptions setDieSelected={setDieSelected} setGeneralRollDice={setRollDice} page={page} changePage={changePage}/>
         <br /><br />
         </>
     )

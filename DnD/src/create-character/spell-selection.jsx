@@ -181,6 +181,7 @@ function SpellSelection({class_, setOverlay, acceptSpellSelection}) {
                  <SpellsGrid spells={filteredSpells} selectable={true} addSpell={clickedSpell} isSelected={isSelected} /> :
                  <SpellsList spells={filteredSpells} selectable={true} addSpell={clickedSpell} isSelected={isSelected} />
                 }
+                <br></br><br></br>
                 <div className="step1-spells-panel-buttons-container">
                     <button type="button" className="step1-spells-panel-submit-button" onClick={accept}>Aceptar Conjuros Seleccionados</button>
                     <button type="button" className="step1-spells-panel-cancel-button" onClick={closeOverlay}>Cancelar</button>

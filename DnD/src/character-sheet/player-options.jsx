@@ -9,12 +9,14 @@ import D8Icon from "../assets/dice-icons/d8.png";
 import D6Icon from "../assets/dice-icons/d6.png";
 import D4Icon from "../assets/dice-icons/d4.png";
 
-function PlayerOptions({setDieSelected, setGeneralRollDice}) {
+function PlayerOptions({setDieSelected, setGeneralRollDice, page, changePage}) {
 
     const [rollDice, setRollDice] = useState(false);
     const diceIcons = [D20Icon, D12Icon, D10Icon, D8Icon, D6Icon, D4Icon];
     const rollDiceRef = useRef(null);
     const buttonRef = useRef(null);
+
+    const pagesList = ["Principal", "Personalidad", "Niveles", "Conjuros"];
 
     const navigate = useNavigate();
 
@@ -25,6 +27,7 @@ function PlayerOptions({setDieSelected, setGeneralRollDice}) {
     };
 
     function handleDiceClick(die) {
+        console.log(`Dado seleccionado: D${die}`);
         setDieSelected(die);
         setGeneralRollDice(true);
         setRollDice(false);
@@ -59,11 +62,24 @@ function PlayerOptions({setDieSelected, setGeneralRollDice}) {
                 </div>
             )}
             <div className="player-options-banner">
-                <button className="roll-dice-button" ref={buttonRef} onClick={() => setRollDice(!rollDice)}>Tirar Dados
-
-                    
-                </button>
-                <button className="exit-button" onClick={handleExit}>Salir</button>
+                <div>
+                    <button className="roll-dice-button" ref={buttonRef} onClick={() => setRollDice(!rollDice)}>
+                        Tirar Dados
+                    </button>
+                </div>
+                <div className="player-options-pages-buttons">
+                    {pagesList.map((p, index) => (
+                        <button type="button"
+                        className={page === p ? "sheet-pages-button-selected" : "sheet-pages-button"}
+                        onClick={() => changePage(p)} key={index}>
+                            {p}
+                        </button>
+                    ))}
+                </div>
+                
+                <div>
+                    <button className="exit-button" onClick={handleExit}>Salir</button>
+                </div>
             </div>
             
         </div>

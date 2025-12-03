@@ -1,7 +1,6 @@
 .spells-page{
     margin-top: 12vh;
     text-align: center;
-    padding: 1rem;
 }
 
 .spells-page-title{
@@ -66,6 +65,7 @@
     display: flex;
     flex-direction: column;
     padding: 2rem;
+    width: 95%;
 }
 
 .spells-list table {
@@ -80,6 +80,7 @@
     border: white solid;
     height: 8vh;
     cursor: pointer;
+    text-align: center;
 }
 
 .spells-list-item-selected{
@@ -91,6 +92,18 @@
 
 .spells-list-item img{
     height: 3vh;
+    width: auto;
+}
+
+.spell-category-school{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.spell-category-school img{
+    height: 2vh;
     width: auto;
 }
 

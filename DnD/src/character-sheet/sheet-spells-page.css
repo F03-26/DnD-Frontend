@@ -1,3 +1,70 @@
+.sheet-spells-page{
+    display: flex;
+    gap: 0.5%
+}
+
+.sheet-spells-page-options{
+    width: 15%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 2vh 1vw;
+    background-color: #020051;
+    border: white solid;
+    box-shadow: 0.5vh 0.5vw 1vh black;
+    position: fixed;
+}
+
+.sheet-spells-page-option-button{
+    width: 100%;
+    height: 3em;
+    background-color: #194d95;
+    border: white solid;
+    font-size: 1.5em;
+}
+
+.sheet-spells-page-option-button-selected{
+    width: 100%;
+    height: 3em;
+    background-color: #2eb000;
+    border: white solid;
+    font-size: 1.5em;
+}
+
+.sheet-spells-page-option-button:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    transform: scale(1.05);
+}
+
+.sheet-spells-page-option-button-selected:hover{
+    background-color: #55ff00;
+    border: yellow solid;
+    transform: scale(1.05);
+}
+
+.sheet-spells-page-content{
+    width: 100%;
+    margin-left: 20%;
+    display: flex;
+    flex-direction: column;
+    gap: 0%;
+
+}
+
+.sheet-spells-subtitle{
+    font-size: 3em;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: -1%;
+    margin-top: 1%;
+}
+
 .sheet-spells-table-container{
     display: flex;
     flex-direction: column;
