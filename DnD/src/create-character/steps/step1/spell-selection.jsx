@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
-import SpellsGrid from "../spells-page/spells-grid"
+import SpellsGrid from "../../../spells-page/spells-grid"
 import axios from 'axios';
-import SpellsList from "../spells-page/spells-list";
-import ListView from "../assets/common-icons/list-view.png";
-import GridView from "../assets/common-icons/grid-view.png";
-import CloseCardButton from "../common/components/close-card-button";
+import SpellsList from "../../../spells-page/spells-list";
+import ListView from "../../../assets/common-icons/list-view.png";
+import GridView from "../../../assets/common-icons/grid-view.png";
+import CloseCardButton from "../../../common/components/close-card-button";
 import SpellSelectedBox from "./spell-selected-box";
 
 function SpellSelection({class_, setOverlay, acceptSpellSelection}) {
@@ -52,11 +52,6 @@ function SpellSelection({class_, setOverlay, acceptSpellSelection}) {
         fetchLevelSpells();
         fetchAllSpells();
     }, []);
-
-    function addSpellForCharacter(spell){
-        console.log("Adding spell to character:", spell);
-
-    }
 
     function filterByLevel(spellList, level){
         if(level === null) {
@@ -139,54 +134,53 @@ function SpellSelection({class_, setOverlay, acceptSpellSelection}) {
     return(
         <>
         <div className="overlay">
-            
-            <div className="step1-spells-panel">
-                <CloseCardButton closeCard={closeOverlay} />
-                <span className="step1-spells-panel-title">Selecciona tus Conjuros Iniciales</span>
-                <span className="step1-spells-panel-subtitle">Trucos Seleccionados:</span>
-                <span className="step1-spells-panel-subtitle">{selectedCantrips.length} / {levelSpells[0].cantrips}</span>
-                <div className="step1-spells-panel-selected-cantrips-list">
-                    {selectedCantrips.map((spell, index) => (
-                        <SpellSelectedBox key={index} spell={spell} removeSpell={removeSpell}/>
-                    ))}
-                </div>
-                <br></br>
-                <span className="step1-spells-panel-subtitle">Conjuros Seleccionados:</span>
-                <span className="step1-spells-panel-subtitle">{selectedSpells.length} / {levelSpells[0].prepared_spells}</span>
-                <div className="step1-spells-panel-selected-cantrips-list">
-                    {selectedSpells.map((spell, index) => (
-                        <SpellSelectedBox key={index} spell={spell} removeSpell={removeSpell}/>
-                    ))}
-                </div>
-                <br></br>
-                <div>
-                    <label className="step1-spells-panel-subtitle">Nivel de Conjuro: </label>
-                    <div className="step1-spells-panel-selected-cantrips-list">
-                        <button type="button" className={(levelSearch === 0 ? " spell-select-level-button-selected" : "spell-select-level-button")} onClick={() => setFilteredSpellsByLevelAndName(0)}>Truco</button>
-                        <button type="button" className={(levelSearch === 1 ? " spell-select-level-button-selected" : "spell-select-level-button")} onClick={() => setFilteredSpellsByLevelAndName(1)}>1</button>
-                    </div>
-                    <br></br>
-                    <form className="spells-page-search-form" onSubmit={submitName}>
-                        <input type="text" placeholder="Buscar conjuros..." className="spells-page-search-bar" value={searchTerm} onChange={e => setSearchTerm(e.target.value)}/>
-                        <button type="submit" className="spells-page-search-button">Buscar</button>
-                    </form>
-                </div>
-                <br></br>
-                <span className="step1-spells-panel-subtitle">Cantidad de conjuros: {filteredSpells.length}</span>
-                <div className="spells-page-view-buttons-container">
-                    <button onClick={() => setViewType("list")} className="spells-page-view-buttons"><img src={ListView}/></button>
-                    <button onClick={() => setViewType("grid")} className="spells-page-view-buttons"><img src={GridView}/></button>
-                </div>
-                {viewType === "grid" ?
-                 <SpellsGrid spells={filteredSpells} selectable={true} addSpell={clickedSpell} isSelected={isSelected} /> :
-                 <SpellsList spells={filteredSpells} selectable={true} addSpell={clickedSpell} isSelected={isSelected} />
-                }
-                <br></br><br></br>
-                <div className="step1-spells-panel-buttons-container">
-                    <button type="button" className="step1-spells-panel-submit-button" onClick={accept}>Aceptar Conjuros Seleccionados</button>
-                    <button type="button" className="step1-spells-panel-cancel-button" onClick={closeOverlay}>Cancelar</button>
-                </div>
+        <div className="step1-spells-panel">
+            <CloseCardButton closeCard={closeOverlay} />
+            <span className="step1-spells-panel-title">Selecciona tus Conjuros Iniciales</span>
+            <span className="step1-spells-panel-subtitle">Trucos Seleccionados:</span>
+            <span className="step1-spells-panel-subtitle">{selectedCantrips.length} / {levelSpells[0].cantrips}</span>
+            <div className="step1-spells-panel-selected-cantrips-list">
+                {selectedCantrips.map((spell, index) => (
+                    <SpellSelectedBox key={index} spell={spell} removeSpell={removeSpell}/>
+                ))}
             </div>
+            <br></br>
+            <span className="step1-spells-panel-subtitle">Conjuros Seleccionados:</span>
+            <span className="step1-spells-panel-subtitle">{selectedSpells.length} / {levelSpells[0].prepared_spells}</span>
+            <div className="step1-spells-panel-selected-cantrips-list">
+                {selectedSpells.map((spell, index) => (
+                    <SpellSelectedBox key={index} spell={spell} removeSpell={removeSpell}/>
+                ))}
+            </div>
+            <br></br>
+            <div>
+                <label className="step1-spells-panel-subtitle">Nivel de Conjuro: </label>
+                <div className="step1-spells-panel-selected-cantrips-list">
+                    <button type="button" className={(levelSearch === 0 ? " spell-select-level-button-selected" : "spell-select-level-button")} onClick={() => setFilteredSpellsByLevelAndName(0)}>Truco</button>
+                    <button type="button" className={(levelSearch === 1 ? " spell-select-level-button-selected" : "spell-select-level-button")} onClick={() => setFilteredSpellsByLevelAndName(1)}>1</button>
+                </div>
+                <br></br>
+                <form className="spells-page-search-form" onSubmit={submitName}>
+                    <input type="text" placeholder="Buscar conjuros..." className="spells-page-search-bar" value={searchTerm} onChange={e => setSearchTerm(e.target.value)}/>
+                    <button type="submit" className="spells-page-search-button">Buscar</button>
+                </form>
+            </div>
+            <br></br>
+            <span className="step1-spells-panel-subtitle">Cantidad de conjuros: {filteredSpells.length}</span>
+            <div className="spells-page-view-buttons-container">
+                <button onClick={() => setViewType("list")} className="spells-page-view-buttons"><img src={ListView}/></button>
+                <button onClick={() => setViewType("grid")} className="spells-page-view-buttons"><img src={GridView}/></button>
+            </div>
+            {viewType === "grid" ?
+                <SpellsGrid spells={filteredSpells} selectable={true} addSpell={clickedSpell} isSelected={isSelected} /> :
+                <SpellsList spells={filteredSpells} selectable={true} addSpell={clickedSpell} isSelected={isSelected} />
+            }
+            <br></br><br></br>
+            <div className="step1-spells-panel-buttons-container">
+                <button type="button" className="step1-spells-panel-submit-button" onClick={accept}>Aceptar Conjuros Seleccionados</button>
+                <button type="button" className="step1-spells-panel-cancel-button" onClick={closeOverlay}>Cancelar</button>
+            </div>
+        </div>
         </div>
         </>
     )

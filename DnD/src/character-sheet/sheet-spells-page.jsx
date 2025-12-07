@@ -2,8 +2,9 @@ import React from "react";
 import { useState, useEffect } from "react";
 import SheetSpellsLevelsListPage from "./sheet-spells-levels-list-page";
 import SheetSpellsListPage from "./sheet-spells-list-page";
+import SheetSpellsAdd from "./sheet-spells-add";
 
-function SheetSpellsPage({character, class_}) {
+function SheetSpellsPage({character, setCharacter, class_}) {
 
     const [page, setPage] = useState("Niveles de Conjuros");
     const [spells, setSpells] = useState([]);
@@ -66,6 +67,10 @@ function SheetSpellsPage({character, class_}) {
         }
     }, [character]);
 
+    function acceptSpellSelection(newSpells){
+        console.log("Accepted spell selection:", newSpells);
+    }
+
     return(
         <>
         <div className="sheet-spells-page">
@@ -82,6 +87,10 @@ function SheetSpellsPage({character, class_}) {
                         onClick={() => setPage("Cartas de Conjuros")}>
                     Cartas de Conjuros
                 </button>
+                <button className={`sheet-spells-page-option-button${page === "Añadir Conjuros" ? "-selected" : ""}`}
+                        onClick={() => setPage("Añadir Conjuros")}>
+                    Añadir Conjuros
+                </button>
             </div>
             {class_.ClassesLevelSpells ?
             <div className="sheet-spells-page-content">
@@ -93,6 +102,9 @@ function SheetSpellsPage({character, class_}) {
                 }
                 {page === "Cartas de Conjuros" &&
                     <SheetSpellsListPage spells={spells} view={"grid"} />
+                }
+                {page == "Añadir Conjuros" &&
+                    <SheetSpellsAdd character={character} setCharacter={setCharacter} class_= {class_} acceptSpellSelection={acceptSpellSelection}/>
                 }
             </div>
             :

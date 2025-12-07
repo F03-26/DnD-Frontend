@@ -101,7 +101,7 @@ function CharacterSheet(){
                 <SheetLevelsPage character={character} setCharacter={setCharacter} class_={class_}/>
             }
             {page === "Conjuros" &&
-                <SheetSpellsPage character={character} class_={class_}/>
+                <SheetSpellsPage character={character} setCharacter={setCharacter} class_={class_}/>
             }
 
         </div>

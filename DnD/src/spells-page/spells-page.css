@@ -88,6 +88,14 @@
     background-color: #2eb000;
     box-shadow: 0 0 10px yellow;
     height: 8vh;
+    text-align: center;
+    cursor: pointer;
+}
+
+.spells-list-item-selected:hover{
+    background-color: #55ff00;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
 }
 
 .spells-list-item img{

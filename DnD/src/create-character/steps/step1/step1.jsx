@@ -14,7 +14,7 @@ import WizardIcon from "../../../assets/classes-icons/wizard-icon.png"
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Step1Panel from "./step1-panel";
-import SpellSelection from "../../spell-selection";
+import SpellSelection from "./spell-selection";
 import "./step1.css";
 
 function Step1({character, setCharacter, setStep}){
