@@ -1,7 +1,7 @@
 .weapons-page{
     margin-top: 12vh;
     text-align: center;
-    padding: 1rem;
+    padding: 0.5rem;
 }
 
 .weapons-page-title{
@@ -35,9 +35,6 @@
 }
 
 .weapons-list{
-    background-color: #020051;
-    border-radius: 3vh;
-    border: white solid;
     border-width: 0.5vh;
     color: white;
     display: flex;
@@ -56,6 +53,29 @@
     background-color: #194f99;
     border: white solid;
     height: 8vh;
+    text-align: center;
+    cursor: pointer;
+}
+
+.weapons-list tbody tr:hover td {
+    border: yellow solid;
+    background-color: #2781ff;
+    box-shadow: 0 0 10px yellow;
+}
+
+.weapons-list-item-selected{
+    border: yellow solid;
+    background-color: #2eb000;
+    box-shadow: 0 0 10px yellow;
+    height: 8vh;
+    text-align: center;
+    cursor: pointer;
+}
+
+.weapons-list-item-selected:hover{
+    background-color: #55ff00;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
 }
 
 .weapons-list-item-name{
@@ -64,6 +84,21 @@
     height: 8vh;
     text-align: justify;
     padding-left: 1rem;
+    cursor: pointer;
+}
+
+.weapons-list-item-name-selected{
+    background-color: #2eb000;
+    border: white solid;
+    height: 8vh;
+    text-align: justify;
+    padding-left: 1rem;
+}
+
+.weapons-list-item-selected:hover{
+    background-color: #55ff00;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
 }
 
 .weapons-list-item-category{

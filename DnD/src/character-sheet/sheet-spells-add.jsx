@@ -7,7 +7,7 @@ import GridView from "../assets/common-icons/grid-view.png";
 import SpellSelectedBox from "../create-character/steps/step1/spell-selected-box";
 import SpellsLevelsDropdown from "../spells-page/spell-levels-dropdown";
 
-function SheetSpellsAdd({character, setCharacter, class_, acceptSpellSelection}) {
+function SheetSpellsAdd({character, class_, reloadCharcter, acceptSpellSelection}) {
 
     const [spells, setSpells] = useState([]);
     const [levelSpells, setLevelSpells] = useState([{cantrips: 0, prepared_spells: 0}]);
@@ -87,17 +87,6 @@ function SheetSpellsAdd({character, setCharacter, class_, acceptSpellSelection})
         setLevelSearch(level);
         setIsOpenLevel(false);
     }
-
-    async function reloadCharcter(){
-        try{
-            const response = await axios.get(`${apiUrl}/character/${character.id}`);
-            setCharacter(response.data);
-            console.log(`Reloaded character: ${response.data}`);
-        }
-        catch(error){
-            console.log(error.message);
-        }
-    } 
 
     function addSpell(spell){
         if(spell.level === 0){

@@ -87,3 +87,59 @@
     width: 100%;
     resize: none;
 }
+
+.attacks-list-buttons{
+    display: flex;
+    gap: 1rem;
+}
+
+.attacks-list-add-button{
+    background-color: #2eb000;
+    border: white solid;
+    font-size: 1rem;
+    text-align: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.attacks-list-add-button:hover{
+    background-color: #55ff00;
+    border: yellow solid;
+    transform: scale(1.05);
+}
+
+.attacks-list-delete-button{
+    background-color: #9c0202;
+    border: white solid;
+    font-size: 1rem;
+    text-align: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.attacks-list-delete-button:hover{
+    background-color: #ff0000;
+    border: yellow solid;
+    transform: scale(1.05);
+}
+
+.attacks-list-reset-button{
+    background-color: #b79200;
+    border: white solid;
+    font-size: 1rem;
+    text-align: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.attacks-list-reset-button:hover{
+    background-color: #ffcc00;
+    border: yellow solid;
+    transform: scale(1.05);
+}

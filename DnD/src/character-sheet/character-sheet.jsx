@@ -9,6 +9,7 @@ import SheetLevelsPage from "./sheet-levels-page";
 import SheetSpellsPage from "./sheet-spells-page";
 import DiceRollCard from "./dice-roll-card";
 import "./character-sheet.css";
+import SheetWeaponsAdd from "./sheet-weapons-add";
 
 function CharacterSheet(){
 
@@ -16,6 +17,7 @@ function CharacterSheet(){
     const [character, setCharacter] = useState(null);
     const [class_, setClass] = useState({ClassesLevelSpells: [], ClassFeatureValues: []});
     const [abilities, setAbilities] = useState([]);
+    const [addWeapons, setAddWeapons] = useState(false);
     const [rollDice, setRollDice] = useState(false);
     const [dieSelected, setDieSelected] = useState(null);
 
@@ -72,6 +74,17 @@ function CharacterSheet(){
 
     if(!character || !character.strength) return <p>Loading...</p>;
 
+    async function reloadCharacter(){
+        try{
+            const response = await axios.get(`${apiUrl}/character/${character.id}`);
+            setCharacter(response.data);
+            console.log('Reloaded character:', response.data);
+        }
+        catch(error){
+            console.log(error.message);
+        }
+    } 
+
     function changePage(pageName){
         setPage(pageName);
         window.scrollTo(0, 0);
@@ -89,10 +102,11 @@ function CharacterSheet(){
     return(
         <>
         <Navbar />
+        {addWeapons && <SheetWeaponsAdd character={character} weaponsOverlay={setAddWeapons} setAddWeapons={setAddWeapons} reloadCharacter={reloadCharacter}/>}
         {rollDice && <DiceRollCard die={dieSelected} closeCard={() => setRollDice(false)}/>}
         <div className="sheet-container">
             {page === "Principal" && 
-                <SheetMainPage character={character} setCharacter={setCharacter} abilities={abilities} />
+                <SheetMainPage character={character} setCharacter={setCharacter} reloadCharacter={reloadCharacter} abilities={abilities} weaponsOverlay={setAddWeapons} />
             }
             {page === "Personalidad" && 
                 <SheetPersonalityPage character={character} setCharacter={setCharacter}/>
@@ -101,7 +115,7 @@ function CharacterSheet(){
                 <SheetLevelsPage character={character} setCharacter={setCharacter} class_={class_}/>
             }
             {page === "Conjuros" &&
-                <SheetSpellsPage character={character} setCharacter={setCharacter} class_={class_}/>
+                <SheetSpellsPage character={character} reloadCharacter={reloadCharacter} class_={class_}/>
             }
 
         </div>

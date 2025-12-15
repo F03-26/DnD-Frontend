@@ -1,3 +1,5 @@
+import { useState, useEffect } from "react";
+
 import BigInformationBox from "../../../../common/components/big-information-box";
 import "./attacks-card.css";
 
@@ -8,7 +10,11 @@ import d10Icon from "../../../../assets/dice-icons/d10.png";
 import d12Icon from  "../../../../assets/dice-icons/d12.png";
 import d20Icon from "../../../../assets/dice-icons/d20.png";
 
-function AttacksCard({ character, weapons }){
+import axios from "axios";
+
+const apiUrl = import.meta.env.VITE_API_URL;
+
+function AttacksCard({ character, weaponsOverlay, reloadCharacter }){
 
     function getModifier(weaponType){
         let modifier = 0;
@@ -41,10 +47,21 @@ function AttacksCard({ character, weapons }){
             '20': d20Icon
         }
 
+    async function deleteWeapon(weapon){
+        try{
+            const response = await axios.delete(`${apiUrl}/characterweapon/${weapon.association_id}`);
+            console.log('Weapon for character deleted:', response.data);
+            reloadCharacter();
+        }
+        catch(error){
+            console.error(error.message);
+        }
+    }
+
     return(
         <>
         <div className="attacks-card-content">
-            <span className="attacks-card-title">Ataques y Conjuros</span>
+            <span className="attacks-card-title">Ataques</span>
             <table className="attacks-table">
                 <thead>
                 <tr className="attacks-list-header">
@@ -60,10 +77,13 @@ function AttacksCard({ character, weapons }){
                     <th className="attacks-list-header damage-column">
                         <span>Daño / Tipo</span>
                     </th>
+                    <th className="attacks-list-header buttons-column">
+                        <span>Eliminar</span>
+                    </th>
                 </tr>
                 </thead>
                 <tbody>
-            {weapons.map((weapon, index) => (
+            {character.Weapons.map((weapon, index) => (
                 <tr key={weapon.name + index} >
                     <td className="attacks-list-item names-column">
                         <BigInformationBox item={'weapon'} data={weapon}><span className="gear-card-item-name">{weapon.name}</span></BigInformationBox>
@@ -77,15 +97,16 @@ function AttacksCard({ character, weapons }){
                     <td className="attacks-list-item damage-column">
                         <div className="attacks-list-die">{weapon.damage_die} <img src={diceIconDict[separateDie(weapon.damage_die)]} className="attacks-list-img" /> {weapon.damage_type} </div>
                     </td>
+                    <td>
+                        <button className="attacks-list-delete-button" onClick={() => deleteWeapon(weapon)}>Eliminar</button>
+                    </td>
                 </tr>
-                
             ))}
             </tbody>
             </table>
             <br></br>
-            <div className="attacks-card-notes">
-                <span className="attacks-card-textarea-title">Notas</span>
-                <textarea className="attacks-card-textarea"></textarea>
+            <div className="attacks-list-buttons">
+                <button type="button" className="attacks-list-add-button" onClick={() => weaponsOverlay(true)}>Añadir</button>
             </div>
             
         </div>

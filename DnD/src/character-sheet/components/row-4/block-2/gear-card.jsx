@@ -88,10 +88,6 @@ function GearCard({character}){
             </table>
             </div>
             <br></br>
-            <div className="attacks-card-notes">
-                <span className="attacks-card-textarea-title">Notas</span>
-                <textarea className="attacks-card-textarea"></textarea>
-            </div>
         </div>
         </>
     )
