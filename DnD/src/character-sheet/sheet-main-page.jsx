@@ -19,7 +19,7 @@ import FeatsTraitsCard from "./components/row-5/block-1/feats-traits-card";
 import ProfsCard from "./components/row-5/block-2/profs-card";
 import LanguagesCard from "./components/row-5/block-2/languages-card";
 
-function SheetMainPage({ character, setCharacter, reloadCharacter, abilities, weaponsOverlay }){
+function SheetMainPage({ character, setCharacter, reloadCharacter, abilities, weaponsOverlay, gearsOverlay }){
 
     return(
         <>
@@ -55,7 +55,7 @@ function SheetMainPage({ character, setCharacter, reloadCharacter, abilities, we
                 <div className="sheet-column span-16">
                     <GridBox><AttacksCard character={character} weaponsOverlay={weaponsOverlay} reloadCharacter={reloadCharacter}/></GridBox>
                     <br></br>
-                    <GridBox><GearCard character={character} /></GridBox>
+                    <GridBox><GearCard character={character} gearsOverlay={gearsOverlay} reloadCharacter={reloadCharacter}/></GridBox>
                 </div>
             </div>
             <br></br>

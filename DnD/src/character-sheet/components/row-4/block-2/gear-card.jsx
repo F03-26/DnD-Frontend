@@ -3,46 +3,59 @@ import "./gear-card.css";
 import { useEffect, useState } from "react";
 import BigInformationBox from "../../../../common/components/big-information-box";
 
-function GearCard({character}){
+function GearCard({ character, gearsOverlay, reloadCharacter }){
 
-    const [gear, setGear] = useState(character.Gears);
+    const [currentGear, setCurrentGear] = useState(character.Gears);
     const apiUrl = import.meta.env.VITE_API_URL;
 
     function getWeight(){
         let totalWeight = 0;
-        gear.forEach(item => {
+        character.Gears.forEach(item => {
             totalWeight += item.weight;
         });
         return totalWeight;
     }
 
-    useEffect(() => {
-
-        async function setBundles(){
-            for(let i = 0; i < gear.length; i++){
-                let g = await fetchGear(gear[i].id);
-                if(g.bundle.length > 0){
-                    let gears = [...gear];
-                    gears.splice(i, 1);
-                    setGear(gears.concat(g.bundle));
-                }
-            }
+    async function deleteGear(gear){
+        try{
+            const response = await axios.delete(`${apiUrl}/charactergear/${gear.association_id}`);
+            console.log("Equipo eliminado:", response.data);
+            reloadCharacter();
         }
-
-        async function fetchGear(id) {
-            try{
-                const response = await axios.get(`${apiUrl}/gears/${id}`);
-                return response.data;
-            }
-            catch(error) {
-                console.error("Error fetching gear:", error);
-                return null;
-            }
+        catch(error){
+            console.log("Error deleting gear:", error);
         }
+    }
 
-        setBundles();
+    function getCurrentAmount(gear){
+        const foundGear = currentGear.find(g => g.id === gear.id);
+        return foundGear ? foundGear.amount : 0;
+    }
 
-    }, []);
+    function changeAmount(gear, newAmount){
+        setCurrentGear(prev => prev.map(g => g.id === gear.id ? {...g, amount: newAmount} : g));
+    }
+
+    function submitNewAmount(gear, newAmount){
+        if(newAmount !== gear.amount){
+            if(newAmount === 0){
+                deleteGear(gear);
+                return;
+            }
+            updateGear(gear, newAmount);
+        }
+        console.log("No changes to submit for gear:", gear);
+    }
+
+    async function updateGear(gear, newAmount) {
+        try {
+            const response = await axios.patch(`${apiUrl}/charactergear/${gear.association_id}`, { amount: newAmount });
+            console.log("Equipo actualizado:", response.data);
+            reloadCharacter();
+        } catch (error) {
+            console.log("Error updating gear:", error);
+        }
+    }
 
     return (
         <>
@@ -65,27 +78,40 @@ function GearCard({character}){
                     <th className="attacks-list-header">
                         <span>Costo</span>
                     </th>
+                    <th className="attacks-list-header">
+                        <span>Eliminar</span>
+                    </th>
                 </tr>
                 </thead>
                 <tbody>
-            {gear.map((g, index) => (
+            {character.Gears.map((g, index) => (
                 <tr key={g.name + index} >
-                    <td className="attacks-list-item">
+                    <td className="attacks-list-item names-column" >
                         <BigInformationBox item={'gear'} data={g}><span className="gear-card-item-name">{g.name}</span></BigInformationBox>
                     </td>
-                    <td className="attacks-list-item">
+                    <td className="attacks-list-item weight-column">
                         <span>{g.weight} lb.</span>
                     </td>
-                    <td className="attacks-list-item">
-                        <span>{1}</span>
+                    <td className="attacks-list-item quantity-column">
+                        <input type="number" value={getCurrentAmount(g)} onChange={(e) => changeAmount(g, parseInt(e.target.value))} className="gear-amount-input" min={0} max={99}></input>
                     </td>
-                    <td className="attacks-list-item">
+                    <td className="attacks-list-item cost-column">
                         <span>{g.cost}</span>
+                    </td>
+                    <td className="gear-card-item">
+                        {getCurrentAmount(g) !== g.amount ? 
+                        <button className="gear-card-update-button" onClick={() => submitNewAmount(g, getCurrentAmount(g))}>Actualizar</button>
+                        :
+                        <button className="gear-card-delete-button" onClick={() => deleteGear(g)}>Eliminar</button>}
                     </td>
                 </tr>
             ))}
                 </tbody>
             </table>
+            </div>
+            <br></br>
+            <div className="attacks-list-buttons">
+                <button type="button" className="attacks-list-add-button" onClick={() => { if (typeof gearsOverlay === 'function') gearsOverlay(true); else console.warn('gearsOverlay is not a function', gearsOverlay); }}>Añadir</button>
             </div>
             <br></br>
         </div>

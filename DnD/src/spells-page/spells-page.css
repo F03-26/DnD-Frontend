@@ -127,9 +127,15 @@
     justify-content: center;
 }
 
-.spells-list tbody tr:hover td {
+.spells-list tr:not(:has(td.spells-list-item-selected)):hover td {
     border: yellow solid;
     background-color: #2781ff;
+    box-shadow: 0 0 10px yellow;
+}
+
+.spells-list tr:has(td.spells-list-item-selected):hover td {
+    border: yellow solid;
+    background-color: #55ff00;
     box-shadow: 0 0 10px yellow;
 }
 

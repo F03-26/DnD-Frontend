@@ -89,6 +89,17 @@ function Step8({character, setCharacter}){
         setIsOpen(false);
     }
 
+    async function fetchGear(id) {
+        try{
+            const response = await axios.get(`${apiUrl}/gears/${id}`);
+            return response.data;
+        }
+        catch(error) {
+            console.error("Error fetching gear:", error);
+            return null;
+        }
+    }
+
     async function createCharacter(name, gender){
 
         try{
@@ -272,12 +283,24 @@ function Step8({character, setCharacter}){
     }
 
     async function createGear(){
+
+        let gear = character.gear;
+        for(let i = 0; i < gear.length; i++){
+            let g = await fetchGear(gear[i].id);
+            if(g.bundle.length > 0){
+                let gears = [...gear];
+                gears.splice(i, 1);
+                g.bundle.map((ge) => ge.amount = ge.GearBundle.amount);
+                gear = gears.concat(g.bundle)
+            }
+        }
+
         const responses = await Promise.all(
-            character.gear.map(g => {
+            gear.map(g => {
                 const config = {
                     method: 'POST',
                     url: `${apiUrl}/charactergear`,
-                    data: {character_id: characterId, gear_id: g.id}
+                    data: {character_id: characterId, gear_id: g.id, amount: g.amount}
                 };
                 return axios(config);
             })

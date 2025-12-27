@@ -31,3 +31,55 @@
 .gear-card-item-name:hover{
     color: yellow;
 }
+
+.gear-card-item{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.names-column{
+    width: 40%;
+}
+
+.weight-column{
+    width: 20%;
+}
+
+.quantity-column{
+    width: 10%;
+}
+
+.cost-column{
+    width: 30%;
+}
+
+.gear-card-delete-button{
+    background-color: #9c0202;
+    border: white solid;
+    font-size: 1rem;
+    text-align: center;
+    height: 2.5rem;
+    width: 5rem;
+}
+
+.gear-card-delete-button:hover{
+    background-color: #ff0000;
+    border: yellow solid;
+    transform: scale(1.05);
+}
+
+.gear-card-update-button{
+    background-color: #b79200;
+    border: white solid;
+    font-size: 1rem;
+    text-align: center;
+    height: 2.5rem;
+    width: 5rem;
+}
+
+.gear-card-update-button:hover{
+    background-color: #ffcc00;
+    border: yellow solid;
+    transform: scale(1.05);
+}

@@ -286,7 +286,7 @@ function Step1Panel({setOverlay, title, icon, info, setCharacter, character, acc
     }
 
     function log(){
-        console.log(savingDice);
+        console.log(startEquip);
     }
 
     function changeSelectedEquip(selection){
@@ -593,6 +593,7 @@ function Step1Panel({setOverlay, title, icon, info, setCharacter, character, acc
                     <button type="button" className="step1-panel-accept" onClick={Accept}>Aceptar</button>
                     <button type="button" className="step1-panel-cancel" onClick={() => setOverlay(false)}>Volver</button>
                 </div>
+                <button onClick={log}>Log</button>
                 <br></br><br></br>
             </div>
         </div>

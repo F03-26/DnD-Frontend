@@ -57,7 +57,7 @@
     cursor: pointer;
 }
 
-.weapons-list tbody tr:hover td {
+.weapons-list tr:not(:has(td.weapons-list-item-selected)):hover td {
     border: yellow solid;
     background-color: #2781ff;
     box-shadow: 0 0 10px yellow;
@@ -72,7 +72,7 @@
     cursor: pointer;
 }
 
-.weapons-list-item-selected:hover{
+.weapons-list tr:has(td.weapons-list-item-selected):hover td{
     background-color: #55ff00;
     border: yellow solid;
     box-shadow: 0 0 10px yellow;

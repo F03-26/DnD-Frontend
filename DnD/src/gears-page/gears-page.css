@@ -1,9 +1,45 @@
+.gear-list{
+    border-width: 0.5vh;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    width: 95%;
+}
+
+.gear-list table{
+    width: 100%;
+    border-spacing: 0.5rem 0.5rem;
+    border-collapse: separate;
+    font-size: 3vh;
+}
+
+.gear-list tr:not(:has(td.gear-list-item-selected)):hover td {
+    border: yellow solid;
+    background-color: #2781ff;
+    box-shadow: 0 0 10px yellow;
+}
+
+.gear-list tr:has(td.gear-list-item-selected):hover td{
+    background-color: #55ff00;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
+}
+
 .gear-list-item{
     background-color: #194f99;
     border: white solid;
     height: 8vh;
     padding-left: 1rem;
-    text-align: left;
+    text-align: center;
+}
+
+.gear-list-item-selected{
+    background-color: #2eb000;
+    border: white solid;
+    height: 8vh;
+    padding-left: 1rem;
+    text-align: center;
 }
 
 .gears-page-search-form{
@@ -70,4 +106,10 @@
 .gear-info{
     font-size: 2vh;
     text-align: justify;
+}
+
+.gear-amount-input{
+    width: 3vw;
+    font-size: 3vh;
+    text-align: center;
 }

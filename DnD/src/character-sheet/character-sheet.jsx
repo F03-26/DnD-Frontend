@@ -10,6 +10,7 @@ import SheetSpellsPage from "./sheet-spells-page";
 import DiceRollCard from "./dice-roll-card";
 import "./character-sheet.css";
 import SheetWeaponsAdd from "./sheet-weapons-add";
+import SheetGearsAdd from "./sheet-gears-add";
 
 function CharacterSheet(){
 
@@ -18,6 +19,7 @@ function CharacterSheet(){
     const [class_, setClass] = useState({ClassesLevelSpells: [], ClassFeatureValues: []});
     const [abilities, setAbilities] = useState([]);
     const [addWeapons, setAddWeapons] = useState(false);
+    const [addGears, setAddGears] = useState(false);
     const [rollDice, setRollDice] = useState(false);
     const [dieSelected, setDieSelected] = useState(null);
 
@@ -103,10 +105,11 @@ function CharacterSheet(){
         <>
         <Navbar />
         {addWeapons && <SheetWeaponsAdd character={character} weaponsOverlay={setAddWeapons} setAddWeapons={setAddWeapons} reloadCharacter={reloadCharacter}/>}
+        {addGears && <SheetGearsAdd character={character} gearsOverlay={setAddGears} reloadCharacter={reloadCharacter}/>}
         {rollDice && <DiceRollCard die={dieSelected} closeCard={() => setRollDice(false)}/>}
         <div className="sheet-container">
             {page === "Principal" && 
-                <SheetMainPage character={character} setCharacter={setCharacter} reloadCharacter={reloadCharacter} abilities={abilities} weaponsOverlay={setAddWeapons} />
+                <SheetMainPage character={character} setCharacter={setCharacter} reloadCharacter={reloadCharacter} abilities={abilities} weaponsOverlay={setAddWeapons} gearsOverlay={setAddGears}/>
             }
             {page === "Personalidad" && 
                 <SheetPersonalityPage character={character} setCharacter={setCharacter}/>
