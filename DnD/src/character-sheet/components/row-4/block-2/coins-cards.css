@@ -1,0 +1,123 @@
+.coins-cards{
+    display: flex;
+    justify-content: space-evenly;
+    width: 100%;
+}
+
+.coins-card-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.coins-card-container .title{
+    font-size: 2rem;
+}
+
+.coins-card-container img {
+    height: 3cqmax;
+    width: auto;
+    margin-bottom: 1rem;
+}
+
+.coins-card-container .quantity{
+    font-size: 2rem;
+    text-align: center;
+    height: 4.5rem;;
+}
+
+.coins-card-container input{
+    font-size: 2rem;
+    text-align: center;
+    height: 2rem;
+    width: auto;
+}
+
+.coins-card-buttons-container{
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.coins-card-change-buttons-container{
+    display: flex;
+    gap: 0.5rem;
+}
+
+.add-coin-button{
+    background-color: #007b00;
+    border: white 1px solid;
+    font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 2rem;
+    height: 2rem;
+}
+
+.take-coin-button{
+    background-color: #9c0202;
+    border: white 1px solid;
+    font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 2rem;
+    height: 2rem;
+}
+
+.add-coin-button:hover{
+    background-color: #55ff00;
+    border: yellow 1px solid;
+    transform: scale(1.1);
+}
+
+.take-coin-button:hover{
+    background-color: #ff0000;
+    border: yellow 1px solid;
+    transform: scale(1.1);
+}
+
+.save-coins-button{
+    background-color: #2eb000;
+    border: white solid;
+    font-size: 1rem;
+    text-align: center;
+    height: 2.5rem;
+    width: 7rem;
+}
+
+.coins-card-container input[type=number]::-webkit-outer-spin-button,
+.coins-card-container input[type=number]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.coins-card-container input[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.save-coins-button:hover{
+    background-color: #55ff00;
+    border: yellow solid;
+    transform: scale(1.05);
+}
+
+.restart-coins-button{
+    background-color: #b79200;
+    border: white solid;
+    font-size: 1rem;
+    text-align: center;
+    height: 2.5rem;
+    width: 7rem;
+}
+
+.restart-coins-button:hover{
+    background-color: #ffcc00;
+    border: yellow solid;
+    transform: scale(1.05);
+}

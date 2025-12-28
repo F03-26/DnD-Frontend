@@ -15,6 +15,7 @@ import SavingThrowsCard from "./components/row-4/block-1/saving-throws-card";
 import AbilitiesCard from "./components/row-4/block-1/abilities-card";
 import AttacksCard from "./components/row-4/block-2/attacks-card";
 import GearCard from "./components/row-4/block-2/gear-card";
+import CoinsCards from "./components/row-4/block-2/coins-cards";
 import FeatsTraitsCard from "./components/row-5/block-1/feats-traits-card";
 import ProfsCard from "./components/row-5/block-2/profs-card";
 import LanguagesCard from "./components/row-5/block-2/languages-card";
@@ -56,6 +57,8 @@ function SheetMainPage({ character, setCharacter, reloadCharacter, abilities, we
                     <GridBox><AttacksCard character={character} weaponsOverlay={weaponsOverlay} reloadCharacter={reloadCharacter}/></GridBox>
                     <br></br>
                     <GridBox><GearCard character={character} gearsOverlay={gearsOverlay} reloadCharacter={reloadCharacter}/></GridBox>
+                    <br></br>
+                    <GridBox><CoinsCards character={character} reloadCharacter={reloadCharacter}/></GridBox>
                 </div>
             </div>
             <br></br>

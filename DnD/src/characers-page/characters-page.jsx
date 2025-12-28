@@ -40,6 +40,7 @@ function CharactersPage() {
         <Navbar />
         <div className="characters-page-body">
             <BackButton back={back} />
+            <br></br>
             <span className="characters-page-title">Tus Personajes</span>
             <div className="characters-box-grid">
                 {characters.length > 0 ? (
@@ -54,6 +55,7 @@ function CharactersPage() {
             </div>
             
         </div>
+        <br></br>
         </>
         
     );

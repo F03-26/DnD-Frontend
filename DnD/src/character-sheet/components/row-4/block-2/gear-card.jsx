@@ -113,7 +113,6 @@ function GearCard({ character, gearsOverlay, reloadCharacter }){
             <div className="attacks-list-buttons">
                 <button type="button" className="attacks-list-add-button" onClick={() => { if (typeof gearsOverlay === 'function') gearsOverlay(true); else console.warn('gearsOverlay is not a function', gearsOverlay); }}>Añadir</button>
             </div>
-            <br></br>
         </div>
         </>
     )
