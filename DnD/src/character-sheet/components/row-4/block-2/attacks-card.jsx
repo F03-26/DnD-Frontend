@@ -33,6 +33,25 @@ function AttacksCard({ character, weaponsOverlay, reloadCharacter }){
         }
     }
 
+    function getRange(weapon){
+        if(weapon.type === "Cuerpo a cuerpo"){
+            return "5 pies";
+        }
+        else if(weapon.type === "A distancia"){
+            const properties = weapon.Properties;
+            const rangeProperty = properties.find(prop => prop.name === "Alcance");
+            return `(${rangeProperty.values}) pies`;
+        }
+    }
+
+    function getFirstProperty(weapon){
+        const properties = weapon.Properties;
+        if(properties.length > 0){
+            return properties[0].name + "...";
+        }
+        return "-";
+    }
+
     function separateDie(data){
         let die = data.split('d');
         return die[1];
@@ -77,6 +96,9 @@ function AttacksCard({ character, weaponsOverlay, reloadCharacter }){
                     <th className="attacks-list-header damage-column">
                         <span>Daño / Tipo</span>
                     </th>
+                    <th className="attacks-list-header properties-column">
+                        <span>Propiedades</span>
+                    </th>
                     <th className="attacks-list-header buttons-column">
                         <span>Eliminar</span>
                     </th>
@@ -89,13 +111,18 @@ function AttacksCard({ character, weaponsOverlay, reloadCharacter }){
                         <BigInformationBox item={'weapon'} data={weapon}><span className="gear-card-item-name">{weapon.name}</span></BigInformationBox>
                     </td>
                     <td className="attacks-list-item ranges-column">
-                        <span>{"5 pies"}</span>
+                        <span>{getRange(weapon)}</span>
                     </td>
                     <td className="attacks-list-item bonus-column">
                         <span>{getModifier(weapon.type)}</span>
                     </td>
                     <td className="attacks-list-item damage-column">
                         <div className="attacks-list-die">{weapon.damage_die} <img src={diceIconDict[separateDie(weapon.damage_die)]} className="attacks-list-img" /> {weapon.damage_type} </div>
+                    </td>
+                    <td className="attacks-list-item properties-column">
+                        <BigInformationBox item={'properties'} data={weapon.Properties}>
+                            <span>{getFirstProperty(weapon)}</span>
+                        </BigInformationBox>
                     </td>
                     <td>
                         <button className="attacks-list-delete-button" onClick={() => deleteWeapon(weapon)}>Eliminar</button>

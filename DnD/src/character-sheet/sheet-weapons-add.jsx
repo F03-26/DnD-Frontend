@@ -7,6 +7,8 @@ function SheetWeaponsAdd({ character, weaponsOverlay, setAddWeapons, reloadChara
 
     const [weapons, setWeapons] = useState([]);
     const [selectedWeapons, setSelectedWeapons] = useState([]);
+    const [filteredWeapons, setFilteredWeapons] = useState([]);
+    const [searchTerm, setSearchTerm] = useState('');
 
     const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -25,6 +27,7 @@ function SheetWeaponsAdd({ character, weaponsOverlay, setAddWeapons, reloadChara
         function filterWeapons(weaponsArray){
             const filteredWeapons = weaponsArray.filter((weapon) => isWeaponInCharacter(weapon));
             setWeapons(filteredWeapons);
+            setFilteredWeapons(filteredWeapons);
         }
 
         function isWeaponInCharacter(weapon){
@@ -88,13 +91,25 @@ function SheetWeaponsAdd({ character, weaponsOverlay, setAddWeapons, reloadChara
         }
     }
 
+    function handleSearch(event) {
+        event.preventDefault();
+        const search = searchTerm.toLowerCase();
+        const filteredWeapons = weapons.filter(weapon => weapon.name.toLowerCase().includes(search));
+        setFilteredWeapons(filteredWeapons);
+    }
+
     return(
         <>
         <div className="overlay">
             <div className="sheet-weapons-add">
                 <span className="sheet-weapons-add-title">Selecciona Armas para Añadir</span>
+                <br></br>
+                <form className="weapons-page-search-form" onSubmit={handleSearch}>
+                    <input type="text" placeholder="Buscar armas..." className="weapons-page-search-bar" value={searchTerm} onChange={e => setSearchTerm(e.target.value)}/>
+                    <button type="submit" className="weapons-page-search-button">Buscar</button>
+                </form>
                 <div>
-                    <WeaponsList weapons={weapons} selectable={true} addWeapon={clickedWeapon} isSelected={isSelected}/>
+                    <WeaponsList weapons={filteredWeapons} selectable={true} addWeapon={clickedWeapon} isSelected={isSelected}/>
                 </div>
                 <br></br>
                 <div className="sheet-weapons-buttons">

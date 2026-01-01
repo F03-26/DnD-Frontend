@@ -93,7 +93,7 @@ function SheetSpellsPage({character, reloadCharacter, class_}) {
                     Añadir Conjuros
                 </button>
             </div>
-            {class_.ClassesLevelSpells ?
+            {class_.ClassesLevelSpells.length > 0 ?
             <div className="sheet-spells-page-content">
                 {page === "Niveles de Conjuros" && 
                     <SheetSpellsLevelsListPage character={character} class_={class_}/>
@@ -109,8 +109,8 @@ function SheetSpellsPage({character, reloadCharacter, class_}) {
                 }
             </div>
             :
-            <div>
-                <span>La clase {character.Class.name} no usa conjuros.</span>
+            <div className="sheet-spells-page-no-spells">
+                <span>La clase {character.Class.name} no usa conjuros</span>
             </div>
             }
         </div>

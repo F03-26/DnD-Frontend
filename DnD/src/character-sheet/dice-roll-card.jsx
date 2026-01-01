@@ -28,16 +28,17 @@ function DiceRollCard({ die, closeCard }) {
 
     useEffect(() => {
 
-        if(result === die) {
-            setSpecialResult("¡Éxito Crítico!");
+        if(die === 20){
+            if(result === die) {
+                setSpecialResult("¡Éxito Crítico!");
+            }
+            else if(result === 1) {
+                setSpecialResult("¡Fallo Crítico!");
+            }
+            else{
+                setSpecialResult(null);
+            }
         }
-        else if(result === 1) {
-            setSpecialResult("¡Fallo Crítico!");
-        }
-        else{
-            setSpecialResult(null);
-        }
-
     }, [result])
 
     function handleRoll() {

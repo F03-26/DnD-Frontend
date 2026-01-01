@@ -6,6 +6,7 @@ import CoinData from "./coin-data";
 import FeatData from "./feat-data";
 import TraitData from "./trait-data";
 import SpellData from "./spell-data";
+import PropertiesData from "./properties-data";
 
 function BigInformationBox({children, item, data}){
 
@@ -88,6 +89,9 @@ function BigInformationBox({children, item, data}){
                     )}
                     {item === 'spell' && (
                         <SpellData spell={data} />
+                    )}
+                    {item === 'properties' && (
+                        <PropertiesData data={data} />
                     )}
                 </div>
             }

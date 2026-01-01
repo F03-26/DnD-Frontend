@@ -24,7 +24,7 @@
 .mark-text-faded{
     font-size: 5.3vh;
     position: relative;
-    left: 0.2vw;
+    left: 0.5vw;
     bottom: 2vh;
     cursor: pointer;
     color: rgb(255, 255, 255, 0.5);
@@ -33,7 +33,7 @@
 .mark-text{
     font-size: 5.3vh;
     position: relative;
-    left: 0.2vw;
+    left: 0.5vw;
     bottom: 2vh;
     cursor: pointer;
 }

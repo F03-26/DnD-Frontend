@@ -1,14 +1,11 @@
-import React, { useState } from "react";
+import { useState, useRef } from "react";
 import "./information-box.css"
 
 function InformationBox({children, text}){
 
     const [visible, setVisible] = useState(false);
     const [position, setPosition] = useState({x:0, y:0});
-
-    function handleMouseMove(e){
-        setPosition({x: e.clientX, y: e.clientY});
-    }
+    const tooltipRef = useRef(null);
 
     function handleMouseEnter(e){
         setVisible(true);
@@ -16,6 +13,28 @@ function InformationBox({children, text}){
 
     function handleMouseLeave(){
         setVisible(false);
+    }
+
+    function handleMouseMove(e){
+        const offset = 10;
+
+        const x = e.clientX;
+        const y = e.clientY;
+
+        if (tooltipRef.current) {
+            const tooltipHeight = tooltipRef.current.offsetHeight;
+            const screenHeight = window.innerHeight;
+      
+            const newY =
+              y + tooltipHeight + offset > screenHeight
+                ? y - tooltipHeight - offset
+                : y + offset;
+
+            setPosition({x, y: newY});
+        }
+        else{
+            setPosition({x, y})
+        }
     }
 
     return(
@@ -28,6 +47,7 @@ function InformationBox({children, text}){
             {children}
             {visible && 
                 <div
+                    ref={tooltipRef}
                     style={{
                         position: "fixed",
                         top: position.y + 10,
@@ -36,8 +56,9 @@ function InformationBox({children, text}){
                         border: "white solid",
                         zIndex: 1000,
                         pointerEvents: "none",
-                        width: "20vw",
-                        textAlign: "justify",
+                        maxWidth: "35vw",
+                        minWidth: "10vw",
+                        textAlign: "start",
                         padding: "2vh"
                     }}
                 >

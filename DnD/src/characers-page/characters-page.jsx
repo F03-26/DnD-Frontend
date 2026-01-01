@@ -43,7 +43,7 @@ function CharactersPage() {
             <br></br>
             <span className="characters-page-title">Tus Personajes</span>
             <div className="characters-box-grid">
-                {characters.length > 0 ? (
+            {characters.length > 0 ? (
                 characters.map((character, index) => (
                     <CharactersBox
                         key={character.name + index}

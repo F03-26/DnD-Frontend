@@ -39,11 +39,12 @@
     background-color: #2781ff;
     border: white solid;
     font-size: 3vh;
-    padding: 0.5vh 0.5vw;
+    padding-left: 0.5vw;
+    cursor: pointer;
 }
 
 .names-column{
-    width: 40%;
+    width: 10%;
 }
 
 .ranges-column{
@@ -55,6 +56,10 @@
 }
 
 .damage-column{
+    width: 30%;
+}
+
+.properties-column{
     width: 30%;
 }
 
@@ -73,19 +78,6 @@
     font-family: "Pixelify Sans", sans-serif;
     font-size: 2.5vh;
     margin-bottom: 1vh;
-}
-
-.attacks-card-notes{
-    width: 100%;
-}
-
-.attacks-card-textarea{
-    font-family: "Pixelify Sans", sans-serif;
-    font-size: 2vh;
-    border: white solid;
-    height: 25vh;
-    width: 100%;
-    resize: none;
 }
 
 .attacks-list-buttons{

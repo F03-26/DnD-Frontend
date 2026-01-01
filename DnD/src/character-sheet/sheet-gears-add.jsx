@@ -7,6 +7,8 @@ function SheetGearsAdd({ character, gearsOverlay, reloadCharacter }){
 
     const [gears, setGears] = useState([]);
     const [selectedGears, setSelectedGears] = useState([]);
+    const [pageGears, setPageGears] = useState([]);
+    const [searchTerm, setSearchTerm] = useState('');
     const apiUrl = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
@@ -25,6 +27,7 @@ function SheetGearsAdd({ character, gearsOverlay, reloadCharacter }){
             let filteredGears = gearsArray.filter((g) => isGearInCharacter(g));
             filteredGears.map((gear) => gear.amount = 0);
             setGears(filteredGears);
+            setPageGears(filteredGears);
         }
 
         function isGearInCharacter(gear){
@@ -97,13 +100,25 @@ function SheetGearsAdd({ character, gearsOverlay, reloadCharacter }){
         }
     }
 
+    function handleSearch(event) {
+        event.preventDefault();
+        const search = searchTerm.toLowerCase();
+        const filteredGears = gears.filter(gear => gear.name.toLowerCase().includes(search));
+        setPageGears(filteredGears);
+    }
+
     return(
         <>
         <div className="overlay">
             <div className="sheet-weapons-add">
                 <span className="sheet-weapons-add-title">Selecciona Equipo para Añadir</span>
+                <br></br>
+                <form className="gears-page-search-form" onSubmit={handleSearch}>
+                    <input type="text" placeholder="Buscar objetos..." className="spells-page-search-bar" value={searchTerm} onChange={e => setSearchTerm(e.target.value)}/>
+                    <button type="submit" className="spells-page-search-button">Buscar</button>
+                </form>
                 <div>
-                    <GearsList gears={gears} selectable={true} addGear={selectGear} isSelected={isSelected} changeAmount={applyAmountChange}/>
+                    <GearsList gears={pageGears} selectable={true} addGear={selectGear} isSelected={isSelected} changeAmount={applyAmountChange}/>
                 </div>
                 <br></br>
                 <div className="sheet-weapons-buttons">
