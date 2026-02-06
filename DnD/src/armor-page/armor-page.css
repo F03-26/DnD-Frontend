@@ -56,6 +56,8 @@
     background-color: #194f99;
     border: white solid;
     height: 8vh;
+    text-align: center;
+    cursor: pointer;
 }
 
 .armor-list-item-name{
@@ -64,6 +66,38 @@
     height: 8vh;
     text-align: justify;
     padding-left: 1rem;
+    cursor: pointer;
+}
+
+.armor-list-item-name-selected{
+    border: yellow solid;
+    background-color: #2eb000;
+    box-shadow: 0 0 10px yellow;
+    height: 8vh;
+    text-align: justify;
+    padding-left: 1rem;
+    cursor: pointer;
+}
+
+.armor-list-item-selected{
+    border: yellow solid;
+    background-color: #2eb000;
+    box-shadow: 0 0 10px yellow;
+    height: 8vh;
+    text-align: center;
+    cursor: pointer;
+}
+
+.armor-list tr:not(:has(td.armor-list-item-selected)):hover td {
+    border: yellow solid;
+    background-color: #2781ff;
+    box-shadow: 0 0 10px yellow;
+}
+
+.armor-list tr:has(td.armor-list-item-selected):hover td{
+    background-color: #55ff00;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
 }
 
 .armor-list-item-category{

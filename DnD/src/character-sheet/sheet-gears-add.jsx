@@ -3,7 +3,7 @@ import GearsList from "../gears-page/gears-list";
 import "./sheet-gears-add.css";
 import axios from "axios";
 
-function SheetGearsAdd({ character, gearsOverlay, reloadCharacter }){
+function SheetGearsAdd({ character, gearsOverlay, reloadCharacter, savesOverlay, isLoading, setIsLoading }){
 
     const [gears, setGears] = useState([]);
     const [selectedGears, setSelectedGears] = useState([]);
@@ -46,6 +46,12 @@ function SheetGearsAdd({ character, gearsOverlay, reloadCharacter }){
         return selectedGears.some(g => g.id === gear.id);
     }
 
+    useEffect(() => {
+        const search = searchTerm.toLowerCase();
+        const filteredGears = gears.filter(gear => gear.name.toLowerCase().includes(search));
+        setPageGears(filteredGears);
+    }, [gears, searchTerm]);
+
     function selectGear(gear){
         if(!isSelected(gear)){
             setGears(prev => prev.map(g => g.id === gear.id ? {...g, amount: 1} : g));
@@ -82,6 +88,9 @@ function SheetGearsAdd({ character, gearsOverlay, reloadCharacter }){
 
     async function submitSelectedGear(){
         try{
+            await gearsOverlay(false);
+            await setIsLoading(true);
+            await savesOverlay(true);
             const responses = await Promise.all(
             selectedGears.map(gear => {
                 const config = {
@@ -91,12 +100,13 @@ function SheetGearsAdd({ character, gearsOverlay, reloadCharacter }){
                 };
                 return axios(config);
             }));
-            console.log(responses);
-            reloadCharacter();
-            gearsOverlay(false);
+            await reloadCharacter();
         }
         catch(error){
             console.log(error.message);
+        }
+        finally{
+            await setIsLoading(false);
         }
     }
 

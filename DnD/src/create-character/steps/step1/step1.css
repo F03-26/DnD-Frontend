@@ -234,6 +234,12 @@
   position: relative;
 }
 
+.custom-checkbox .checkmark:hover {
+  background-color: #144a01;
+  box-shadow: 0 0 10px yellow;
+  border: yellow solid;
+}
+
 /* Tick pixel-art */
 .custom-checkbox input:checked + .checkmark::after {
   content: "";

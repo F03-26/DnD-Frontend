@@ -5,6 +5,7 @@ import CharactersBox from "./characters-box";
 import { useEffect, useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import axios from 'axios';
+import Loading from "../common/loading";
 
 function CharactersPage() {
 
@@ -34,6 +35,8 @@ function CharactersPage() {
     function back(){
         navigate(-1);
     }
+
+    if(!characters) return <Loading />;
 
     return (
         <>

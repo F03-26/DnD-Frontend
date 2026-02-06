@@ -1,0 +1,17 @@
+.sheet-armor-add{
+    background-color: #020051;
+    color: white;
+    border: white solid;
+    padding: 5%;
+    height: 60%;
+    width: 80%;
+    overflow-y: scroll;
+    display: flex;
+    flex-direction: column;
+    justify-items: center;
+}
+
+.sheet-armor-add-title{
+    font-size: 3rem;
+    text-align: center;
+}

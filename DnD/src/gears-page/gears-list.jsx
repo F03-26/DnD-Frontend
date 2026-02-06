@@ -27,7 +27,7 @@ function GearsList({gears, selectable=false, addGear=null, isSelected=null, chan
                             <td className={isSelected && isSelected(gear) ? "gear-list-item-selected" : "gear-list-item"} onClick={selectable ? () => addGear(gear) : null}>{gear.weight} lb.</td>
                             {selectable && (
                                 <td className={isSelected && isSelected(gear) ? "gear-list-item-selected" : "gear-list-item"}>
-                                    <input type="number" value={gear.amount} className="gear-amount-input" onChange={e => changeAmount(gear, e.target.value)} min={0} max={99}></input>
+                                    <input type="number" value={gear.amount} className="gear-amount-input" onChange={(e) => changeAmount(gear, e.target.value)} min={0} max={99}></input>
                                 </td>
                             )}
                         </tr>

@@ -13,11 +13,8 @@
 }
 
 .armor-class-text{
-    font-size: 8vh;
+    font-size: 4rem;
     text-align: center;
-    height: 9.7vh;
-    border-width: 5px;
-    margin-bottom: 1.5vh;
 }
 
 .armor-class-content{
@@ -25,9 +22,18 @@
     gap: 0.5vw;
     justify-content: center;
     align-items: center;
+    border: white solid;
+    width: 50%;
+    background-color: #194f99;
+}
+
+.armor-class-content:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    transform: scale(1.1);
 }
 
 .armor-icon{
-    height: 10vh;
+    height: 4rem;
     width: auto;
 }

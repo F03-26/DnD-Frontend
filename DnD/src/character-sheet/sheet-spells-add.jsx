@@ -162,14 +162,14 @@ function SheetSpellsAdd({character, class_, reloadCharcter, acceptSpellSelection
         <div className="sheet-spells-add-page">
             <span className="step1-spells-panel-title">Edita tus Conjuros Preparados</span>
             <span className="step1-spells-panel-subtitle">Trucos Seleccionados:</span>
-            <span className="step1-spells-panel-subtitle">{selectedCantrips.length} / {levelSpells[character.level - 1].cantrips}</span>
+            {levelSpells[character.level - 1] && <span className="step1-spells-panel-subtitle">{selectedCantrips.length} / {levelSpells[character.level - 1].cantrips}</span>}
             <div className="step1-spells-panel-selected-cantrips-list">
                 {selectedCantrips.map((spell, index) => (
                     <SpellSelectedBox key={index} spell={spell} removeSpell={removeSpell}/>
                 ))}
             </div>
             <span className="step1-spells-panel-subtitle">Conjuros Seleccionados:</span>
-            <span className="step1-spells-panel-subtitle">{selectedSpells.length} / {levelSpells[character.level - 1].prepared_spells}</span>
+            {levelSpells[character.level - 1] && <span className="step1-spells-panel-subtitle">{selectedSpells.length} / {levelSpells[character.level - 1].prepared_spells}</span>}
             <div className="step1-spells-panel-selected-cantrips-list">
                 {selectedSpells.map((spell, index) => (
                     <SpellSelectedBox key={index} spell={spell} removeSpell={removeSpell}/>

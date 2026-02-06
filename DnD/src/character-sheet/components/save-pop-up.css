@@ -1,0 +1,38 @@
+.save-pop-up-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #020051;
+    border: white solid;
+    border-width: 2px;
+    padding: 3%;
+}
+
+.save-pop-up-title{
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.save-pop-up-close-button{
+    background-color: #9c0202;
+    border: white 1px solid;
+    font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 4rem;
+    width: 10rem;
+}
+
+.save-pop-up-close-button:hover{
+    background-color: #ff0000;
+    border: yellow 1px solid;
+    transform: scale(1.1);
+}
+
+.save-pop-up-close-button:active{
+    transform: scale(1);
+}

@@ -1,0 +1,62 @@
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    gap: 20px;
+}
+
+.spinner {
+    width: 80px;
+    height: 80px;
+    position: relative;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.2);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    animation: illuminate 0.8s ease-in-out infinite;
+}
+
+.dot-1 { transform: translate(-50%, -50%) translate(-30px, -30px); animation-delay: 0s; }
+.dot-2 { transform: translate(-50%, -50%) translate(0, -30px); animation-delay: 0.1s; }
+.dot-3 { transform: translate(-50%, -50%) translate(30px, -30px); animation-delay: 0.2s; }
+.dot-4 { transform: translate(-50%, -50%) translate(30px, 0); animation-delay: 0.3s; }
+.dot-5 { transform: translate(-50%, -50%) translate(30px, 30px); animation-delay: 0.4s; }
+.dot-6 { transform: translate(-50%, -50%) translate(0, 30px); animation-delay: 0.5s; }
+.dot-7 { transform: translate(-50%, -50%) translate(-30px, 30px); animation-delay: 0.6s; }
+.dot-8 { transform: translate(-50%, -50%) translate(-30px, 0); animation-delay: 0.7s; }
+
+@keyframes illuminate {
+    0%, 100% {
+        background-color: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0);
+    }
+    50% {
+        background-color: #ffffff;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+    }
+}
+
+.loading-container p {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}

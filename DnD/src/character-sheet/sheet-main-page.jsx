@@ -20,19 +20,29 @@ import FeatsTraitsCard from "./components/row-5/block-1/feats-traits-card";
 import ProfsCard from "./components/row-5/block-2/profs-card";
 import LanguagesCard from "./components/row-5/block-2/languages-card";
 
-function SheetMainPage({ character, setCharacter, reloadCharacter, abilities, weaponsOverlay, gearsOverlay }){
+function SheetMainPage({ character, setCharacter, reloadCharacter, abilities, weaponsOverlay, gearsOverlay, armorOverlay,
+    savesOverlay, isLoading, setIsLoading }) {
 
     return(
         <>
             <div className="sheet-grid">
-                <GridBox span={7}><NameCard name={character.name} class_={character.Class.name} race={character.Race.name} level={character.level} xp={character.xp_points}/></GridBox>
-                <GridBox span={7}><HealthCard hp={character.hit_points} max_hp={character.max_hit_points} character={character} setCharacter={setCharacter}/></GridBox>
-                <GridBox span={6}><HitDiceCard usedDice={character.hit_dice_used} maxDice={character.level} character={character} setCharacter={setCharacter}/></GridBox>
+                <GridBox span={7}><NameCard name={character.name} class_={character.Class.name} race={character.Race.name}
+                    level={character.level} xp={character.xp_points} reloadCharacter={reloadCharacter} character={character}
+                    savesOverlay={savesOverlay} isLoading={isLoading} setIsLoading={setIsLoading}/>
+                </GridBox>
+                <GridBox span={7}><HealthCard character={character} setCharacter={setCharacter} reloadCharacter={reloadCharacter}
+                    savesOverlay={savesOverlay} isLoading={isLoading} setIsLoading={setIsLoading}/>
+                </GridBox>
+                <GridBox span={6}><HitDiceCard usedDice={character.hit_dice_used} maxDice={character.level} character={character}
+                    reloadCharacter={reloadCharacter} savesOverlay={savesOverlay} isLoading={isLoading} setIsLoading={setIsLoading}/>
+                </GridBox>
                 <GridBox span={4}><SavingThrows character={character} setCharacter={setCharacter}/></GridBox>
             </div>
             <br></br>
             <div className="sheet-grid">
-                <GridBox span={6}><ArmorClassCard character={character} setCharacter={setCharacter}/></GridBox>
+                <GridBox span={6}>
+                    <ArmorClassCard character={character} setCharacter={setCharacter} armorOverlay={armorOverlay}/>
+                </GridBox>
                 <GridBox span={3}><SpeedCard character={character}/></GridBox>
                 <GridBox span={6}><ProficiencyBonusCard character={character}/></GridBox>
                 <GridBox span={6}><PassivePerceptionCard character={character}/></GridBox>
@@ -54,9 +64,12 @@ function SheetMainPage({ character, setCharacter, reloadCharacter, abilities, we
                     <GridBox><AbilitiesCard character={character} /></GridBox>
                 </div>
                 <div className="sheet-column span-16">
-                    <GridBox><AttacksCard character={character} weaponsOverlay={weaponsOverlay} reloadCharacter={reloadCharacter}/></GridBox>
+                    <GridBox><AttacksCard character={character} weaponsOverlay={weaponsOverlay} reloadCharacter={reloadCharacter}
+                        savesOverlay={savesOverlay} setIsLoading={setIsLoading}/></GridBox>
                     <br></br>
-                    <GridBox><GearCard character={character} gearsOverlay={gearsOverlay} reloadCharacter={reloadCharacter}/></GridBox>
+                    <GridBox><GearCard character={character} gearsOverlay={gearsOverlay} reloadCharacter={reloadCharacter}
+                        savesOverlay={savesOverlay} setIsLoading={setIsLoading}/>
+                    </GridBox>
                     <br></br>
                     <GridBox><CoinsCards character={character} reloadCharacter={reloadCharacter}/></GridBox>
                 </div>

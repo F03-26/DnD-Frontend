@@ -1,51 +1,44 @@
 import "./health-card.css";
 import heart from "../../../assets/common-icons/heart.png";
 import { useEffect, useState } from "react";
+import axios from "axios";
 
-function HealthCard({hp, max_hp, character, setCharacter}){
+function HealthCard({character, savesOverlay, reloadCharacter, isLoading, setIsLoading}) {
 
-    const [currentHp, setCurrentHp] = useState(hp);
-    const [hpAdder, setHpAdder] = useState(0);
+    const [currentHp, setCurrentHp] = useState(parseInt(character.hit_points));
+    const [maxHp, setMaxHp] = useState(parseInt(character.max_hit_points));
 
-    function addHp(e){
-        if(e < 1000){
-            setHpAdder(e);
+    const apiUrl = import.meta.env.VITE_API_URL;
+
+    async function updateCharacter(){
+        try{
+            await setIsLoading(true);
+            await savesOverlay(true);
+            const body = { hit_points: currentHp, max_hit_points: maxHp };
+            const response = await axios.patch(`${apiUrl}/character/${character.id}`, body);
+            console.log("Character HP updated:", response.data);
+            await reloadCharacter();
+        }
+        catch(error){
+            console.log(error.message);
+        }
+        finally{
+            setIsLoading(false);
         }
     }
+    
 
-    function heal(){
-        const new_hp = parseInt(currentHp) + parseInt(hpAdder);
-
-        if(new_hp >= 0 && new_hp <= max_hp){
-            setCurrentHp(parseInt(new_hp));
-        }
-        else if(new_hp < 0){
-            setCurrentHp(0);
-        }
-        else if(new_hp > max_hp){
-            setCurrentHp(max_hp);
-        }
+    function restoreHp(){
+        setCurrentHp(parseInt(character.hit_points));
     }
 
-    function damage(){
-        const new_hp = currentHp - hpAdder;
-
-        if(new_hp >= 0 && new_hp <= max_hp){
-            setCurrentHp(parseInt(new_hp));
-        }
-        else if(new_hp < 0){
-            setCurrentHp(0);
-        }
-        else if(new_hp > max_hp){
-            setCurrentHp(max_hp);
-        }
+    function disableButtons(){
+        return isLoading
+            || (currentHp === parseInt(character.hit_points)
+                && maxHp === parseInt(character.max_hit_points))
+            || currentHp < 0 
+            || currentHp > maxHp;
     }
-
-    useEffect(() => {
-
-        setCharacter({...character, hit_points: currentHp});
-
-    }, [currentHp])
 
     return(
         <>
@@ -57,13 +50,13 @@ function HealthCard({hp, max_hp, character, setCharacter}){
                 <div className="absolute-health-content">
                     <div className="health-content">
                         <img src={heart} alt="Heart" className="heart-icon" />
-                        <span className="current-health"> {hp} </span>
+                        <input type="number" className="current-health" value={currentHp} onChange={(e) => setCurrentHp(parseInt(e.target.value))}></input>
                     </div>
                     <span className="card-health-text">/</span>
-                    <span className="card-health-text">{max_hp}</span>
+                    <input type="number" className="max-health-input" value={maxHp} onChange={(e) => setMaxHp(parseInt(e.target.value))}></input>
                 </div>
-                
-                <input type="text" className="temp-health-input"></input>
+
+                <input type="number" className="temp-health-input"></input>
             </div>
 
             <div className="health-bottom-text">
@@ -73,10 +66,11 @@ function HealthCard({hp, max_hp, character, setCharacter}){
                 </div>
                 <span>Temporales</span>
             </div>
-            <div className="health-bottom-buttons">
-                <button type="button" className="health-heal-button" onClick={heal}>Curar</button>
-                <input type="text" className="health-input-field" onChange={e => addHp(e.target.value)} value={hpAdder} />
-                <button type="button" className="health-damage-button" onClick={damage}>Dañar</button>
+            <br></br>
+            <br></br>
+            <div className="xp-save-container">
+                <button type="button" className="xp-save-button" onClick={updateCharacter} disabled={disableButtons()}>Guardar</button>
+                <button type="button" className="xp-restore-button" onClick={restoreHp} disabled={disableButtons()}>Restaurar</button>
             </div>
         </div>
         </>

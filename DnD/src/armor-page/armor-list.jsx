@@ -3,7 +3,7 @@ import mediumArmorIcon from "../assets/armor-icons/medium-armor-icon.png";
 import heavyArmorIcon from "../assets/armor-icons/heavy-armor-icon.png";
 import shieldIcon from "../assets/armor-icons/shield-icon.png";
 
-function ArmorList({ armors }) {
+function ArmorList({ armors, selectable, onSelect, selectedArmor }) {
 
     const armorIcons = {
         "Ligera": lightArmorIcon,
@@ -28,17 +28,17 @@ function ArmorList({ armors }) {
                 <tbody>
                     {armors.map((armor, index) => (
                         <tr key={index}>
-                            <td className="armor-list-item-name">{armor.name}</td>
-                            <td className="armor-list-item">
+                            <td className={selectable && selectedArmor && selectedArmor.id === armor.id ? "armor-list-item-name armor-list-item-name-selected" : "armor-list-item-name"} onClick={() => onSelect(armor)}>{armor.name}</td>
+                            <td className={selectable && selectedArmor && selectedArmor.id === armor.id ? "armor-list-item armor-list-item-selected" : "armor-list-item"}  onClick={() => onSelect(armor)}>
                                 <div className="armor-list-item-category">
                                     <span>{armor.category}</span>
-                                    <img src={armorIcons[armor.category]} alt={`${armor.category} icon`} className="armor-list-img" />
+                                    {armorIcons[armor.category] && <img src={armorIcons[armor.category]} alt={`${armor.category} icon`} className="armor-list-img" />}
                                 </div>
                             </td>
-                            <td className="armor-list-item"><span className="armor-list-class">{armor.armor_class}</span></td>
-                            <td className="armor-list-item">{armor.stealth_dis ? 'Sí' : 'No'}</td>
-                            <td className="armor-list-item">{armor.cost}</td>
-                            <td className="armor-list-item">{armor.weight} lb.</td>
+                            <td className={selectable && selectedArmor && selectedArmor.id === armor.id ? "armor-list-item armor-list-item-selected" : "armor-list-item"} onClick={() => onSelect(armor)}><span className="armor-list-class">{armor.armor_class}</span></td>
+                            <td className={selectable && selectedArmor && selectedArmor.id === armor.id ? "armor-list-item armor-list-item-selected" : "armor-list-item"} onClick={() => onSelect(armor)}>{armor.stealth_dis ? 'Sí' : 'No'}</td>
+                            <td className={selectable && selectedArmor && selectedArmor.id === armor.id ? "armor-list-item armor-list-item-selected" : "armor-list-item"} onClick={() => onSelect(armor)}>{armor.cost}</td>
+                            <td className={selectable && selectedArmor && selectedArmor.id === armor.id ? "armor-list-item armor-list-item-selected" : "armor-list-item"} onClick={() => onSelect(armor)}>{armor.weight} lb.</td>
                         </tr>
                     ))}
                 </tbody>

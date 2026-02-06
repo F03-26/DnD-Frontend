@@ -14,7 +14,7 @@ import axios from "axios";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
-function AttacksCard({ character, weaponsOverlay, reloadCharacter }){
+function AttacksCard({ character, weaponsOverlay, reloadCharacter, savesOverlay, setIsLoading }){
 
     function getModifier(weaponType){
         let modifier = 0;
@@ -68,12 +68,17 @@ function AttacksCard({ character, weaponsOverlay, reloadCharacter }){
 
     async function deleteWeapon(weapon){
         try{
+            await setIsLoading(true);
+            await savesOverlay(true);
             const response = await axios.delete(`${apiUrl}/characterweapon/${weapon.association_id}`);
             console.log('Weapon for character deleted:', response.data);
-            reloadCharacter();
+            await reloadCharacter();
         }
         catch(error){
             console.error(error.message);
+        }
+        finally{
+            await setIsLoading(false);
         }
     }
 

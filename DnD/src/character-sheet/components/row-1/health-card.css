@@ -1,6 +1,13 @@
 .card-health-text{
-    font-size: 5vh;
-    margin-right: 1vw;
+    font-size: 3em;
+    text-align: center;
+}
+
+.max-health-input{
+    width: 1em;
+    font-size: 2em;
+    text-align: center;
+    border: white solid;
 }
 
 .card-health{
@@ -32,8 +39,10 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-
-    font-size: 5vh;
+    width: 1em;
+    font-size: 2em;
+    text-align: center;
+    border: white solid;
 }
 
 .temp-health-input{
@@ -53,7 +62,7 @@
 .health-absolute-bottom-text{
     display: flex;
     justify-content: center;
-    gap: 2vw;
+    gap: 3.5vw;
 }
 
 .health-bottom-text{

@@ -33,9 +33,13 @@ function Step5Panel2({setOverlay, character, setCharacter, setStep, abilities}){
     const [results, setResults] = useState([null, null, null, null]);
     const [min, setMin] = useState(0);
 
+    const [selectedAbilities, setSelectedAbilities] = useState([...abilities]);
+    const [selectedAbilityIndex, setSelectedAbilityIndex] = useState(null);
+    const [selectedAbilitiesString, setSelectedAbilitiesString] = useState(["", "", "", "", "", ""]);
     const [scores, setScores] = useState([null, null, null, null, null, null]);
     const [currentScore, setCurrentScore] = useState(0);
 
+    const [isAbilityListOpen, setIsAbilityListOpen] = useState(false);
     const [open, setOpen] = useState([false, false, false, false, false, false]);
 
     const icon_dict = {
@@ -126,39 +130,8 @@ function Step5Panel2({setOverlay, character, setCharacter, setStep, abilities}){
     }
 
     function setModifier(score){
-        if(score === 1){
-            return -5;
-        }
-        else if(score === 2 || score === 3){
-            return -4;
-        }
-        else if(score === 4 || score === 5){
-            return -3;
-        }
-        else if(score === 6 || score === 7){
-            return -2;
-        }
-        else if(score === 8 || score === 9){
-            return -1;
-        }
-        else if(score === 10 || score === 11){
-            return 0;
-        }
-        else if(score === 11 || score === 12){
-            return 1;
-        }
-        else if(score === 13 || score === 14){
-            return 2;
-        }
-        else if(score === 15 || score === 16){
-            return 3;
-        }
-        else if(score === 17 || score === 18){
-            return 4;
-        }
-        else if(score === 19 || score === 20){
-            return 5;
-        }
+        if (typeof score !== 'number') return 0;
+        return Math.floor((score - 10) / 2);
     }
 
     function toggleList(index){
@@ -172,25 +145,25 @@ function Step5Panel2({setOverlay, character, setCharacter, setStep, abilities}){
         setRolled([false, false, false, false]);
         setOpen([false, false, false, false, false, false]);
         setResults([null, null, null, null]);
+        setIsAbilityListOpen(false);
+        setSelectedAbilitiesString(["", "", "", "", "", ""]);
         setCurrentScore(0);
         resetRolls();
     }
 
     function asignScores(){
-        let strength = {...abilities[0]};
-        let dexterity = {...abilities[1]};
-        let constitution = {...abilities[2]};
-        let inteligence = {...abilities[3]};
-        let wisdom = {...abilities[4]};
-        let charisma = {...abilities[5]};
-
+        let strength = selectedAbilities[0];
+        let dexterity = selectedAbilities[1];
+        let constitution = selectedAbilities[2];
+        let inteligence = selectedAbilities[3];
+        let wisdom = selectedAbilities[4];
+        let charisma = selectedAbilities[5];
         let list = [strength, dexterity, constitution, inteligence, wisdom, charisma];
 
         for(let i = 0; i < 6; i++){
-            list[i].score = scores[i];
-            list[i].modifier = setModifier(scores[i]);
+            list[i].modifier = setModifier(list[i].score);
             for(let j = 0; j < list[i].Abilities.length; j++){
-                list[i].Abilities[j].modifier = setModifier(scores[i]);
+                list[i].Abilities[j].modifier = setModifier(list[i].score);
             }
         }
 
@@ -203,7 +176,7 @@ function Step5Panel2({setOverlay, character, setCharacter, setStep, abilities}){
         c.wisdom = list[4];
         c.charisma = list[5];
 
-        c.passive_perception = 10 + c.wisdom;
+        c.passive_perception = 10 + c.wisdom.modifier;
 
         // Max Hit points
         if(c.class.name === 'Bárbaro'){
@@ -226,8 +199,56 @@ function Step5Panel2({setOverlay, character, setCharacter, setStep, abilities}){
         setCharacter(c);
     }
 
+    function selectAbility(ability, index, score){
+        let list = [...selectedAbilities];
+        let stringList = [...selectedAbilitiesString];
+        const abilityId = list.find(ab => ab.type === ability.type).id - 1;
+        list[abilityId].score = scores[index];
+        stringList[index] = ability.type;
+        setSelectedAbilities(list);
+        setSelectedAbilitiesString(stringList);
+        setIsAbilityListOpen(false);
+    }
+
+    function selectBlank(index){
+        let stringList = [...selectedAbilitiesString];
+        stringList[index] = "";
+        setSelectedAbilitiesString(stringList);
+        setIsAbilityListOpen(false);
+    }
+
+    function getSelectedAbilityId(index){
+        let abilityString = selectedAbilitiesString[index];
+        let ability = abilities.find(ab => ab.type === abilityString);
+        return ability.id - 1;
+    }
+
+    function Log(){
+        console.log(selectedAbilities);
+    }
+
     return(
         <>
+        {isAbilityListOpen && (
+            <div className="overlay-2">
+                <div className="step5-panel-ability-selector">
+                    <span className="step5-panel-ability-selector-title">Selecciona una Característica</span>
+                    {
+                        abilities.map((ability, index) => (
+                            <button key={ability.id} className="step5-panel-ability-selector-list-item" onClick={() => {
+                                selectAbility(ability, selectedAbilityIndex, scores[index]);
+                            }}
+                            disabled={selectedAbilitiesString.includes(ability.type)}>
+                                <img src={iconDict2[ability.type]} className="step5-panel-ability-selector-img"/>
+                                <span className="step5-panel-ability-selector-name">{ability.type}</span>
+                            </button>
+                        ))
+                    }
+                    <button type="button" className="step5-panel-ability-selector-list-item" onClick={() => selectBlank(selectedAbilityIndex)}>Ninguno</button>
+                    <button type="button" className="step5-panel-ability-selector-close" onClick={() => setIsAbilityListOpen(false)}>Cerrar</button>
+                </div>
+            </div>
+        )}
         <div className="overlay">
             <div className="step2-panel">
                 <br></br>
@@ -242,32 +263,43 @@ function Step5Panel2({setOverlay, character, setCharacter, setStep, abilities}){
                 <div className="step1-panel-skilllist">
                 <ul>
                     {abilities.map((ability, index) => (
-                        <li key={ability.id}>
-
-                                <div className="step5-panel-abilities" >
+                        <li key={index} className="step5-panel-dice-list">
+                                <span className="step5-panel-list-item">
+                                    {scores[index] !== null && selectedAbilitiesString[index] === "" && 
+                                        <button className="step5-panel-asign-button" onClick={() => {setIsAbilityListOpen(true)
+                                        setSelectedAbilityIndex(index)
+                                        }}>Asignar</button>}
+                                    {selectedAbilitiesString[index] !== "" &&
                                     <InformationBox text={ability.description}>
-                                        <img src={iconDict2[ability.type]} className="step5-img"/>
-                                        <span className="step1-panel-list">{ability.type}: {scores[index]} </span>
-                                    </InformationBox>
-                                    {scores[index] !== null && 
-                                    <button type="button" onClick={() => toggleList(index)} className="step5-panel-expand">
-                                        <img src={open[index] ? downArrow : rightArrow} className="step5-panel-expand-img"/>
-                                    </button>}
-                                    
-                                </div>
+                                        <button type="button" className="step5-panel-ability-button" onClick={() => {setIsAbilityListOpen(true)
+                                        setSelectedAbilityIndex(index)
+                                        }}>
+                                          <img src={iconDict2[selectedAbilitiesString[index]]} className="step5-img"/>
+                                            {selectedAbilitiesString[index]}  
+                                        </button>
+                                    </InformationBox>}
+                                {scores[index]}
+                                {scores[index] !== null && selectedAbilitiesString[index] !== "" && 
+                                <button type="button" onClick={() => toggleList(index)} className="step5-panel-expand">
+                                    <img src={open[index] ? downArrow : rightArrow} className="step5-panel-expand-img"/>
+                                </button>}
+                                </span>
                                 
                                 <ul>
                                     {open[index] &&
-                                    ability.Abilities.map((ab) => (
+                                    selectedAbilities[getSelectedAbilityId(index)].Abilities.map((ab) => (
                                         <li key={ab.id}>
                                             <InformationBox text={ab.description}>
-                                                <span className="step5-panel-sublist">{ab.name}: {setModifier(scores[index])}</span>
+                                                <span className="step5-panel-sublist">{ab.name}: {setModifier(scores[index]) > 0 ? "+" : ""}{setModifier(scores[index])}</span>
                                             </InformationBox>
                                         </li>
                                     ))
                                 }
                                 </ul>
-                                <div className="step5-panel-dice">
+
+
+
+                            <div className="step5-panel-dice">
                                 {currentScore === index && results.map((result, index) => (
                                     <div className="step5-panel-die" key={index}>
                                         <img src={d6Icon} className="step5-panel-die-img"/>
@@ -281,20 +313,21 @@ function Step5Panel2({setOverlay, character, setCharacter, setStep, abilities}){
                                 </div>
                                 {currentScore === index && 
                                     <button type="button" disabled={results.includes(null)} onClick={next} className="step5-panel-roll">Siguiente</button>}
-                            
+                        <br></br>
                         </li>
                     ))}
                 </ul>
                 </div>
-                <br></br>
                 <button type="button" onClick={resetResults} className="step5-panel-roll">Reintentar</button>
                 <div className="step1-panel-primaryAbilities">
                     <button type="button" className="step1-panel-accept" disabled={scores.includes(null)} onClick={Accept}>Aceptar</button>
                     <button type="button" className="step1-panel-cancel" onClick={() => setOverlay(false)}>Volver</button>
                 </div>
-                
+                <button onClick={Log}>Log</button>
             </div>
+            
         </div>
+        
         </>
     )
 }

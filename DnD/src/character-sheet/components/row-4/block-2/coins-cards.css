@@ -76,10 +76,22 @@
     transform: scale(1.1);
 }
 
+.add-coin-button:active{
+    background-color: #55ff00;
+    border: yellow 1px solid;
+    transform: scale(0.9);
+}
+
 .take-coin-button:hover{
     background-color: #ff0000;
     border: yellow 1px solid;
     transform: scale(1.1);
+}
+
+.take-coin-button:active{
+    background-color: #ff0000;
+    border: yellow 1px solid;
+    transform: scale(0.9);
 }
 
 .save-coins-button{

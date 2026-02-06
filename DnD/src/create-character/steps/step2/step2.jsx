@@ -13,6 +13,9 @@ function Step2({character, setCharacter, setStep}){
 
     const [selectedBackground, setSelectedBackground] = useState({});
 
+    const [primaryAbilities, setPrimaryAbilities] = useState([{}]);
+    const [recommendedBackgrounds, setRecommendedBackgrounds] = useState([]);
+
     const apiUrl = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
@@ -41,8 +44,36 @@ function Step2({character, setCharacter, setStep}){
         fetchAbilities();
     }, []);
 
+    useEffect(() => {
+        getPrimaryAbilities();
+    }, [abilities]);
+
+    useEffect(() => {
+        getRecommendedBackgrounds();
+    }, [primaryAbilities]);
+
     function changeSelectedBackground(background){
         setSelectedBackground(background)
+    }
+
+    function getPrimaryAbilities(){
+        const primaryAbility1 = abilities.find(ability => ability.id === character.class.primary_ability_1);
+        const primaryAbility2 = abilities.find(ability => ability.id === character.class.primary_ability_2);
+        setPrimaryAbilities([primaryAbility1, primaryAbility2]);
+    }
+
+    function getRecommendedBackgrounds(){
+        const recommended = backgrounds.filter(background => 
+            background.ability_score_1 === character.class.primary_ability_1 ||
+            background.ability_score_1 === character.class.primary_ability_2 ||
+            background.ability_score_2 === character.class.primary_ability_1 ||
+            background.ability_score_2 === character.class.primary_ability_2
+        );
+        setRecommendedBackgrounds(recommended);
+    }
+
+    function isRecommended(background){
+        return recommendedBackgrounds.some(recommended => recommended.id === background.id);
     }
 
     function Log(){
@@ -60,9 +91,10 @@ function Step2({character, setCharacter, setStep}){
             <div className="step2">
                 <div className="step2-ability-box">
                     {backgrounds.map((background, index) => (
-                        <Step2Background info={background} setOverlay={setOverlay} key={index} changeBackground={changeSelectedBackground}/>
+                        <Step2Background info={background} setOverlay={setOverlay} key={index} changeBackground={changeSelectedBackground} isRecommended={isRecommended(background)}/>
                     ))}
                 </div>
+                <button onClick={Log}>Log</button>
             </div>
         </>
     )

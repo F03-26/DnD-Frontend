@@ -1,4 +1,4 @@
-function Step2Background({info, setOverlay, changeBackground}){
+function Step2Background({info, setOverlay, changeBackground, isRecommended}){
 
     function onClick(){
         setOverlay(true);
@@ -9,7 +9,7 @@ function Step2Background({info, setOverlay, changeBackground}){
         <>
         <button type="button" className="step2-background-button" onClick={onClick}>
             <span className="step2-background-button-name">{info.name}</span>
-            <span className="step2-background-button-recommended">Recomendado</span>
+            {isRecommended && <span className="step2-background-button-recommended">Recomendado</span>}
         </button>
         </>
     )

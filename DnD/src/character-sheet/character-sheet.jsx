@@ -11,6 +11,9 @@ import DiceRollCard from "./dice-roll-card";
 import "./character-sheet.css";
 import SheetWeaponsAdd from "./sheet-weapons-add";
 import SheetGearsAdd from "./sheet-gears-add";
+import SheetArmorAdd from "./sheet-armor-add";
+import Loading from "../common/loading";
+import SavePopUp from "./components/save-pop-up";
 
 function CharacterSheet(){
 
@@ -20,8 +23,11 @@ function CharacterSheet(){
     const [abilities, setAbilities] = useState([]);
     const [addWeapons, setAddWeapons] = useState(false);
     const [addGears, setAddGears] = useState(false);
+    const [changeArmor, setChangeArmor] = useState(false);
     const [rollDice, setRollDice] = useState(false);
     const [dieSelected, setDieSelected] = useState(null);
+    const [savePopUp, setSavePopUp] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
 
     const [page, setPage] = useState("Principal");
 
@@ -74,7 +80,7 @@ function CharacterSheet(){
 
     }, [character]);
 
-    if(!character || !character.strength) return <p>Loading...</p>;
+    if(!character || !character.strength) return <Loading />;
 
     async function reloadCharacter(){
         try{
@@ -85,7 +91,7 @@ function CharacterSheet(){
         catch(error){
             console.log(error.message);
         }
-    } 
+    }
 
     function changePage(pageName){
         setPage(pageName);
@@ -104,12 +110,19 @@ function CharacterSheet(){
     return(
         <>
         <Navbar />
-        {addWeapons && <SheetWeaponsAdd character={character} weaponsOverlay={setAddWeapons} setAddWeapons={setAddWeapons} reloadCharacter={reloadCharacter}/>}
-        {addGears && <SheetGearsAdd character={character} gearsOverlay={setAddGears} reloadCharacter={reloadCharacter}/>}
+        {savePopUp && <SavePopUp onClose={() => setSavePopUp(false)} isLoading={isLoading}/>}
+        {addWeapons && <SheetWeaponsAdd character={character} weaponsOverlay={setAddWeapons} setAddWeapons={setAddWeapons}
+            reloadCharacter={reloadCharacter} setIsLoading={setIsLoading} savesOverlay={setSavePopUp}/>}
+        {addGears && <SheetGearsAdd character={character} gearsOverlay={setAddGears} reloadCharacter={reloadCharacter}
+            savesOverlay={setSavePopUp} isLoading={isLoading} setIsLoading={setIsLoading}/>}
+        {changeArmor && <SheetArmorAdd character={character} armorOverlay={setChangeArmor} reloadCharacter={reloadCharacter}
+            isLoading={isLoading} setIsLoading={setIsLoading} savesOverlay={setSavePopUp}/>}
         {rollDice && <DiceRollCard die={dieSelected} closeCard={() => setRollDice(false)}/>}
         <div className="sheet-container">
             {page === "Principal" && 
-                <SheetMainPage character={character} setCharacter={setCharacter} reloadCharacter={reloadCharacter} abilities={abilities} weaponsOverlay={setAddWeapons} gearsOverlay={setAddGears}/>
+                <SheetMainPage character={character} setCharacter={setCharacter} reloadCharacter={reloadCharacter}
+                 abilities={abilities} weaponsOverlay={setAddWeapons} gearsOverlay={setAddGears} armorOverlay={setChangeArmor}
+                 savesOverlay={setSavePopUp} isLoading={isLoading} setIsLoading={setIsLoading}/>
             }
             {page === "Personalidad" && 
                 <SheetPersonalityPage character={character} setCharacter={setCharacter}/>

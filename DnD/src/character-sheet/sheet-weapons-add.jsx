@@ -3,7 +3,7 @@ import WeaponsList from "../weapons-page/weapons-list";
 import "./sheet-weapons-add.css";
 import axios from "axios";
 
-function SheetWeaponsAdd({ character, weaponsOverlay, setAddWeapons, reloadCharacter }){
+function SheetWeaponsAdd({ character, weaponsOverlay, setAddWeapons, reloadCharacter, savesOverlay, setIsLoading }){
 
     const [weapons, setWeapons] = useState([]);
     const [selectedWeapons, setSelectedWeapons] = useState([]);
@@ -44,6 +44,9 @@ function SheetWeaponsAdd({ character, weaponsOverlay, setAddWeapons, reloadChara
 
     async function submitSelectedWeapons(){
         try{
+            await setAddWeapons(false);
+            await savesOverlay(true);
+            await setIsLoading(true);
             const responses = await Promise.all(
             selectedWeapons.map(weapon => {
                 const config = {
@@ -54,11 +57,13 @@ function SheetWeaponsAdd({ character, weaponsOverlay, setAddWeapons, reloadChara
                 return axios(config);
             }));
             console.log(responses);
-            reloadCharacter();
-            setAddWeapons(false);
+            await reloadCharacter();
         }
         catch(error){
             console.log(error.message);
+        }
+        finally{
+            await setIsLoading(false);
         }
     }
 
