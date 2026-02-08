@@ -74,13 +74,13 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    font-size: 2vh;
+    font-size: 2rem;
 }
 
 .sign-up-link{
     color: #646cff;
     text-decoration: inherit;
-    font-size: 2vh;
+    font-size: 1.5rem;
 }
 
 .sign-up-link:hover{

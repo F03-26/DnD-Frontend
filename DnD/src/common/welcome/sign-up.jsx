@@ -3,6 +3,7 @@ import Navbar from '../navbar/Navbar'
 import { useNavigate } from "react-router-dom";
 import { useState, useContext } from "react";
 import AuthContext from "../../auth/AuthContext"
+import AuthLoading from './auth-loading';
 
 function SignUp(){
 
@@ -15,40 +16,62 @@ function SignUp(){
 
     const [error, setError] = useState('');
 
+    const [isLoading, setIsLoading] = useState(false);
+
     const navigate = useNavigate();
 
     const apiUrl = import.meta.env.VITE_API_URL;
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
-        if(!validateForm()) return;
-        axios.post(`${apiUrl}/signup`, {
-            username,
-            email,
-            password,
-            role: "client"
-        }).then((response) => {
+        setIsLoading(true);
+        if(!validateForm()){
+            setIsLoading(false);
+            return;
+        } 
+        await handleSignup();
+    };
+
+    async function handleSignup(){
+        try{
+            const response = await axios.post(`${apiUrl}/signup`, {
+                username,
+                email,
+                password,
+                role: "client"
+            });
             console.log(response);
             setError('');
-            axios.post(`${apiUrl}/login`, {
+            await handleLogin();
+        }
+        catch(error){
+            setError(getErrorMessage(error));
+        }
+        finally{
+            setIsLoading(false);
+        }
+    }
+
+    async function handleLogin() {
+        try{
+            const response = await axios.post(`${apiUrl}/login`, {
                 email,
                 password
-            }).then((response) => {
-                console.log(response);
-                const access_token = response.data.access_token;
-                setToken(access_token);
-                setId(response.data.id);
-                setUsername(response.data.username);
-                navigate('/home');
-            }).catch((error) => {
-                console.log(error);
-                setError(error.response.data)
             });
-        }).catch((error) => {
-            console.log(error);
-            setError(error.response.data)
-        })
-    };
+            const access_token = response.data.access_token;
+            setToken(access_token);
+            setId(response.data.id);
+            setUsername(response.data.username);
+            navigate('/home');
+        }
+        catch(error){
+            console.error(error);
+            setError(getErrorMessage(error));
+        }
+        finally{
+            setIsLoading(false);
+        }
+    }
 
     function validateForm() {
         if (password !== confirmPassword) {
@@ -70,9 +93,21 @@ function SignUp(){
         return true;
     }
 
+    function getErrorMessage(error) {
+        if(error.message){
+            if(error.message === "Network Error"){
+                return "Error de red. Por favor, verifica tu conexión.";
+            }
+            else{
+                return "Error al crear la cuenta";
+            }
+        }
+    }
+
     return(
         <>
         <Navbar />
+        {isLoading && <AuthLoading status="Creando cuenta..."/>}
         <div className='signin-container'>
             <div className="signin-box">
                 <span className="signin-title">Crear Cuenta</span>
@@ -115,6 +150,11 @@ function SignUp(){
                     <br></br>
                 </form>
             </div>
+        </div>
+        <br></br>
+        <div className='welcome-foot'>
+            <span className='welcome-foot'>¿Ya tienes cuenta?</span>
+            <a href='/' className='sign-up-link'>Inicia sesión</a>
         </div>
         
         </>

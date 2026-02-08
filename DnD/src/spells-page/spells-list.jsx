@@ -9,6 +9,8 @@ import TransmutationIcon from "../assets/spells-icons/transmutation-icon.png";
 
 import BigInformationBox from "../common/components/big-information-box.jsx";
 
+import Loading from "../common/loading.jsx"
+
 function SpellsList({spells, selectable=false, addSpell=null, isSelected=null}){
 
     const iconDict = {
@@ -30,6 +32,10 @@ function SpellsList({spells, selectable=false, addSpell=null, isSelected=null}){
             }
         }
         return null;
+    }
+
+    if(!spells || spells.length === 0){
+        return <Loading />
     }
 
     return(

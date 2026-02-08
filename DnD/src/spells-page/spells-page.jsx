@@ -243,7 +243,6 @@ function SpellsPage(){
             )}
             
         </div>
-        <button onClick={Log}>Log</button>
         </>
     )
 }
