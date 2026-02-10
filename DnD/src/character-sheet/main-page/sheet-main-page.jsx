@@ -1,24 +1,23 @@
-import "./character-sheet"
-import GridBox from "./components/grid-box";
-import NameCard from "./components/row-1/name-card";
-import "./character-sheet.css"
-import HealthCard from "./components/row-1/health-card";
-import HitDiceCard from "./components/row-1/hit-dice-card";
-import SavingThrows from "./components/row-1/saving-throws";
-import ArmorClassCard from "./components/row-2/armor-class-card";
-import SpeedCard from "./components/row-2/speed-card";
-import ProficiencyBonusCard from "./components/row-2/proficiency-bonus-card";
-import PassivePerceptionCard from "./components/row-2/passive-perception-card";
-import InitiativeCard from "./components/row-2/initiative-card";
-import AbilityBoxCard from "./components/row-3/ability-box-card";
-import SavingThrowsCard from "./components/row-4/block-1/saving-throws-card";
-import AbilitiesCard from "./components/row-4/block-1/abilities-card";
-import AttacksCard from "./components/row-4/block-2/attacks-card";
-import GearCard from "./components/row-4/block-2/gear-card";
-import CoinsCards from "./components/row-4/block-2/coins-cards";
-import FeatsTraitsCard from "./components/row-5/block-1/feats-traits-card";
-import ProfsCard from "./components/row-5/block-2/profs-card";
-import LanguagesCard from "./components/row-5/block-2/languages-card";
+import GridBox from "../components/grid-box";
+import NameCard from "../components/row-1/name-card";
+import "../character-sheet.css"
+import HealthCard from "../components/row-1/health-card";
+import HitDiceCard from "../components/row-1/hit-dice-card";
+import SavingThrows from "../components/row-1/saving-throws";
+import ArmorClassCard from "../components/row-2/armor-class-card";
+import SpeedCard from "../components/row-2/speed-card";
+import ProficiencyBonusCard from "../components/row-2/proficiency-bonus-card";
+import PassivePerceptionCard from "../components/row-2/passive-perception-card";
+import InitiativeCard from "../components/row-2/initiative-card";
+import AbilityBoxCard from "../components/row-3/ability-box-card";
+import SavingThrowsCard from "../components/row-4/block-1/saving-throws-card";
+import AbilitiesCard from "../components/row-4/block-1/abilities-card";
+import AttacksCard from "../components/row-4/block-2/attacks-card";
+import GearCard from "../components/row-4/block-2/gear-card";
+import CoinsCards from "../components/row-4/block-2/coins-cards";
+import FeatsTraitsCard from "../components/row-5/block-1/feats-traits-card";
+import ProfsCard from "../components/row-5/block-2/profs-card";
+import LanguagesCard from "../components/row-5/block-2/languages-card";
 
 function SheetMainPage({ character, setCharacter, reloadCharacter, abilities, weaponsOverlay, gearsOverlay, armorOverlay,
     savesOverlay, isLoading, setIsLoading }) {

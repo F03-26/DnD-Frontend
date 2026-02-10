@@ -2,15 +2,15 @@ import React from "react";
 import { useState, useEffect } from "react";
 import "./sheet-personality-page.css";
 import axios from "axios";
-import lawfulGoodIcon from '../assets/alignments-icons/lawful-good-icon.png';
-import lawfulNeutralIcon from '../assets/alignments-icons/lawful-neutral-icon.png';
-import lawfulEvilIcon from '../assets/alignments-icons/lawful-evil-icon.png';
-import neutralGoodIcon from '../assets/alignments-icons/neutral-good-icon.png';
-import neutralIcon from '../assets/alignments-icons/neutral-icon.png';
-import neutralEvilIcon from '../assets/alignments-icons/neutral-evil-icon.png';
-import caoticGoodIcon from '../assets/alignments-icons/caotic-good-icon.png';
-import caoticNeutralIcon from '../assets/alignments-icons/caotic-neutral-icon.png';
-import caoticEvilIcon from '../assets/alignments-icons/caotic-evil-icon.png';
+import lawfulGoodIcon from '../../assets/alignments-icons/lawful-good-icon.png';
+import lawfulNeutralIcon from '../../assets/alignments-icons/lawful-neutral-icon.png';
+import lawfulEvilIcon from '../../assets/alignments-icons/lawful-evil-icon.png';
+import neutralGoodIcon from '../../assets/alignments-icons/neutral-good-icon.png';
+import neutralIcon from '../../assets/alignments-icons/neutral-icon.png';
+import neutralEvilIcon from '../../assets/alignments-icons/neutral-evil-icon.png';
+import caoticGoodIcon from '../../assets/alignments-icons/caotic-good-icon.png';
+import caoticNeutralIcon from '../../assets/alignments-icons/caotic-neutral-icon.png';
+import caoticEvilIcon from '../../assets/alignments-icons/caotic-evil-icon.png';
 
 function SheetPersonalityPage({character, setCharacter}) {
 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import WeaponsList from "../weapons-page/weapons-list";
+import WeaponsList from "../../weapons-page/weapons-list";
 import "./sheet-weapons-add.css";
 import axios from "axios";
 

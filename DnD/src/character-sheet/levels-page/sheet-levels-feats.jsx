@@ -1,4 +1,4 @@
-import FeatBox from "../feats-page/feats-box.jsx"
+import FeatBox from "../../feats-page/feats-box.jsx"
 
 function SheetLevelsFeats({character}){
 

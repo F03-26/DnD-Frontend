@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import GearsList from "../gears-page/gears-list";
+import GearsList from "../../gears-page/gears-list";
 import "./sheet-gears-add.css";
 import axios from "axios";
 

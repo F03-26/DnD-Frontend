@@ -1,7 +1,7 @@
 import "./sheet-armor-add.css";
 import axios from "axios";
 import { useState, useEffect } from "react";
-import ArmorList from "../armor-page/armor-list.jsx";
+import ArmorList from "../../armor-page/armor-list.jsx";
 
 function SheetArmorAdd({character, reloadCharacter, armorOverlay, savesOverlay, setIsLoading}){
 

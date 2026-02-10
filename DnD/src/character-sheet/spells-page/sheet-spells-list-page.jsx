@@ -1,6 +1,6 @@
 import React from "react";
-import SpellsList from "../spells-page/spells-list";
-import SpellsGrid from "../spells-page/spells-grid";
+import SpellsList from "../../spells-page/spells-list";
+import SpellsGrid from "../../spells-page/spells-grid";
 import { useState, useEffect } from "react";
 
 function SheetSpellsListPage({spells, view}) {

@@ -2,14 +2,14 @@ import "./dice-roll-card.css";
 
 import { useEffect, useState } from "react";
 
-import D20Icon from "../assets/dice-icons/d20.png";
-import D12Icon from "../assets/dice-icons/d12.png";
-import D10Icon from "../assets/dice-icons/d10.png";
-import D8Icon from "../assets/dice-icons/d8.png";
-import D6Icon from "../assets/dice-icons/d6.png";
-import D4Icon from "../assets/dice-icons/d4.png";
+import D20Icon from "../../assets/dice-icons/d20.png";
+import D12Icon from "../../assets/dice-icons/d12.png";
+import D10Icon from "../../assets/dice-icons/d10.png";
+import D8Icon from "../../assets/dice-icons/d8.png";
+import D6Icon from "../../assets/dice-icons/d6.png";
+import D4Icon from "../../assets/dice-icons/d4.png";
 
-import CloseCardButton from "../common/components/close-card-button";
+import CloseCardButton from "../../common/components/close-card-button";
 
 function DiceRollCard({ die, closeCard }) {
 

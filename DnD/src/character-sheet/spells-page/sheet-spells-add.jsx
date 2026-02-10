@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import SpellsGrid from "../spells-page/spells-grid"
+import SpellsGrid from "../../spells-page/spells-grid"
 import axios from 'axios';
-import SpellsList from "../spells-page/spells-list";
-import ListView from "../assets/common-icons/list-view.png";
-import GridView from "../assets/common-icons/grid-view.png";
-import SpellSelectedBox from "../create-character/steps/step1/spell-selected-box";
-import SpellsLevelsDropdown from "../spells-page/spell-levels-dropdown";
+import SpellsList from "../../spells-page/spells-list";
+import ListView from "../../assets/common-icons/list-view.png";
+import GridView from "../../assets/common-icons/grid-view.png";
+import SpellSelectedBox from "../../create-character/steps/step1/spell-selected-box";
+import SpellsLevelsDropdown from "../../spells-page/spell-levels-dropdown";
 
 function SheetSpellsAdd({character, class_, reloadCharcter, acceptSpellSelection}) {
 

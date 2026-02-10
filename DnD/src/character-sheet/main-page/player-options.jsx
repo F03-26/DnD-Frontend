@@ -2,12 +2,12 @@ import "./player-options.css";
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-import D20Icon from "../assets/dice-icons/d20.png";
-import D12Icon from "../assets/dice-icons/d12.png";
-import D10Icon from "../assets/dice-icons/d10.png";
-import D8Icon from "../assets/dice-icons/d8.png";
-import D6Icon from "../assets/dice-icons/d6.png";
-import D4Icon from "../assets/dice-icons/d4.png";
+import D20Icon from "../../assets/dice-icons/d20.png";
+import D12Icon from "../../assets/dice-icons/d12.png";
+import D10Icon from "../../assets/dice-icons/d10.png";
+import D8Icon from "../../assets/dice-icons/d8.png";
+import D6Icon from "../../assets/dice-icons/d6.png";
+import D4Icon from "../../assets/dice-icons/d4.png";
 
 function PlayerOptions({setDieSelected, setGeneralRollDice, page, changePage}) {
 
