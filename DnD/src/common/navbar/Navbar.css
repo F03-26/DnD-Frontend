@@ -23,6 +23,10 @@
     font-size: 5vh;
 }
 
+.navbar-title:hover{
+    color: yellow;
+}
+
 .navbar-left{
     display: flex;
     align-items: center;

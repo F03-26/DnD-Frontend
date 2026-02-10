@@ -8,14 +8,12 @@ function FeatsTraitsCard({ character }) {
             <ul>
                 {character.Feats.map((feat, index) => (
                     <li key={index}>
-                        <BigInformationBox item={"feat"} data={feat}><span className="feats-traits-feat-name">{feat.name}: </span></BigInformationBox>
-                        <span className="feats-traits-feat-benefits"> {feat.benefits}</span>
+                        <BigInformationBox item={"feat"} data={feat}><span className="feats-traits-feat-name">{feat.name}</span></BigInformationBox>
                     </li>
                 ))}
                 {character.Traits.map((trait, index) => (
                     <li key={index}>
-                        <BigInformationBox item={"trait"} data={trait}><span className="feats-traits-trait-name">{trait.name}: </span></BigInformationBox>
-                        <span className="feats-traits-trait-description"> {trait.description}</span>
+                        <BigInformationBox item={"trait"} data={trait}><span className="feats-traits-trait-name">{trait.name}</span></BigInformationBox>
                     </li>
                 ))}
             </ul>

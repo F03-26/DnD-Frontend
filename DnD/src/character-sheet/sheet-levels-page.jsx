@@ -3,6 +3,8 @@ import axios from "axios";
 import "./sheet-levels-page.css";
 import SheetLevelsTable from "./sheet-levels-table";
 import SheetLevelsFeatures from "./sheet-levels-features";
+import SheetLevelsFeats from "./sheet-levels-feats";
+import SheetLevelsTraits from "./sheet-levels-traits";
 
 function SheetLevelsPage({character, setCharacter, class_}){
 
@@ -57,6 +59,15 @@ function SheetLevelsPage({character, setCharacter, class_}){
                         onClick={() => setPage("Rasgos de Clase")}>
                     Rasgos de Clase
                 </button>
+                <button className={`sheet-spells-page-option-button${page === "Dotes" ? "-selected" : ""}`}
+                        onClick={() => setPage("Dotes")}>
+                    Dotes
+                </button>
+                <button className={`sheet-spells-page-option-button${page === "Atributos de Especie" ? "-selected" : ""}`}
+                        onClick={() => setPage("Atributos de Especie")}>
+                    Atributos de Especie
+                </button>
+
             </div>
             <div className="sheet-levels-page-content">
                 {page === "Bonificadores por Competencia" &&
@@ -64,6 +75,12 @@ function SheetLevelsPage({character, setCharacter, class_}){
                 }
                 {page === "Rasgos de Clase" &&
                     <SheetLevelsFeatures character={character} classFeaturesList={classFeaturesList} createClassFeaturesValuesList={createClassFeaturesValuesList} class_={class_}/>
+                }
+                {page === "Dotes" &&
+                    <SheetLevelsFeats character={character} />
+                }
+                {page === "Atributos de Especie" &&
+                    <SheetLevelsTraits character={character} />
                 }
             </div>
             

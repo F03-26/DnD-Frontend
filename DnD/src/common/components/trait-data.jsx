@@ -23,7 +23,7 @@ function TraitData({data}){
 
     return(
         <>
-        <span className="info-box-title">{data.name} (Rasgo)</span>
+        <span className="info-box-title">{data.name} (Atributo)</span>
         <br></br>
         <div className="info-box-content">
             <span className="info-box-text">{description[0]}</span>

@@ -27,7 +27,6 @@ function SheetLevelsFeatures({ character, classFeaturesList, createClassFeatures
                         let before = null;
                         let after = item;
                         if (idx >= 0) {
-                            // include the ':' in the "before" part
                             before = item.slice(0, idx + 1).trim();
                             after = item.slice(idx + 1).trim();
                         }

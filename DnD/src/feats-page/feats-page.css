@@ -1,0 +1,82 @@
+.feats-page{
+    margin-top: 12vh;
+    text-align: center;
+}
+
+.feats-page form{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1vw;
+    margin-top: 2vh;
+}
+
+.feat-search-button{
+    background-color: #020051;
+    color: white;
+    border: 2px white solid;
+    padding: 1.5vh 2vw;
+    border-radius: 0.2rem;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.feat-search-button:hover{
+    background-color: #2781ff;
+    border: 2px yellow solid;
+    box-shadow: 0 0 10px yellow;
+    transform: scale(1.1);
+}
+
+.feat-search-button:active{
+    transform: scale(1);
+}
+
+.feats-page-title{
+    font-size: 8vh;
+}
+
+.feats-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 1rem;
+    padding: 2rem;
+}
+
+.feats-box{
+    background-color: #020051;
+    border-radius: 1vh;
+    border: white solid;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.feat-name{
+    font-size: 2rem;
+}
+
+.feat-search-bar{
+    width: 30vw;
+    height: 5vh;
+    border-radius: 0.2rem;
+    padding-left: 0.5rem;
+    border: 2px white solid;
+    font-size: 1rem;
+}
+
+.feat-attribute{
+    display: flex;
+    gap: 0.3rem;
+}
+
+.feat-prefix{
+    font-weight: 1000;
+    color: yellow;
+}
+
+.feat-benefit-prefix{
+    font-weight: 1000;
+    color: greenyellow;
+}
