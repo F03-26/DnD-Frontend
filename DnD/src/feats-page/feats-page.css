@@ -3,6 +3,28 @@
     text-align: center;
 }
 
+.delete-feat{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    position: absolute;
+    background-color: #a00000;
+    height: 2rem;
+    width: 6rem;
+    border: white solid;
+    font-size: 1.5rem;
+    cursor: pointer;
+    left: 90%;
+}
+
+.delete-feat:hover{
+    background-color: red;
+    border: 2px yellow solid;
+    box-shadow: 0 0 10px yellow;
+    transform: scale(1.05);
+}
+
 .feats-page form{
     display: flex;
     justify-content: center;
@@ -48,9 +70,50 @@
     border-radius: 1vh;
     border: white solid;
     padding: 1rem;
-    display: flex;
-    flex-direction: column;
     text-align: left;
+}
+
+.feats-box-selected{
+    background-color: #2781ff;
+    border: 2px yellow solid;
+    box-shadow: 0 0 10px yellow;
+    border-radius: 1vh;
+    padding: 1rem;
+    text-align: left;
+}
+
+.select-feat-button{
+    cursor: pointer;
+    background-color: #2eb000;
+    color: white;
+    border: 2px white solid;
+    padding: 1vh 2vw;
+    border-radius: 0.2rem;
+    font-size: 2vh;
+}
+
+.select-feat-button:hover{
+    background-color: #55ff00;
+    border: 2px yellow solid;
+    box-shadow: 0 0 10px yellow;
+    transform: scale(1.05);
+}
+
+.deselect-feat-button{
+    cursor: pointer;
+    background-color: #a00000;
+    color: white;
+    border: 2px white solid;
+    padding: 1vh 2vw;
+    border-radius: 0.2rem;
+    font-size: 2vh;
+}
+
+.deselect-feat-button:hover{
+    background-color: red;
+    border: 2px yellow solid;
+    box-shadow: 0 0 10px yellow;
+    transform: scale(1.05);
 }
 
 .feat-name{

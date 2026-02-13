@@ -128,7 +128,7 @@ function CharacterSheet(){
                 <SheetPersonalityPage character={character} setCharacter={setCharacter}/>
             }
             {page === "Niveles" && 
-                <SheetLevelsPage character={character} setCharacter={setCharacter} class_={class_}/>
+                <SheetLevelsPage character={character} class_={class_} reloadCharacter={reloadCharacter} savesOverlay={setSavePopUp} setIsLoading={setIsLoading}/>
             }
             {page === "Conjuros" &&
                 <SheetSpellsPage character={character} reloadCharacter={reloadCharacter} class_={class_}/>

@@ -1,7 +1,8 @@
-function FeatsBox({ feat, benefitsList }) {
+function FeatsBox({ feat, benefitsList, isDeletable=false, isSelectable=false, onDelete=null, onSelect=null, isSelected=false }) {
     return (
         <>
-        <div key={feat.id} className="feats-box">
+        <div key={feat.id} className={`${isSelected ? " feats-box-selected" : "feats-box"}`}>
+            {isDeletable && <span className="delete-feat" onClick={() => onDelete(feat)}>Eliminar</span>}
             <span className="feat-name">{feat.name}</span>
             <div className="feat-attribute">
                 <span className="feat-prefix">Prerrequisitos:</span>
@@ -38,6 +39,11 @@ function FeatsBox({ feat, benefitsList }) {
                     })}
                 </ul>
             </div>
+            {isSelectable &&
+                <button type="button" className={isSelected ? "deselect-feat-button" : "select-feat-button"} onClick={() => onSelect(feat)}>
+                    {isSelected ? "Deseleccionar" : "Seleccionar"}
+                </button>
+            }
         </div>
         </>
     );

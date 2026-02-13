@@ -1,7 +1,7 @@
 import "./feats-page.css";
 import FeatsBox from "./feats-box.jsx";
 
-function FeatsGrid({feats}){
+function FeatsGrid({feats, isSelectable=false, onSelect=null, isSelected=false}) {
 
     return(
         <div className="feats-grid">
@@ -11,7 +11,8 @@ function FeatsGrid({feats}){
                     : [];
 
                 return (
-                    <FeatsBox key={feat.id} feat={feat} benefitsList={benefitsList} />
+                    <FeatsBox key={feat.id} feat={feat} benefitsList={benefitsList} isSelectable={isSelectable} onSelect={onSelect}
+                         isSelected={isSelected(feat)} />
                 )
             })}
         </div>

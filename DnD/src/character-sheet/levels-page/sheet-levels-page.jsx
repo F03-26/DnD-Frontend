@@ -5,13 +5,14 @@ import SheetLevelsTable from "./sheet-levels-table";
 import SheetLevelsFeatures from "./sheet-levels-features";
 import SheetLevelsFeats from "./sheet-levels-feats";
 import SheetLevelsTraits from "./sheet-levels-traits";
+import SheetFeatsAdd from "./sheet-feats-add";
 
-function SheetLevelsPage({character, setCharacter, class_}){
+function SheetLevelsPage({character, class_, reloadCharacter, savesOverlay, setIsLoading}){
 
-    const apiUrl = import.meta.env.VITE_API_URL;
     const [classFeaturesList, setClassFeaturesList] = useState([]);
     const [classFeaturesValuesList, setClassFeaturesValuesList] = useState([]);
     const [page, setPage] = useState("Bonificadores por Competencia");
+    const [featsOverlay, setFeatsOverlay] = useState(false);
 
     useEffect(() => {
 
@@ -49,6 +50,8 @@ function SheetLevelsPage({character, setCharacter, class_}){
 
     return(
         <>
+        {featsOverlay && <SheetFeatsAdd character={character} setOverlay={setFeatsOverlay} savesOverlay={savesOverlay}
+                                        setIsLoading={setIsLoading} reloadCharacter={reloadCharacter}/>}
         <div className="sheet-levels-page">
             <div className="sheet-levels-page-options">
                 <button className={`sheet-spells-page-option-button${page === "Bonificadores por Competencia" ? "-selected" : ""}`}
@@ -77,7 +80,7 @@ function SheetLevelsPage({character, setCharacter, class_}){
                     <SheetLevelsFeatures character={character} classFeaturesList={classFeaturesList} createClassFeaturesValuesList={createClassFeaturesValuesList} class_={class_}/>
                 }
                 {page === "Dotes" &&
-                    <SheetLevelsFeats character={character} />
+                    <SheetLevelsFeats character={character} setFeatsOverlay={setFeatsOverlay} reloadCharacter={reloadCharacter} savesOverlay={savesOverlay} setIsLoading={setIsLoading}/>
                 }
                 {page === "Atributos de Especie" &&
                     <SheetLevelsTraits character={character} />

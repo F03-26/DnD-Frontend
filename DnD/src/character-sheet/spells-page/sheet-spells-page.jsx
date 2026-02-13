@@ -82,15 +82,15 @@ function SheetSpellsPage({character, reloadCharacter, class_}) {
                 </button>
                 <button className={`sheet-spells-page-option-button${page === "Lista de Conjuros" ? "-selected" : ""}`}
                         onClick={() => setPage("Lista de Conjuros")}>
-                    Lista de Conjuros
+                    Lista de Conjuros Preparados
                 </button>
                 <button className={`sheet-spells-page-option-button${page === "Cartas de Conjuros" ? "-selected" : ""}`}
                         onClick={() => setPage("Cartas de Conjuros")}>
-                    Cartas de Conjuros
+                    Cartas de Conjuros Preparados
                 </button>
                 <button className={`sheet-spells-page-option-button${page === "Añadir Conjuros" ? "-selected" : ""}`}
                         onClick={() => setPage("Añadir Conjuros")}>
-                    Añadir Conjuros
+                    Cambiar Conjuros Preparados
                 </button>
             </div>
             {class_.ClassesLevelSpells.length > 0 ?
