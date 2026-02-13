@@ -90,12 +90,12 @@ function SheetSpellsAdd({character, class_, reloadCharcter, acceptSpellSelection
 
     function addSpell(spell){
         if(spell.level === 0){
-            if(!selectedCantrips.includes(spell) && selectedCantrips.length < levelSpells[0].cantrips){
+            if(!selectedCantrips.includes(spell)){
                 setSelectedCantrips([...selectedCantrips, spell]);
                 console.log("Added cantrip:", spell);
             }
         }
-        else if(spell.level > 0 && selectedSpells.length < levelSpells[0].prepared_spells){
+        else if(spell.level > 0){
             if(!selectedSpells.includes(spell)){
                 setSelectedSpells([...selectedSpells, spell]);
                 console.log("Added spell:", spell);
