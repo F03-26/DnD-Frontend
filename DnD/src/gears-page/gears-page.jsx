@@ -2,12 +2,12 @@ import "./gears-page.css";
 import Navbar from "../common/navbar/Navbar";
 import { useEffect, useState } from 'react';
 import { useNavigate } from "react-router-dom";
-import axios from 'axios';
 import BackButton from "../common/components/back-button";
 import GearsList from "./gears-list";
 import ListView from "../assets/common-icons/list-view.png";
 import GridView from "../assets/common-icons/grid-view.png";
 import GearsGrid from "./gears-grid";
+import api from "../services/api";
 
 function GearsPage() {
 
@@ -23,17 +23,21 @@ function GearsPage() {
     const pageSize = 20;
 
     useEffect(() => {
-        const config = {
-            method: 'GET',
-            url: `${apiUrl}/gears`,
+
+        async function fetchGear(){
+            try{
+                const response = await api.get('/gears');
+                setGears(response.data);
+                changePage(response.data);
+                console.log(response.data);
+            }
+            catch(error){
+                console.error(error);
+            }
         }
-        axios(config).then(response => {
-            setGears(response.data);
-            changePage(response.data);
-            console.log(response.data);
-        }).catch(error => {
-            console.error(error);
-        })
+
+        fetchGear();
+
     }, []);
 
     useEffect(() => {

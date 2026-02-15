@@ -1,7 +1,9 @@
-import { useContext, useState } from "react";
+import { useEffect, useState } from "react";
+import { useAuth } from "../auth/AuthContext";
+import { useNavigate } from "react-router-dom";
+import api from "../services/api";
 import Navbar from "../common/navbar/Navbar";
 import "./main-page.css"
-import AuthContext from "../auth/AuthContext";
 import MainPageButton from "./main-page-button";
 import CreateCharacter from "../assets/main-page-icons/create-character-icon.png"
 import ShowCharacters from "../assets/main-page-icons/show-characters-icon.png"
@@ -15,7 +17,7 @@ import CloseSession from "../assets/main-page-icons/exit-export.png"
 
 function MainPage(){
 
-    const {token, logout, username} = useContext(AuthContext);
+    const {username, logout} = useAuth();
 
     return(
         <>

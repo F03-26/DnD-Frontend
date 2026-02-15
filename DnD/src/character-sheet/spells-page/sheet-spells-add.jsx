@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import SpellsGrid from "../../spells-page/spells-grid"
-import axios from 'axios';
+import api from "../../services/api";
 import SpellsList from "../../spells-page/spells-list";
 import ListView from "../../assets/common-icons/list-view.png";
 import GridView from "../../assets/common-icons/grid-view.png";
 import SpellSelectedBox from "../../create-character/steps/step1/spell-selected-box";
 import SpellsLevelsDropdown from "../../spells-page/spell-levels-dropdown";
 
-function SheetSpellsAdd({character, class_, reloadCharcter, acceptSpellSelection}) {
+function SheetSpellsAdd({character, class_, reloadCharcter, savesOverlay, setIsLoading}) {
 
     const [spells, setSpells] = useState([]);
     const [levelSpells, setLevelSpells] = useState([{cantrips: 0, prepared_spells: 0}]);
@@ -22,26 +22,22 @@ function SheetSpellsAdd({character, class_, reloadCharcter, acceptSpellSelection
     const [viewType, setViewType] = useState("list");
     const [isOpenLevel, setIsOpenLevel] = useState(false);
 
-    const apiUrl = import.meta.env.VITE_API_URL;
-
     useEffect(() => {
-        function fetchAllSpells(){
-            const config = {
-                method: 'GET',
-                url: `${apiUrl}/spells/class/${class_.id}/`,
-            }
-            axios(config).then(response => {
+        async function fetchAllSpells(){
+            try{
+                const response = await api.get(`/spells/class/${class_.id}/`);
                 const filtered = filterByLevel(response.data, levelSearch);
                 setSpells(response.data);
                 setFilteredSpells(filtered);
-            }).catch(error => {
+            }
+            catch(error){
                 console.error(error);
-            })
+            }
         }
 
         async function fetchLevelSpells(){
             try{
-                const response = await axios.get(`${apiUrl}/classes/spells/levels/${class_.id}/`);
+                const response = await api.get(`/classes/spells/levels/${class_.id}/`);
                 setLevelSpells(response.data);
                 console.log(response.data);
             }
@@ -129,17 +125,16 @@ function SheetSpellsAdd({character, class_, reloadCharcter, acceptSpellSelection
 
     async function submitSelectedSpells(allSelectedSpells){
         try{
-            await axios.delete(`${apiUrl}/characterspell/character/${character.id}`);
+            await api.delete(`/characterspell/character/${character.id}`);
             const responses = await Promise.all(
             allSelectedSpells.map(spell => {
                 const config = {
                     method: 'POST',
-                    url: `${apiUrl}/characterspell`,
+                    url: `/characterspell`,
                     data: {character_id: character.id, spell_id: spell.id}
                 };
-                return axios(config);
+                return api(config);
             }));
-            console.log(responses);
         }
         catch(error){
             console.log(error.message);
@@ -153,8 +148,11 @@ function SheetSpellsAdd({character, class_, reloadCharcter, acceptSpellSelection
 
     async function accept(){
         const allSelectedSpells = [...selectedCantrips, ...selectedSpells];
+        await setIsLoading(true);
+        await savesOverlay(true);
         await submitSelectedSpells(allSelectedSpells);
         await reloadCharcter();
+        await setIsLoading(false);
     }
 
     return(

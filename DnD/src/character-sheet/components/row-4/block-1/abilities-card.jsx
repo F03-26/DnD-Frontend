@@ -1,6 +1,6 @@
 import "./abilities-card.css";
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from "../../../../services/api";
 
 import strengthIcon from "../../../../assets/abilities-icons/strength-icon.png";
 import dexterityIcon from "../../../../assets/abilities-icons/dexterity-icon.png";
@@ -19,20 +19,19 @@ function AbilitiesCard({ character }){
         false, false, false, false, false, false
     ]);
 
-    const apiUrl = import.meta.env.VITE_API_URL;
-
     useEffect(() => {
 
-        const config = {
-            'method': 'GET',
-            'url': `${apiUrl}/abilities/`,
+        async function fetchAbilities(){
+            try{
+                const response = await api.get('/abilities');
+                setAbilities(response.data);
+            }
+            catch(error){
+                console.error(error);
+            }
         }
 
-        axios(config).then(response => {
-            setAbilities(response.data);
-        }).catch(error => {
-            console.error(error);
-        })
+        fetchAbilities();
 
     }, [])
 

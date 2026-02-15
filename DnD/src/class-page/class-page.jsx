@@ -2,7 +2,7 @@ import "./class-page.css";
 import Navbar from "../common/navbar/Navbar";
 import { useEffect, useState } from 'react';
 import { useNavigate } from "react-router-dom";
-import axios from 'axios';
+import api from "../services/api";
 import ClassGrid from "./class-grid";
 import BackButton from "../common/components/back-button";
 
@@ -14,28 +14,32 @@ function ClassPage(){
     const navigate = useNavigate();
 
     useEffect(() => {
-        const apiUrl = import.meta.env.VITE_API_URL;
-        const config = {
-            method: 'GET',
-            url: `${apiUrl}/classes`,
-        }
-        axios(config).then(response => {
-            setClasses(response.data);
-            console.log(response.data);
-        }).catch(error => {
-            console.error(error);
-        })
 
-        const abilitiesConfig = {
-            method: 'GET',
-            url: `${apiUrl}/ability_scores`,
+        async function fetchClasses() {
+            try{
+                const response = await api.get('/classes');
+                setClasses(response.data);
+                console.log(response.data);
+            }
+            catch(error){
+                console.error(error);
+            }
         }
-        axios(abilitiesConfig).then(response => {
-            setAbilities(response.data);
-            console.log(response.data);
-        }).catch(error => {
-            console.error(error);
-        })
+
+        async function fetchAbilityScores(){
+            try{
+                const response = await api.get('/ability_scores');
+                setAbilities(response.data);
+                console.log(response.data);
+            }
+            catch{
+                console.error(error);
+            }
+        }
+
+        fetchClasses();
+        fetchAbilityScores();
+
     }, []);
 
     function back(){

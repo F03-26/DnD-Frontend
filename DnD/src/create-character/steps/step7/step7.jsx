@@ -1,7 +1,7 @@
 import SquareButton from '../../../common/components/square-button';
 import './step7.css';
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from "../../../services/api";
 
 import lawfulGoodIcon from '../../../assets/alignments-icons/lawful-good-icon.png';
 import lawfulNeutralIcon from '../../../assets/alignments-icons/lawful-neutral-icon.png';
@@ -27,7 +27,7 @@ function Step7({character, setCharacter, setStep}){
 
         const fetchAlignments = async() => {
             try{
-                const response = await axios.get(`${apiUrl}/alignments`);
+                const response = await api.get(`/alignments`);
                 setAlignments(response.data);
             }
             catch(error){

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./step3.css";
+import api from "../../../services/api";
 import axios from "axios";
 
 import AasimarIcon from "../../../assets/races-icons/aasimar-icon.png";
@@ -14,7 +15,6 @@ import HumanIcon from "../../../assets/races-icons/human-icon.png";
 import OrcIcon from "../../../assets/races-icons/orc-icon.png";
 import TieflingIcon from "../../../assets/races-icons/tiefling-icon.png";
 import SmallFeatureDisplay from "../../../common/components/small-feature-display";
-import InformationBox from "../../../common/components/information-box";
 import BigInformationBox from "../../../common/components/big-information-box";
 
 function Step3Panel({index, setOverlay, character, setCharacter, setStep}){
@@ -31,7 +31,7 @@ function Step3Panel({index, setOverlay, character, setCharacter, setStep}){
 
         const fetchRace = async() => {
             try {
-                const response = await axios.get(`${apiUrl}/races/${index}`);
+                const response = await api.get(`/races/${index}`);
                 setRace(response.data);
                 let size = response.data.size.split(',');
                 setSizes(size);
@@ -43,12 +43,6 @@ function Step3Panel({index, setOverlay, character, setCharacter, setStep}){
 
         fetchRace();
     }, []);
-
-
-
-    function Log(){
-        console.log(race);
-    }
 
     function changeCharacter(){
         let c = {...character, race: race};

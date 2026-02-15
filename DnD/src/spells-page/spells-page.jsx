@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from 'react';
 import { useNavigate } from "react-router-dom";
 import SpellsList from "./spells-list";
 import SpellsGrid from "./spells-grid";
-import axios from 'axios';
+import api from "../services/api";
 
 import ListView from "../assets/common-icons/list-view.png";
 import GridView from "../assets/common-icons/grid-view.png";
@@ -28,8 +28,6 @@ function SpellsPage(){
     const [searchTerm, setSearchTerm] = useState('');
 
     const navigate = useNavigate();
-
-    const apiUrl = import.meta.env.VITE_API_URL;
 
     const pageSize = 20;
 
@@ -79,8 +77,9 @@ function SpellsPage(){
 
     }, [classSearch])
 
-    function changePage(spellList){
-        const start = (page - 1) * pageSize;
+    function changePage(spellList, pageArg = page){
+        const currentPage = pageArg;
+        const start = (currentPage - 1) * pageSize;
         const end = start + pageSize;
         setPageSpells(spellList.slice(start, end));
     }
@@ -90,52 +89,49 @@ function SpellsPage(){
         filterSpells(spells);
     }
 
-    function fetchAllSpells(){
-        const config = {
-            method: 'GET',
-            url: `${apiUrl}/spells`,
-        }
-        axios(config).then(response => {
+    async function fetchAllSpells(){
+        try{
+            const response = await api.get(`/spells`);
             setSpells(response.data);
             setFilteredSpells(response.data);
-            changePage(response.data);
-        }).catch(error => {
+            changePage(response.data, 1);
+            setPage(1);
+            console.log(response.data);
+        }
+        catch(error){
             console.error(error);
-        })
+        }
     }
 
-    function fetchClasses(){
-        const config = {
-            method: 'GET',
-            url: `${apiUrl}/classes/spells/all`,
-        }
-        axios(config).then(response => {
+    async function fetchClasses(){
+        try{
+            const response = await api.get(`/classes/spells/all`);
             setClasses(response.data);
-        }).catch(error => {
+        }
+        catch(error){
             if(error.response && error.response.status === 404) {
                 return null;
             }
             console.error(error);
-        })
+        }
     }
     
-    function fetchClassSpells(classId){
-        const config = {
-            method: 'GET',
-            url: `${apiUrl}/spells/class/${classId}`,
-        }
-        axios(config).then(response => {
+    async function fetchClassSpells(classId){
+        try{
+            const response = await api.get(`/spells/class/${classId}`);
             setSpells(response.data);
             setFilteredSpells(response.data);
-            changePage(response.data);
+            changePage(response.data, 1);
+            setPage(1);
             console.log(response.data);
-        }).catch(error => {
+        }
+        catch(error){
             if(error.response && error.response.status === 404) {
                 console.error(error);
                 return null;
             }
             console.error(error);
-        })
+        }
     }
 
     function filterByName(spellList, name){
@@ -155,8 +151,8 @@ function SpellsPage(){
         fspells = filterByName(fspells, searchTerm);
         fspells = filterByLevel(fspells, levelSearch);
         setFilteredSpells(fspells);
-        changePage(fspells);
         setPage(1);
+        changePage(fspells, 1);
     }
 
     function filterByClass(classId){
@@ -193,7 +189,7 @@ function SpellsPage(){
             <BackButton back={back} />
             <span className="spells-page-title">Conjuros</span>
             <br></br>
-            <span>Cantidad de conjuros: {filteredSpells.length}</span>
+            <span>Cantidad de conjuros: {filteredSpells?.length}</span>
             <br></br><br></br>
             <form className="spells-page-search-form" onSubmit={handleSearch}>
                 <input type="text" placeholder="Buscar conjuros..." className="spells-page-search-bar" value={searchTerm} onChange={e => setSearchTerm(e.target.value)}/>

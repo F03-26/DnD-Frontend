@@ -4,7 +4,7 @@ import SheetSpellsLevelsListPage from "./sheet-spells-levels-list-page";
 import SheetSpellsListPage from "./sheet-spells-list-page";
 import SheetSpellsAdd from "./sheet-spells-add";
 
-function SheetSpellsPage({character, reloadCharacter, class_}) {
+function SheetSpellsPage({character, reloadCharacter, class_, savesOverlay, setIsLoading}) {
 
     const [page, setPage] = useState("Niveles de Conjuros");
     const [spells, setSpells] = useState([]);
@@ -105,7 +105,8 @@ function SheetSpellsPage({character, reloadCharacter, class_}) {
                     <SheetSpellsListPage spells={spells} view={"grid"} />
                 }
                 {page == "Añadir Conjuros" &&
-                    <SheetSpellsAdd character={character} class_= {class_} reloadCharcter={reloadCharacter} acceptSpellSelection={acceptSpellSelection}/>
+                    <SheetSpellsAdd character={character} class_= {class_} reloadCharcter={reloadCharacter}
+                     acceptSpellSelection={acceptSpellSelection} savesOverlay={savesOverlay} setIsLoading={setIsLoading}/>
                 }
             </div>
             :

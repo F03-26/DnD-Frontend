@@ -1,28 +1,23 @@
 import "./sheet-armor-add.css";
-import axios from "axios";
+import api from "../../services/api";
 import { useState, useEffect } from "react";
 import ArmorList from "../../armor-page/armor-list.jsx";
 
 function SheetArmorAdd({character, reloadCharacter, armorOverlay, savesOverlay, setIsLoading}){
 
-    const apiUrl = import.meta.env.VITE_API_URL;
-
     const [armors, setArmors] = useState([]);
     const [selectedArmor, setSelectedArmor] = useState(character.Armors[0] || null);
 
     useEffect(() => {
-        function fetchArmors(){
-            const config = {
-                method: 'GET',
-                url: `${apiUrl}/armor/`,
-            }
-            axios(config).then(response => {
-                console.log(response.data);
+        async function fetchArmors(){
+            try{
+                const response = await api.get('/armor');
                 const armorsList = response.data.filter((armor) => armor.name !== "Escudo");
                 setArmors(armorsList);
-            }).catch(error => {
+            }
+            catch(error){
                 console.error(error);
-            })
+            }
         }
 
         fetchArmors();
@@ -30,7 +25,7 @@ function SheetArmorAdd({character, reloadCharacter, armorOverlay, savesOverlay, 
 
     async function submitSelectedArmor(){
         try{
-            const response = await axios.post(`${apiUrl}/characterarmor/`, {
+            const response = await api.post(`/characterarmor`, {
                 armor_id: selectedArmor.id,
                 character_id: character.id
             });
@@ -45,7 +40,7 @@ function SheetArmorAdd({character, reloadCharacter, armorOverlay, savesOverlay, 
 
     async function deletePreviousArmor(){
         try{
-            const response = await axios.delete(`${apiUrl}/characterarmor/${character.Armors[0].association_id}`);
+            const response = await api.delete(`/characterarmor/${character.Armors[0].association_id}`);
             console.log(response.data);
         }
         catch(error){

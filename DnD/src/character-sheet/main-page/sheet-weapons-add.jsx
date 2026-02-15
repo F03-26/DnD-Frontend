@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import WeaponsList from "../../weapons-page/weapons-list";
 import "./sheet-weapons-add.css";
-import axios from "axios";
+import api from "../../services/api";
 
 function SheetWeaponsAdd({ character, weaponsOverlay, setAddWeapons, reloadCharacter, savesOverlay, setIsLoading }){
 
@@ -10,13 +10,11 @@ function SheetWeaponsAdd({ character, weaponsOverlay, setAddWeapons, reloadChara
     const [filteredWeapons, setFilteredWeapons] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
 
-    const apiUrl = import.meta.env.VITE_API_URL;
-
     useEffect(() => {
 
         async function fetchWeapons(){
             try{
-                const response = await axios.get(`${apiUrl}/weapons`);
+                const response = await api.get(`/weapons`);
                 filterWeapons(response.data);
             }
             catch(error){
@@ -51,12 +49,11 @@ function SheetWeaponsAdd({ character, weaponsOverlay, setAddWeapons, reloadChara
             selectedWeapons.map(weapon => {
                 const config = {
                     method: 'POST',
-                    url: `${apiUrl}/characterweapon`,
+                    url: `/characterweapon`,
                     data: {character_id: character.id, weapon_id: weapon.id}
                 };
-                return axios(config);
+                return api(config);
             }));
-            console.log(responses);
             await reloadCharacter();
         }
         catch(error){

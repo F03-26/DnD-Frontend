@@ -1,7 +1,7 @@
 import "./saving-throws.css";
-import { useEffect, useState } from "react";    
+import { useState } from "react";    
 
-function SavingThrows({character, SetCharacter}){
+function SavingThrows(){
 
     const [success, setSuccess] = useState(0);
     const [failure, setFailure] = useState(0);

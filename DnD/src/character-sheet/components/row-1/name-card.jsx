@@ -1,6 +1,7 @@
 import "./name-card.css";
 import { useState, useEffect } from "react";
 import axios from "axios";
+import api from "../../../services/api";
 import BarbarianIcon from "../../../assets/classes-icons/barbarian-icon.png"
 import BardIcon from "../../../assets/classes-icons/bard-icon.png"
 import ClericIcon from "../../../assets/classes-icons/cleric-icon.png"
@@ -15,7 +16,7 @@ import WarlockIcon from "../../../assets/classes-icons/warlock-icon.png"
 import WizardIcon from "../../../assets/classes-icons/wizard-icon.png"
 import XPBar from "./xp-bar";
 
-function NameCard({character, name, class_, race, level, xp, reloadCharacter, savesOverlay, isLoading, setIsLoading}) {
+function NameCard({character, name, class_, race, level, xp, reloadCharacter, savesOverlay, setIsLoading}) {
 
     const [levelsData, setLevelsData] = useState([]);
 
@@ -28,14 +29,20 @@ function NameCard({character, name, class_, race, level, xp, reloadCharacter, sa
     const apiUrl = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
-        axios.get(`${apiUrl}/levels/`)
-            .then(response => {
+
+        async function fetchLevels(){
+            try{
+                const response = await api.get('/levels');
                 setLevelsData(response.data);
                 setCurrentMaxXp(response.data[level].xp_start);
-            })
-            .catch(error => {
+            }
+            catch(error){
                 console.error("Error fetching level data:", error);
-            });
+            }
+        }
+
+        fetchLevels();
+
     }, []);
 
     useEffect(() => {
@@ -101,7 +108,7 @@ function NameCard({character, name, class_, race, level, xp, reloadCharacter, sa
                 level: currentLevel,
                 xp_points: currentXp
             };
-            const response = await axios.patch(`${apiUrl}/character/${character.id}`, body);
+            const response = await api.patch(`/character/${character.id}`, body);
             reloadCharacter();
             console.log('Updated character:', response.data);
             savesOverlay(true);

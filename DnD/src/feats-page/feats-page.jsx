@@ -1,5 +1,5 @@
 import "./feats-page.css";
-import axios from "axios";
+import api from "../services/api";
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../common/navbar/Navbar";
@@ -24,18 +24,16 @@ function FeatsPage(){
     const navigate = useNavigate();
 
     useEffect(() => {
-        function fetchFeats(){
-            const config = {
-                method: 'GET',
-                url: `${apiUrl}/feats/`,
-            }
-            axios(config).then(response => {
+        async function fetchFeats(){
+            try{
+                const response = await api.get('/feats');
                 setFeats(response.data);
                 setFilteredFeats(response.data);
                 console.log(response.data);
-            }).catch(error => {
+            }
+            catch(error){
                 console.error(error);
-            })
+            }
         }
 
         fetchFeats();
@@ -87,7 +85,8 @@ function FeatsPage(){
                 <input type="text" placeholder="Buscar por nombre..." className="feat-search-bar" value={searchTerm}
                     onChange={(e) => {setSearchTerm(e.target.value)}} />
                 <div style={{ position: 'relative', display: 'inline-block' }}>
-                  <button type="button" className="feat-search-button" onClick={() => setIsOpenCategory(!isOpenCategory)} ref={dropdownButtonRef}>Categoría: {categorySearch}</button>
+                  <button type="button" className="feat-search-button" onClick={() => setIsOpenCategory(!isOpenCategory)}
+                          ref={dropdownButtonRef}>Categoría: {categorySearch}</button>
                   {isOpenCategory && (
                         <div ref={dropdownRef}>
                             <FeatsCategoriesDropbox categories={categories} changeCategory={changeCategory}/>

@@ -10,9 +10,7 @@ import d10Icon from "../../../../assets/dice-icons/d10.png";
 import d12Icon from  "../../../../assets/dice-icons/d12.png";
 import d20Icon from "../../../../assets/dice-icons/d20.png";
 
-import axios from "axios";
-
-const apiUrl = import.meta.env.VITE_API_URL;
+import api from "../../../../services/api";
 
 function AttacksCard({ character, weaponsOverlay, reloadCharacter, savesOverlay, setIsLoading }){
 
@@ -70,7 +68,7 @@ function AttacksCard({ character, weaponsOverlay, reloadCharacter, savesOverlay,
         try{
             await setIsLoading(true);
             await savesOverlay(true);
-            const response = await axios.delete(`${apiUrl}/characterweapon/${weapon.association_id}`);
+            const response = await api.delete(`/characterweapon/${weapon.association_id}`);
             console.log('Weapon for character deleted:', response.data);
             await reloadCharacter();
         }

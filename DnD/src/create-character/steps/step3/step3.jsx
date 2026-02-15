@@ -24,10 +24,6 @@ function Step3({character, setCharacter, setStep}){
         setOverlay(true);
     }
 
-    function Log(){
-        console.log(character);
-    }
-
     return(
         <>
         {overlay && <Step3Panel setOverlay={setOverlay} index={raceIndex} character={character} setCharacter={setCharacter} setStep={setStep}/>}

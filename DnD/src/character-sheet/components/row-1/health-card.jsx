@@ -1,21 +1,19 @@
 import "./health-card.css";
 import heart from "../../../assets/common-icons/heart.png";
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useState } from "react";
+import api from "../../../services/api";
 
 function HealthCard({character, savesOverlay, reloadCharacter, isLoading, setIsLoading}) {
 
     const [currentHp, setCurrentHp] = useState(parseInt(character.hit_points));
     const [maxHp, setMaxHp] = useState(parseInt(character.max_hit_points));
 
-    const apiUrl = import.meta.env.VITE_API_URL;
-
     async function updateCharacter(){
         try{
             await setIsLoading(true);
             await savesOverlay(true);
             const body = { hit_points: currentHp, max_hit_points: maxHp };
-            const response = await axios.patch(`${apiUrl}/character/${character.id}`, body);
+            const response = await api.patch(`/character/${character.id}`, body);
             console.log("Character HP updated:", response.data);
             await reloadCharacter();
         }

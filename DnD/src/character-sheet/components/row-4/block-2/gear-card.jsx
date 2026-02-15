@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../../../services/api";
 import "./gear-card.css";
 import { useEffect, useState } from "react";
 import BigInformationBox from "../../../../common/components/big-information-box";
@@ -6,7 +6,6 @@ import BigInformationBox from "../../../../common/components/big-information-box
 function GearCard({ character, gearsOverlay, reloadCharacter, savesOverlay, setIsLoading }) {
 
     const [currentGear, setCurrentGear] = useState(character.Gears);
-    const apiUrl = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
         setCurrentGear(character.Gears);
@@ -24,7 +23,7 @@ function GearCard({ character, gearsOverlay, reloadCharacter, savesOverlay, setI
         try{
             await setIsLoading(true);
             await savesOverlay(true);
-            const response = await axios.delete(`${apiUrl}/charactergear/${gear.association_id}`);
+            const response = await api.delete(`/charactergear/${gear.association_id}`);
             console.log("Equipo eliminado:", response.data);
             await reloadCharacter();
         }
@@ -61,7 +60,7 @@ function GearCard({ character, gearsOverlay, reloadCharacter, savesOverlay, setI
         try {
             await setIsLoading(true);
             await savesOverlay(true);
-            const response = await axios.patch(`${apiUrl}/charactergear/${gear.association_id}`, { amount: newAmount });
+            const response = await api.patch(`/charactergear/${gear.association_id}`, { amount: newAmount });
             console.log("Equipo actualizado:", response.data);
             await reloadCharacter();
         } catch (error) {

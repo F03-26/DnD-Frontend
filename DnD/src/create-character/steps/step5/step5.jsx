@@ -4,7 +4,7 @@ import Step5Panel1 from "./step5-panel1";
 import Step5Panel2 from "./step5-panel2";
 import Step5Panel3 from "./step5-panel3";
 import { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../../../services/api";
 
 function Step5({character, setCharacter, setStep}){
 
@@ -20,7 +20,7 @@ function Step5({character, setCharacter, setStep}){
 
         const fetchAbilities = async() => {
             try{
-                const response = await axios.get(`${apiUrl}/ability_scores/abilities`);
+                const response = await api.get(`/ability_scores/abilities`);
                 setAbilities(response.data);
             }
             catch(error){

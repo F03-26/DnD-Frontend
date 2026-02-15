@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../../services/api"
 import { useEffect, useState, useRef } from "react";
 import SmallFeatureDisplay from "../../../common/components/small-feature-display";
 import CloseCardButton from "../../../common/components/close-card-button";
@@ -44,8 +44,6 @@ function Step1Panel({setOverlay, title, icon, info, setCharacter, character, acc
 
     const [errors, setError] = useState([]);
 
-    const apiUrl = import.meta.env.VITE_API_URL;
-
     const cardRef = useRef(null);
 
     useEffect(() => {
@@ -64,11 +62,11 @@ function Step1Panel({setOverlay, title, icon, info, setCharacter, character, acc
 
         const fetchPrimaryAbilities = async() => {
             try {
-                const response1 = await axios.get(`${apiUrl}/ability_scores/${info.primary_ability_1}`);
+                const response1 = await api.get(`/ability_scores/${info.primary_ability_1}`);
                 let response2 = {data: null};
 
                 if(info.primary_ability_2 != null){
-                    response2 = await axios.get(`${apiUrl}/ability_scores/${info.primary_ability_2}`);
+                    response2 = await api.get(`/ability_scores/${info.primary_ability_2}`);
                 }             
 
                 setPrimaryAbilities([response1.data, response2.data]);
@@ -80,8 +78,8 @@ function Step1Panel({setOverlay, title, icon, info, setCharacter, character, acc
 
         const fetchSavingThrows = async() => {
             try {
-                const response1 = await axios.get(`${apiUrl}/ability_scores/${info.saving_throws_1}`);
-                const response2 = await axios.get(`${apiUrl}/ability_scores/${info.saving_throws_2}`);
+                const response1 = await api.get(`/ability_scores/${info.saving_throws_1}`);
+                const response2 = await api.get(`/ability_scores/${info.saving_throws_2}`);
 
                 setSavingDice([response1.data, response2.data]);
             }
@@ -92,7 +90,7 @@ function Step1Panel({setOverlay, title, icon, info, setCharacter, character, acc
 
         const fetchSkillProfs = async() => {
             try{
-                const response = await axios.get(`${apiUrl}/classes/abilities/${info.id}`);
+                const response = await api.get(`/classes/abilities/${info.id}`);
                 const skillArray = response.data[0]["Abilities"];
                 setSkillProfs(skillArray);
             }
@@ -103,7 +101,7 @@ function Step1Panel({setOverlay, title, icon, info, setCharacter, character, acc
 
         const fetchToolProfs = async(type, prompt) => {
             try{
-                const response = await axios.get(`${apiUrl}/tools/${type}/${prompt}`);
+                const response = await api.get(`/tools/${type}/${prompt}`);
                 return response.data;
             }
             catch(error){
@@ -160,7 +158,7 @@ function Step1Panel({setOverlay, title, icon, info, setCharacter, character, acc
             let equipArray2 = []
 
             try{
-                const response = await axios.get(`${apiUrl}/classesarmor/${info.id}`);
+                const response = await api.get(`/classesarmor/${info.id}`);
                 
                 for(let i = 0; i < response.data.length; i++){
                     if(response.data[i].option === 1){
@@ -176,7 +174,7 @@ function Step1Panel({setOverlay, title, icon, info, setCharacter, character, acc
             }
 
             try{
-                const response = await axios.get(`${apiUrl}/classesweapons/${info.id}`);
+                const response = await api.get(`/classesweapons/${info.id}`);
                 
                 for(let i = 0; i < response.data.length; i++){
                     if(response.data[i].option === 1){
@@ -192,7 +190,7 @@ function Step1Panel({setOverlay, title, icon, info, setCharacter, character, acc
             }
 
             try{
-                const response = await axios.get(`${apiUrl}/classesgear/${info.id}`);
+                const response = await api.get(`/classesgear/${info.id}`);
                 
                 for(let i = 0; i < response.data.length; i++){
                     if(response.data[i].option === 1){
@@ -208,7 +206,7 @@ function Step1Panel({setOverlay, title, icon, info, setCharacter, character, acc
             }
 
             try{
-                const response = await axios.get(`${apiUrl}/classescoins/${info.id}`);
+                const response = await api.get(`/classescoins/${info.id}`);
                 
                 for(let i = 0; i < response.data.length; i++){
                     if(response.data[i].option === 1){

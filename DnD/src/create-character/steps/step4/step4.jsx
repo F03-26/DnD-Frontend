@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../../services/api";
 import "./step4.css";
 import Step4Language from "./step4-language";
 import SmallFeatureDisplay from "../../../common/components/small-feature-display";
@@ -16,7 +16,7 @@ function Step4({character, setCharacter, setStep}){
 
         const fetchLanguages = async() => {
             try{
-                const response = await axios.get(`${apiUrl}/languages/common`);
+                const response = await api.get(`/languages/common`);
                 const validLanguages = response.data.filter((_, i) => i !== 0);
                 setLanguages(validLanguages);
             }
@@ -27,10 +27,6 @@ function Step4({character, setCharacter, setStep}){
 
         fetchLanguages();
     }, []);
-
-    function Log(){
-        console.log(languages);
-    }
 
     function changeSelected(item){
         let s = [...selected];
@@ -88,7 +84,6 @@ function Step4({character, setCharacter, setStep}){
                 ))}
             <br></br><br></br>
             </div>
-            
         </div>
         </>
     )

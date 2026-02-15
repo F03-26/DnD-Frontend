@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useState } from "react";
+import api from "../../../services/api";
 import "./hit-dice-card.css";
 import d4Icon from "../../../assets/dice-icons/d4.png";
 import d6Icon from "../../../assets/dice-icons/d6.png";
@@ -8,7 +8,7 @@ import d10Icon from "../../../assets/dice-icons/d10.png";
 import d12Icon from  "../../../assets/dice-icons/d12.png";
 import d20Icon from "../../../assets/dice-icons/d20.png";
 
-function HitDiceCard({usedDice, maxDice, character, reloadCharacter, savesOverlay, isLoading, setIsLoading}) {
+function HitDiceCard({usedDice, maxDice, character, reloadCharacter, savesOverlay, setIsLoading}) {
 
     const [usedDiceTemp, setUsedDiceTemp] = useState(usedDice);
     const [useDice, setUseDice] = useState(1);
@@ -62,7 +62,7 @@ function HitDiceCard({usedDice, maxDice, character, reloadCharacter, savesOverla
             await setIsLoading(true);
             await savesOverlay(true);
             const body = { hit_dice_used: usedDiceTemp };
-            const response = await axios.patch(`${apiUrl}/character/${character.id}`, body);
+            const response = await api.patch(`/character/${character.id}`, body);
             console.log("Character Hit Dice updated:", response.data);
             await reloadCharacter();
             await savesOverlay(true);

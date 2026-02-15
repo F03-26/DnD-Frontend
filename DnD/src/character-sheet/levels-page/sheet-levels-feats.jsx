@@ -1,15 +1,13 @@
-import FeatBox from "../../feats-page/feats-box.jsx"
-import axios from "axios"
+import FeatBox from "../../feats-page/feats-box.jsx";
+import api from "../../services/api";
 
 function SheetLevelsFeats({character, setFeatsOverlay, reloadCharacter, savesOverlay, setIsLoading}){
-
-    const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:3000"
 
     async function deleteFeat(feat) {
         try{
             await setIsLoading(true);
             await savesOverlay(true);
-            await axios.delete(`${apiUrl}/characterfeat/${feat.association_id}`);
+            await api.delete(`/characterfeat/${feat.association_id}`);
             await reloadCharacter();
             await setIsLoading(false);
         }

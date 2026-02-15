@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import "./step8.css"
-import axios from 'axios';
+import "./step8.css";
+import api from "../../../services/api";
 import { resolvePath, useNavigate } from "react-router-dom";
 
 function Step8({character, setCharacter}){
@@ -91,7 +91,7 @@ function Step8({character, setCharacter}){
 
     async function fetchGear(id) {
         try{
-            const response = await axios.get(`${apiUrl}/gears/${id}`);
+            const response = await api.get(`/gears/${id}`);
             return response.data;
         }
         catch(error) {
@@ -149,18 +149,9 @@ function Step8({character, setCharacter}){
                 notes: character.notes
             }
 
-            const config = {
-                'method': 'POST',
-                'url': `${apiUrl}/character`,
-                'data': character_data
-            };
-
-            axios(config).then(response => {
-                setCharacterId(response.data.id);
-                console.log(response.data)
-            }).catch(error => {
-                console.error('Error creating character:', error);
-            })
+            const response = await api.post('/character', character_data);
+            setCharacterId(response.data.id);
+            console.log(response.data);
         }
         catch(error){
             console.log(error);
@@ -226,10 +217,10 @@ function Step8({character, setCharacter}){
             ability_scores.map(score => {
                 const config = {
                     method: 'POST',
-                    url: `${apiUrl}/ability_scores`,
+                    url: `/ability_scores`,
                     data: score
                 };
-                return axios(config);
+                return api(config);
             })
         );
     
@@ -241,10 +232,10 @@ function Step8({character, setCharacter}){
         if(!character.armor) return;
         const config = {
             'method': 'POST',
-            'url': `${apiUrl}/characterarmor`,
+            'url': `/characterarmor`,
             'data': {character_id: characterId, armor_id: character.armor.id}
         };
-        axios(config).then(response => {
+        api(config).then(response => {
             console.log(response.data)
         }).catch(error => {
             console.error(error);
@@ -256,10 +247,10 @@ function Step8({character, setCharacter}){
             character.weapons.map(weapon => {
                 const config = {
                     method: 'POST',
-                    url: `${apiUrl}/characterweapon`,
+                    url: `/characterweapon`,
                     data: {character_id: characterId, weapon_id: weapon.id}
                 };
-                return axios(config);
+                return api(config);
             })
         )
 
@@ -272,10 +263,10 @@ function Step8({character, setCharacter}){
             character.tools.map(tool => {
                 const config = {
                     method: 'POST',
-                    url: `${apiUrl}/charactertool`,
+                    url: `/charactertool`,
                     data: {character_id: characterId, tool_id: tool.id}
                 };
-                return axios(config);
+                return api(config);
             })
         )
         const response_array = responses.map(response => response.data);
@@ -299,10 +290,10 @@ function Step8({character, setCharacter}){
             gear.map(g => {
                 const config = {
                     method: 'POST',
-                    url: `${apiUrl}/charactergear`,
+                    url: `/charactergear`,
                     data: {character_id: characterId, gear_id: g.id, amount: g.amount}
                 };
-                return axios(config);
+                return api(config);
             })
         )
         const response_array = responses.map(response => response.data);
@@ -314,10 +305,10 @@ function Step8({character, setCharacter}){
             character.feats.map(feat => {
                 const config = {
                     method: 'POST',
-                    url: `${apiUrl}/characterfeat`,
+                    url: `/characterfeat`,
                     data: {character_id: characterId, feat_id: feat.id}
                 };
-                return axios(config);
+                return api(config);
             })
         )
         const response_array = responses.map(response => response.data);
@@ -329,10 +320,10 @@ function Step8({character, setCharacter}){
             character.spells.map(spell => {
                 const config = {
                     method: 'POST',
-                    url: `${apiUrl}/characterspell`,
+                    url: `/characterspell`,
                     data: {character_id: characterId, spell_id: spell.id}
                 };
-                return axios(config);
+                return api(config);
             })
         )
         const response_array = responses.map(response => response.data);
@@ -344,10 +335,10 @@ function Step8({character, setCharacter}){
             character.traits.map(trait => {
                 const config = {
                     method: 'POST',
-                    url: `${apiUrl}/charactertrait`,
+                    url: `/charactertrait`,
                     data: {character_id: characterId, trait_id: trait.id}
                 };
-                return axios(config);
+                return api(config);
             })
         )
         const response_array = responses.map(response => response.data);
@@ -359,10 +350,10 @@ function Step8({character, setCharacter}){
             character.languages.map(language => {
                 const config = {
                     method: 'POST',
-                    url: `${apiUrl}/characterlanguage`,
+                    url: `/characterlanguage`,
                     data: {character_id: characterId, language_id: language.id}
                 };
-                return axios(config);
+                return api(config);
             })
         )
         const response_array = responses.map(response => response.data);
@@ -376,35 +367,35 @@ function Step8({character, setCharacter}){
                     if(prof.type === 'skill'){
                             const config = {
                             method: 'POST',
-                            url: `${apiUrl}/proficiencies`,
+                            url: `/proficiencies`,
                             data: {type: prof.type, data: prof.data.name, character_id: characterId}
                         };
-                        return axios(config);
+                        return api(config);
                     }
                     else if(prof.type === 'saving die'){
                         const config = {
                             method: 'POST',
-                            url: `${apiUrl}/proficiencies`,
+                            url: `/proficiencies`,
                             data: {type: prof.type, data: prof.data.type, character_id: characterId}
                         };
-                        return axios(config);
+                        return api(config);
                     }
                     else if(prof.type === 'tool'){
                         const config = {
                             method: 'POST',
-                            url: `${apiUrl}/proficiencies`,
+                            url: `/proficiencies`,
                             data: {type: prof.type, data: prof.data.name, character_id: characterId}
                         };
-                        return axios(config);
+                        return api(config);
                     }
                     else{
                         const config = {
                             method: 'POST',
-                            url: `${apiUrl}/proficiencies`,
+                            url: `/proficiencies`,
                             data: {type: prof.type, data: prof.data, character_id: characterId}
                         };
                         console.log({type: prof.type, data: prof.data, character_id: characterId})
-                        return axios(config);
+                        return api(config);
                     }
                 }
                 catch(error){

@@ -1,7 +1,7 @@
 import Navbar from "../common/navbar/Navbar";
 import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from "../services/api";
 import PlayerOptions from "./main-page/player-options";
 import SheetMainPage from "./main-page/sheet-main-page";
 import SheetPersonalityPage from "./personality-page/sheet-personality-page";
@@ -39,17 +39,18 @@ function CharacterSheet(){
 
     useEffect(() => {
 
-        const config = {
-            'method': 'GET',
-            'url': `${apiUrl}/character/${id}`,
+        async function fetchCharacter(){
+            try{
+                const response = await api.get(`/character/${id}`);
+                setCharacter(response.data);
+                console.log(response.data);
+            }
+            catch(error){
+                console.error(error);
+            }      
         }
 
-        axios(config).then(response => {
-            setCharacter(response.data);
-            console.log(response.data);
-        }).catch(error => {
-            console.error(error);
-        })
+        fetchCharacter();
 
     }, [id])
 
@@ -67,7 +68,7 @@ function CharacterSheet(){
         async function fetchClass(){
             try{
                 if(character){
-                    const response = await axios.get(`${apiUrl}/classes/${character.Class.id}`);
+                    const response = await api.get(`/classes/${character.Class.id}`);
                     setClass(response.data)
                 };
             }
@@ -84,7 +85,7 @@ function CharacterSheet(){
 
     async function reloadCharacter(){
         try{
-            const response = await axios.get(`${apiUrl}/character/${character.id}`);
+            const response = await api.get(`/character/${character.id}`);
             setCharacter(response.data);
             console.log('Reloaded character:', response.data);
         }
@@ -96,15 +97,6 @@ function CharacterSheet(){
     function changePage(pageName){
         setPage(pageName);
         window.scrollTo(0, 0);
-    }
-
-    function Log(){
-        console.log(character);
-        console.log(abilities);
-    }
-
-    function back(){
-        navigate(-1);
     }
 
     return(
@@ -128,10 +120,12 @@ function CharacterSheet(){
                 <SheetPersonalityPage character={character} setCharacter={setCharacter}/>
             }
             {page === "Niveles" && 
-                <SheetLevelsPage character={character} class_={class_} reloadCharacter={reloadCharacter} savesOverlay={setSavePopUp} setIsLoading={setIsLoading}/>
+                <SheetLevelsPage character={character} class_={class_} reloadCharacter={reloadCharacter} savesOverlay={setSavePopUp}
+                 setIsLoading={setIsLoading}/>
             }
             {page === "Conjuros" &&
-                <SheetSpellsPage character={character} reloadCharacter={reloadCharacter} class_={class_}/>
+                <SheetSpellsPage character={character} reloadCharacter={reloadCharacter} class_={class_} savesOverlay={setSavePopUp}
+                 setIsLoading={setIsLoading}/>
             }
 
         </div>

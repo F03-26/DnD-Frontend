@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import BackButton from '../common/components/back-button';
 import Navbar from '../common/navbar/Navbar';
-import axios from 'axios';
+import api from "../services/api";
 import './weapons-page.css';
 import WeaponsList from './weapons-list';
 
@@ -16,18 +16,21 @@ function WeaponsPage(){
     const navigate = useNavigate();
 
     useEffect(() => {
-        const apiUrl = import.meta.env.VITE_API_URL;
-        const config = {
-            method: 'GET',
-            url: `${apiUrl}/weapons`,
+
+        async function fetchWeapons(){
+            try{
+                const response = await api.get('/weapons');
+                setWeapons(response.data);
+                setFilteredWeapons(response.data);
+                console.log(response.data);
+            }
+            catch(error){
+                console.error(error);
+            }
         }
-        axios(config).then(response => {
-            setWeapons(response.data);
-            setFilteredWeapons(response.data);
-            console.log(response.data);
-        }).catch(error => {
-            console.error(error);
-        })
+
+        fetchWeapons();
+
     }, []);
 
     function handleSearch(event) {

@@ -11,8 +11,16 @@ function FeatsGrid({feats, isSelectable=false, onSelect=null, isSelected=false})
                     : [];
 
                 return (
-                    <FeatsBox key={feat.id} feat={feat} benefitsList={benefitsList} isSelectable={isSelectable} onSelect={onSelect}
-                         isSelected={isSelected(feat)} />
+                    <>
+                    {isSelectable &&
+                        <FeatsBox key={feat.id} feat={feat} benefitsList={benefitsList} isSelectable={isSelectable} onSelect={onSelect}
+                        isSelected={isSelected(feat)} />
+                    }
+                    {!isSelectable && 
+                        <FeatsBox key={feat.id} feat={feat} benefitsList={benefitsList} isSelectable={isSelectable} onSelect={onSelect}
+                        isSelected={null} />
+                    }
+                    </>
                 )
             })}
         </div>

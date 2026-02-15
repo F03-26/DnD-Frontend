@@ -22,9 +22,8 @@ import rightArrow from "../../../assets/common-icons/arrow-right.png"
 import leftArrow from "../../../assets/common-icons/arrow-left.png"
 import downArrow from "../../../assets/common-icons/arrow-down.png"
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-import axios from "axios";
 import InformationBox from "../../../common/components/information-box";
 
 function Step5Panel3({setOverlay, character, setCharacter, setStep, abilities}){

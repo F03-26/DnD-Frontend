@@ -1,13 +1,13 @@
-import { useState, useContext } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../welcome/App.css"
-import axios from 'axios';
-import AuthContext from "../../auth/AuthContext"
 import AuthLoading from "./auth-loading.jsx";
+import { useAuth } from "../../auth/AuthContext";
 
 function SignIn(){
 
-    const {token, setToken, setUsername, setId} = useContext(AuthContext);
+    const { login } = useAuth();
+
     const [email, setEmail] = useState('');
     const [password, setPassWord] = useState('');
 
@@ -27,15 +27,7 @@ function SignIn(){
     async function handleLogin(){
         try{
             setIsLoading(true);
-            const response = await axios.post(`${apiUrl}/login`, {
-                email,
-                password
-            });
-            setError('');
-            const access_token = response.data.access_token;
-            setToken(access_token);
-            setId(response.data.id);
-            setUsername(response.data.username);
+            login({email: email, password: password});
             navigate('/home');
         }
         catch(error){

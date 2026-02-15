@@ -21,9 +21,7 @@ import WizardIcon from "../../../assets/classes-icons/wizard-icon.png"
 import rightArrow from "../../../assets/common-icons/arrow-right.png"
 import downArrow from "../../../assets/common-icons/arrow-down.png"
 
-import { useEffect, useState } from "react";
-
-import axios from "axios";
+import { useState } from "react";
 import InformationBox from "../../../common/components/information-box";
 
 function Step5Panel1({setOverlay, character, setCharacter, setStep, abilities}){

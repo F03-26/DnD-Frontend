@@ -1,20 +1,17 @@
 import FeatsGrid from "../../feats-page/feats-grid.jsx";
-import axios from "axios";
+import api from "../../services/api";
 import { useState, useEffect } from "react";
 import "./sheet-feats-add.css";
 
 function SheetFeatsAdd({ character, setOverlay, savesOverlay, setIsLoading, reloadCharacter }) {
 
-    const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:3000";
-
     const [featsList, setFeatsList] = useState([]);
-
     const [selectedFeats, setSelectedFeats] = useState([]);
 
     useEffect(() => {
         async function fetchFeats() {
             try {
-                const response = await axios.get(`${apiUrl}/feats`);
+                const response = await api.get(`/feats`);
                 const availableFeats = filterAvailableFeats(response.data);
                 setFeatsList(availableFeats);
             } catch (error) {
@@ -32,7 +29,7 @@ function SheetFeatsAdd({ character, setOverlay, savesOverlay, setIsLoading, relo
             await savesOverlay(true);
             const responses = await Promise.all(
                 selectedFeats.map(feat => {
-                    return axios.post(`${apiUrl}/characterfeat`, {
+                    return api.post(`/characterfeat`, {
                         character_id: character.id,
                         feat_id: feat.id
                     })

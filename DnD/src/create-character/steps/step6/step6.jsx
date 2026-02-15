@@ -1,7 +1,5 @@
-import { useEffect, useState } from 'react';
-import axios from 'axios';
+import { useState } from 'react';
 import './step6.css';
-import Step6Assistant from './step6-assistant';
 
 function Step6({character, setCharacter, setStep}){
 

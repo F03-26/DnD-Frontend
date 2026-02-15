@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../../services/api";
 import InformationBox from "../../../common/components/information-box";
 import SmallFeatureDisplay from "../../../common/components/small-feature-display";
 
@@ -51,7 +51,7 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
 
         const fetchFeat = async(ctx) => {
             try{
-                const response = await axios.get(`${apiUrl}/feats/${info.feat_id}`);
+                const response = await api.get(`/feats/${info.feat_id}`);
                 setFeat(response.data);
             }
             catch(error){
@@ -61,8 +61,8 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
 
         const fetchAbilities = async(ctx) => {
             try {
-                const response1 = await axios.get(`${apiUrl}/abilities/${info.skill_prof_1}`);
-                const response2 = await axios.get(`${apiUrl}/abilities/${info.skill_prof_2}`);
+                const response1 = await api.get(`/abilities/${info.skill_prof_1}`);
+                const response2 = await api.get(`/abilities/${info.skill_prof_2}`);
                 setAbs([response1.data, response2.data]);
             }
             catch(error){
@@ -74,11 +74,11 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
             try {
                 let tools = info.tool_profs.split(',');
                 if(tools.length > 1){
-                    const response = await axios.get(`${apiUrl}/tools/profesion/${tools[1]}`);
+                    const response = await api.get(`/tools/profesion/${tools[1]}`);
                     setToolProfs(response.data);
                 }
                 else{
-                    const response = await axios.get(`${apiUrl}/tools/name/${tools[0]}`);
+                    const response = await api.get(`/tools/name/${tools[0]}`);
                     setToolProfs([response.data]);
                 }                
             }

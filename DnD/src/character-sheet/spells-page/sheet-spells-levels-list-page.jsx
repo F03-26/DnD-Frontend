@@ -1,11 +1,8 @@
 import "./sheet-spells-page.css";
 
 import { useState, useEffect } from "react";
-import axios from "axios";
 
 function SheetSpellsLevelsListPage({ character, class_ }) {
-
-    const apiUrl = import.meta.env.VITE_API_URL;
 
     const [slots, setSlots] = useState([]);
 

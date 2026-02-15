@@ -3,13 +3,12 @@ import silverPiece from "../../../../assets/coins-icons/silver-piece.png";
 import goldPiece from "../../../../assets/coins-icons/gold-piece.png";
 import platinumPiece from "../../../../assets/coins-icons/platinum-piece.png";
 import electrumPiece from "../../../../assets/coins-icons/electrum-piece.png";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import api from "../../../../services/api";
 import axios from "axios";
 import "./coins-cards.css";
 
 function CoinCards({ character, reloadCharacter }) {
-
-    const apiUrl = import.meta.env.VITE_API_URL;
 
     const [currentCoins, setCurrentCoins] = useState({
         copper_pieces: character.copper_pieces,
@@ -74,7 +73,7 @@ function CoinCards({ character, reloadCharacter }) {
 
     async function saveCoins(){
         try {
-            const response = await axios.patch(`${apiUrl}/character/${character.id}`, currentCoins);
+            const response = await api.patch(`/character/${character.id}`, currentCoins);
             console.log("Coins saved successfully:", response.data);
             reloadCharacter();
         } catch (error) {

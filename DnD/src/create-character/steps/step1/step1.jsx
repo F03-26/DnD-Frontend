@@ -12,7 +12,7 @@ import SorcererIcon from "../../../assets/classes-icons/sorcerer-icon.png"
 import WarlockIcon from "../../../assets/classes-icons/warlock-icon.png"
 import WizardIcon from "../../../assets/classes-icons/wizard-icon.png"
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../../services/api";
 import Step1Panel from "./step1-panel";
 import SpellSelection from "./spell-selection";
 import "./step1.css";
@@ -27,12 +27,10 @@ function Step1({character, setCharacter, setStep}){
 
     const [spellsOverlay, setSpellsOverlay] = useState(false);
 
-    const apiUrl = import.meta.env.VITE_API_URL;
-
     useEffect(() => {
         const fetchClasses = async() => {
             try {
-                const response = await axios.get(`${apiUrl}/classes/`);
+                const response = await api.get(`/classes`);
                 setClassesInfo(response.data);
                 console.log(response.data);
             }
@@ -45,7 +43,7 @@ function Step1({character, setCharacter, setStep}){
 
     async function fetchClassInfo(info){
         try {
-            const response = await axios.get(`${apiUrl}/classes/${info.id}`);
+            const response = await api.get(`/classes/${info.id}`);
             setClassInfo(response.data);
             console.log(response.data);
         }

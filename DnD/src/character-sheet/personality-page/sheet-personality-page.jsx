@@ -1,7 +1,7 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import "./sheet-personality-page.css";
-import axios from "axios";
+import api from "../../services/api";
 import lawfulGoodIcon from '../../assets/alignments-icons/lawful-good-icon.png';
 import lawfulNeutralIcon from '../../assets/alignments-icons/lawful-neutral-icon.png';
 import lawfulEvilIcon from '../../assets/alignments-icons/lawful-evil-icon.png';
@@ -37,8 +37,7 @@ function SheetPersonalityPage({character, setCharacter}) {
 
         async function fetchAlignment(){
             try{
-                const apiUrl = import.meta.env.VITE_API_URL;
-                const response = await axios.get(`${apiUrl}/alignments/${character.alignment_id}`);
+                const response = await api.get(`/alignments/${character.alignment_id}`);
                 setAlignment(response.data);
             }
             catch(error){

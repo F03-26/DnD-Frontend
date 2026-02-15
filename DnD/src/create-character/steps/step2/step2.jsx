@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../../services/api";
 import Step2Panel from "./step2-panel";
 import "./step2.css";
 import Step2Background from "./step2-background.jsx";
@@ -22,7 +22,7 @@ function Step2({character, setCharacter, setStep}){
 
         const fetchBackgrounds = async() => {
             try{
-                const response = await axios.get(`${apiUrl}/backgrounds/`);
+                const response = await api.get(`/backgrounds`);
                 setBackgrounds(response.data);
             }
             catch(error){
@@ -32,7 +32,7 @@ function Step2({character, setCharacter, setStep}){
 
         const fetchAbilities = async() => {
             try{
-                const response = await axios.get(`${apiUrl}/ability_scores/`);
+                const response = await api.get(`/ability_scores`);
                 setAbilities(response.data);
             }
             catch(error){

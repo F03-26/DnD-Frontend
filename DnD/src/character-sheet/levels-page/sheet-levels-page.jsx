@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react"
-import axios from "axios";
+import { useState, useEffect } from "react";
 import "./sheet-levels-page.css";
 import SheetLevelsTable from "./sheet-levels-table";
 import SheetLevelsFeatures from "./sheet-levels-features";

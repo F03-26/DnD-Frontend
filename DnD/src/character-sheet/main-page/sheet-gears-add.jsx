@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import GearsList from "../../gears-page/gears-list";
 import "./sheet-gears-add.css";
-import axios from "axios";
+import api from "../../services/api";
 
 function SheetGearsAdd({ character, gearsOverlay, reloadCharacter, savesOverlay, isLoading, setIsLoading }){
 
@@ -9,13 +9,12 @@ function SheetGearsAdd({ character, gearsOverlay, reloadCharacter, savesOverlay,
     const [selectedGears, setSelectedGears] = useState([]);
     const [pageGears, setPageGears] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
-    const apiUrl = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
 
         async function fetchGear(){
             try{
-                const response = await axios.get(`${apiUrl}/gears`);
+                const response = await api.get(`/gears`);
                 filterGears(response.data);
             }
             catch(error){
@@ -95,10 +94,10 @@ function SheetGearsAdd({ character, gearsOverlay, reloadCharacter, savesOverlay,
             selectedGears.map(gear => {
                 const config = {
                     method: 'POST',
-                    url: `${apiUrl}/charactergear`,
+                    url: `/charactergear`,
                     data: {character_id: character.id, gear_id: gear.id, amount: gear.amount}
                 };
-                return axios(config);
+                return api(config);
             }));
             await reloadCharacter();
         }

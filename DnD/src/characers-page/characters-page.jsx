@@ -4,31 +4,31 @@ import BackButton from "../common/components/back-button";
 import CharactersBox from "./characters-box";
 import { useEffect, useState } from 'react';
 import { useNavigate } from "react-router-dom";
-import axios from 'axios';
+import { useAuth } from "../auth/AuthContext";
+import api from "../services/api"
 import Loading from "../common/loading";
 
 function CharactersPage() {
 
-    const [userId, setUserId] = useState(localStorage.getItem("id"));
+    const { id } = useAuth();
     const [characters, setCharacters] = useState([]);
-
-    const apiUrl = import.meta.env.VITE_API_URL;
 
     const navigate = useNavigate();
 
     useEffect(() => {
 
-        const config = {
-            method: 'GET',
-            url: `${apiUrl}/character/user/${userId}`,
+        async function fetchCharacters(){
+            try{
+                const response = api.get(`/character/user/${id}`);
+                setCharacters(response.data);
+                console.log(response.data);
+            }
+            catch(error){
+                console.error(error);
+            }
         }
 
-        axios(config).then(response => {
-            setCharacters(response.data);
-            console.log(response.data);
-        }).catch(error => {
-            console.error(error);
-        })
+        fetchCharacters();
 
     }, []);
 

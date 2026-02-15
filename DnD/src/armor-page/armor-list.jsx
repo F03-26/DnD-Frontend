@@ -12,6 +12,18 @@ function ArmorList({ armors, selectable, onSelect, selectedArmor }) {
         "Escudo": shieldIcon
     };
 
+    function getDexterityModifier(armor){
+        if(armor.category === 'Ligera'){
+            return ' + mod. por Destreza'
+        }
+        else if(armor.category === 'Media'){
+            return ' + mod. por Destreza (max 2)'
+        }
+        else{
+            return ''
+        }
+    }
+
     return (
         <div className="armor-list">
             <table className="armor-table">
@@ -35,10 +47,23 @@ function ArmorList({ armors, selectable, onSelect, selectedArmor }) {
                                     {armorIcons[armor.category] && <img src={armorIcons[armor.category]} alt={`${armor.category} icon`} className="armor-list-img" />}
                                 </div>
                             </td>
-                            <td className={selectable && selectedArmor && selectedArmor.id === armor.id ? "armor-list-item armor-list-item-selected" : "armor-list-item"} onClick={() => onSelect(armor)}><span className="armor-list-class">{armor.armor_class}</span></td>
-                            <td className={selectable && selectedArmor && selectedArmor.id === armor.id ? "armor-list-item armor-list-item-selected" : "armor-list-item"} onClick={() => onSelect(armor)}>{armor.stealth_dis ? 'Sí' : 'No'}</td>
-                            <td className={selectable && selectedArmor && selectedArmor.id === armor.id ? "armor-list-item armor-list-item-selected" : "armor-list-item"} onClick={() => onSelect(armor)}>{armor.cost}</td>
-                            <td className={selectable && selectedArmor && selectedArmor.id === armor.id ? "armor-list-item armor-list-item-selected" : "armor-list-item"} onClick={() => onSelect(armor)}>{armor.weight} lb.</td>
+                            <td className={selectable && selectedArmor && selectedArmor.id === armor.id ?
+                                        "armor-list-item armor-list-item-selected" : "armor-list-item"}
+                                onClick={() => onSelect(armor)}>
+                                <span className="armor-list-class">{armor.armor_class + getDexterityModifier(armor)}</span>
+                            </td>
+                            <td className={selectable && selectedArmor && selectedArmor.id === armor.id ?
+                                        "armor-list-item armor-list-item-selected" : "armor-list-item"}
+                                onClick={() => onSelect(armor)}>{armor.stealth_dis ? 'Sí' : 'No'}
+                            </td>
+                            <td className={selectable && selectedArmor && selectedArmor.id === armor.id ?
+                                        "armor-list-item armor-list-item-selected" : "armor-list-item"}
+                                onClick={() => onSelect(armor)}>{armor.cost}
+                            </td>
+                            <td className={selectable && selectedArmor && selectedArmor.id === armor.id ?
+                                        "armor-list-item armor-list-item-selected" : "armor-list-item"}
+                                onClick={() => onSelect(armor)}>{armor.weight} lb.
+                            </td>
                         </tr>
                     ))}
                 </tbody>

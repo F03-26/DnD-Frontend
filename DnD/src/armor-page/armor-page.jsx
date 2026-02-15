@@ -1,10 +1,10 @@
 import Navbar from "../common/navbar/Navbar";
 import { useEffect, useState } from 'react';
 import { useNavigate } from "react-router-dom";
-import axios from 'axios';
 import "./armor-page.css";
 import BackButton from "../common/components/back-button";
 import ArmorList from "./armor-list";
+import api from "../services/api";
 
 function ArmorPage(){
 
@@ -16,18 +16,21 @@ function ArmorPage(){
     const apiUrl = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
-        const config = {
-            method: 'GET',
-            url: `${apiUrl}/armor`,
-        }
 
-        axios(config).then(response => {
-            setArmor(response.data);
-            setFilteredArmor(response.data);
-            console.log(response.data);
-        }).catch(error => {
-            console.error(error);
-        })
+        async function fetchArmor() {
+            try{
+                const response = await api.get('/armor');
+                setArmor(response.data);
+                setFilteredArmor(response.data);
+                console.log(response.data);
+            }
+            catch(error){
+                console.error(error);
+            }
+        };
+
+        fetchArmor();
+
     }, []);
 
     function handleSearch(event) {

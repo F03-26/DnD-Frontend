@@ -323,7 +323,6 @@ function Step5Panel2({setOverlay, character, setCharacter, setStep, abilities}){
                     <button type="button" className="step1-panel-accept" disabled={scores.includes(null)} onClick={Accept}>Aceptar</button>
                     <button type="button" className="step1-panel-cancel" onClick={() => setOverlay(false)}>Volver</button>
                 </div>
-                <button onClick={Log}>Log</button>
             </div>
             
         </div>

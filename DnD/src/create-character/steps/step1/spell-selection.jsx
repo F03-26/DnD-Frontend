@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import SpellsGrid from "../../../spells-page/spells-grid"
-import axios from 'axios';
+import SpellsGrid from "../../../spells-page/spells-grid";
 import SpellsList from "../../../spells-page/spells-list";
 import ListView from "../../../assets/common-icons/list-view.png";
 import GridView from "../../../assets/common-icons/grid-view.png";
 import CloseCardButton from "../../../common/components/close-card-button";
 import SpellSelectedBox from "./spell-selected-box";
+import api from "../../../services/api";
 
 function SpellSelection({class_, setOverlay, acceptSpellSelection}) {
 
@@ -21,26 +21,22 @@ function SpellSelection({class_, setOverlay, acceptSpellSelection}) {
 
     const [viewType, setViewType] = useState("list");
 
-    const apiUrl = import.meta.env.VITE_API_URL;
-
     useEffect(() => {
-        function fetchAllSpells(){
-            const config = {
-                method: 'GET',
-                url: `${apiUrl}/spells/class/${class_.id}/`,
-            }
-            axios(config).then(response => {
+        async function fetchAllSpells(){
+            try{
+                const response = await api.get(`/spells/class/${class_.id}`);
                 const filtered = filterByLevel(response.data, levelSearch);
                 setSpells(response.data);
                 setFilteredSpells(filtered);
-            }).catch(error => {
+            }
+            catch(error){
                 console.error(error);
-            })
+            }
         }
 
         async function fetchLevelSpells(){
             try{
-                const response = await axios.get(`${apiUrl}/classes/spells/levels/${class_.id}/`);
+                const response = await api.get(`/classes/spells/levels/${class_.id}/`);
                 setLevelSpells(response.data);
                 console.log(response.data);
             }

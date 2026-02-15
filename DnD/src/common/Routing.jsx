@@ -11,6 +11,7 @@ import WeaponsPage from "../weapons-page/weapons-page";
 import ArmorPage from "../armor-page/armor-page";
 import FeatsPage from "../feats-page/feats-page";
 import SignUp from "./welcome/sign-up";
+import UnauthorizedPage from "../unauthorized-page/unauthorized-page.jsx";
 
 function Routing(){
 
@@ -19,6 +20,7 @@ function Routing(){
         <BrowserRouter>
             <Routes>
                 <Route path={"/"} element={<App />}/>
+                <Route path={"/unauthorized"} element={<UnauthorizedPage />}/>
                 <Route path={"/sign-in"} element={<App />}/>
                 <Route path={"/sign-up"} element={<SignUp />}/>
                 <Route path={"/home"} element={<MainPage />} />
