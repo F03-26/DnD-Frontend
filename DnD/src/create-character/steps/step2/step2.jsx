@@ -76,10 +76,6 @@ function Step2({character, setCharacter, setStep}){
         return recommendedBackgrounds.some(recommended => recommended.id === background.id);
     }
 
-    function Log(){
-        console.log(character);
-    }
-
     return(
         <>
             {overlay && <Step2Panel info={selectedBackground} setOverlay={setOverlay} abilities={abilities} setStep={setStep} character={character} setCharacter={setCharacter}/>}
@@ -94,7 +90,6 @@ function Step2({character, setCharacter, setStep}){
                         <Step2Background info={background} setOverlay={setOverlay} key={index} changeBackground={changeSelectedBackground} isRecommended={isRecommended(background)}/>
                     ))}
                 </div>
-                <button onClick={Log}>Log</button>
             </div>
         </>
     )

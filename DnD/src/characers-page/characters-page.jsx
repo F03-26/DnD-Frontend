@@ -19,7 +19,7 @@ function CharactersPage() {
 
         async function fetchCharacters(){
             try{
-                const response = api.get(`/character/user/${id}`);
+                const response = await api.get(`/character/user/${id}`);
                 setCharacters(response.data);
                 console.log(response.data);
             }
@@ -33,7 +33,7 @@ function CharactersPage() {
     }, []);
 
     function back(){
-        navigate(-1);
+        navigate('/home');
     }
 
     if(!characters) return <Loading />;

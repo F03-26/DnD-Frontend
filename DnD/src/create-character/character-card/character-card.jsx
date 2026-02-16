@@ -248,10 +248,6 @@ function CharacterCard({character}){
         setIsOpen(!isOpen);
     }
 
-    function Log(){
-        console.log(character);
-    }
-
     return(
         <>
         <div className={`card-character ${isOpen ? 'open' : 'close'}`}>
@@ -484,8 +480,6 @@ function CharacterCard({character}){
                         </ul>
                     </div>
                     <span style={{color: 'yellow'}}>*A las tiradas que involucren competencias que tengas en esta lista se suma el Bonificador por Competencia.</span>
-                    <br></br>
-                    <button type="button" onClick={Log}>Log</button>
                     <br></br><br></br>
 
                 </div>

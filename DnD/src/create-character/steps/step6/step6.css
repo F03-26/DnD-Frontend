@@ -5,18 +5,26 @@
 }
 
 .step6-box{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     background-color: #020051;
     border: white solid;
     border-radius: 2vh;
     width: 50vw;
     min-height: 40vh;
-
+    padding: 2%;
     text-align: start;
+}
+
+.step6-box-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .step6-instructions{
     font-size: 3vh;
-    margin-left: 2vw;
 }
 
 .step6-textarea{
@@ -24,10 +32,7 @@
     font-size: 2vh;
     border: white solid;
     background-color: black;
-
-    margin-left: 2vw;
     height: 25vh;
-    width: 45.5vw;
     resize: none;
 }
 
@@ -38,5 +43,66 @@
 .step6-button{
     background-color: #020051;
     border: white solid;
-    font-size: 4vh;
+    font-size: 1rem;
+    padding: 1%;
+}
+
+.step6-button:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    transform: scale(1.1);
+    box-shadow: 0 0 10px yellow;
+}
+
+.step6-generate-button{
+    cursor: pointer;
+    background-color: #2eb000;
+    color: white;
+    border: 2px white solid;
+    padding: 1vh 1vw;
+    border-radius: 0.2rem;
+    font-size: 1.5rem;
+}
+
+.step6-generate-button:hover{
+    background-color: #55ff00;
+    border: 2px yellow solid;
+    box-shadow: 0 0 10px yellow;
+    transform: scale(1.05);
+}
+
+.step6-close-button{
+    cursor: pointer;
+    background-color: #a00000;
+    color: white;
+    border: 2px white solid;
+    padding: 1vh 1vw;
+    border-radius: 0.2rem;
+    font-size: 1.5rem;
+}
+
+.step6-close-button:hover{
+    background-color: red;
+    border: 2px yellow solid;
+    box-shadow: 0 0 10px yellow;
+    transform: scale(1.05);
+}
+
+.step6-assistant{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #020051;
+    border: white solid;
+    border-radius: 2vh;
+    width: 50vw;
+    padding: 2%;
+}
+
+.step6-generation-buttons{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
 }

@@ -1,58 +1,63 @@
 import { useState, useEffect } from "react";
-import { pipeline } from '@huggingface/transformers';
+import api from "../../../services/api";
 
-function Step6Assistant({class_, race}){
+function Step6Assistant({character, field, setOverlay, setIsLoading, setPersonality, setAppearance, setBackstory}){
 
-    const [resultado, setResultado] = useState("");
-    const [loading, setLoading] = useState(false);
-    const [generator, setGenerator] = useState(null);
+    const [result, setResult] = useState('');
+    const [notes, setNotes] = useState('');
 
-    useEffect(() => {
-    const loadModel = async () => {
+    const fieldDict = {
+        "la personalidad": "personality",
+        "la apariencia": "appearance",
+        "la historia": "backstory"
+    }
+
+    const actionDict = {
+        "la personalidad": setPersonality,
+        "la apariencia": setAppearance,
+        "la historia": setBackstory,
+    }
+
+    async function generateText(){
         try{
-            const pipe = await pipeline("text-generation", 'Xenova/distilgpt2');
-            setGenerator(pipe);
-            console.log("Modelo cargado");
+            const body = {
+                class: character.class.name,
+                race: character.race.name,
+                background: character.background.name,
+                notes: notes,
+            }
+            await setIsLoading(true);
+            await setOverlay(false);
+            const response = await api.post(`/ai-agent/${fieldDict[field]}`, body);
+            await setResult(response.data.text);
+            await actionDict[field](response.data.text);
         }
         catch(error){
-            console.log("Error:", error.message);
+            console.log(error);
         }
-      
-    };
-    loadModel();
-  }, []);
-
-  const generarTrasfondo = async () => {
-    if (!generator) return;
-
-    setLoading(true);
-    setResultado("Generando trasfondo...");
-
-    const prompt = `Create a brief background for a Dungeons & Dragons character.`;
-
-    try{
-        const a = await pipeline("text-generation", 'Xenova/distilgpt2');
-        const output = await a(prompt, {
-            temperature: 2,
-            max_new_tokens: 50
-        });
-
-        setResultado(output[0].generated_text);
-        setLoading(false);
+        finally{
+            await setIsLoading(false);
+        }
     }
-    catch(e){
-        console.log(e);
-        setResultado("Error generando respuesta");
-        setLoading(false);
-    }    
-  };
 
     return(
         <>
-            <button className="step6-button" onClick={generarTrasfondo} disabled={!generator || loading}>Generar</button>
-            <div>
-                <p>{resultado}</p>
+        <div className="overlay">
+            <div className="step6-assistant">
+                <span className="step6-instructions">
+                    Se entrega la clase, raza, trasfondo y alineamiento de tu personaje para generar {field} de tu personaje.
+                    Ingresa notas adicionales para que se tengan en cuenta en el texto generado.
+                </span>
+                <br></br>
+                <textarea className="step6-textarea" value={notes} onChange={(e) => setNotes(e.target.value)}></textarea>
+                <br></br>
+                <div className="step6-generation-buttons">
+                    <button className="step6-generate-button" onClick={generateText}>Generar</button>
+                    <button className="step6-close-button" onClick={() => setOverlay(false)}>Cerrar</button>
+                </div>
+                
             </div>
+        </div>
         </>
     )
 }

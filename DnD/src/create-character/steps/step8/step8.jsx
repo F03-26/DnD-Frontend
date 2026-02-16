@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import "./step8.css";
 import api from "../../../services/api";
-import { resolvePath, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import SavePopUp from "../../../character-sheet/components/save-pop-up";
 
-function Step8({character, setCharacter}){
+function Step8({character}){
 
     const navigate = useNavigate();
 
@@ -11,13 +12,12 @@ function Step8({character, setCharacter}){
     const [gender, setGender] = useState('Selecciona');
     const [isOpen, setIsOpen] = useState(false);
     const [errors, setErrors] = useState([]);
+    const [isLoading, setIsLoading] = useState(false);
 
     const [userId, setUserId] = useState(0);
     const [characterId, setCharacterId] = useState(0);
 
     const dropdownRef = useRef(null);
-
-    const apiUrl = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
         setUserId(localStorage.getItem('id'));
@@ -35,6 +35,7 @@ function Step8({character, setCharacter}){
 
         async function createCharacterAttributes(){
             if(characterId != 0){
+                await setIsLoading(true);
                 await createArmor();
                 await createWeapons();
                 await createGear();
@@ -44,6 +45,7 @@ function Step8({character, setCharacter}){
                 await createTraits();
                 await createLanguages();
                 await createProfs();
+                await setIsLoading(false);
                 navigate(`/character-sheet/${characterId}`);
             }
         }
@@ -407,6 +409,7 @@ function Step8({character, setCharacter}){
 
     return(
         <>
+        {isLoading && <SavePopUp onClose={null} isLoading={true} />} 
         <span className="mainpage-title">Crear Personaje</span>
         <br></br>
         <span className="mainpage-subtitle">Paso 8: Ponle nombre y cara a tu personaje</span>
