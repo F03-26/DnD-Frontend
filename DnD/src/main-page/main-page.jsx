@@ -12,6 +12,7 @@ import SpellsIcon from "../assets/main-page-icons/spells-icons.png"
 import GearsIcon from "../assets/main-page-icons/gear-icon.png"
 import WeaponsIcon from "../assets/weapons-icons/martial-weapons.png"
 import ArmorsIcon from "../assets/armor-icons/heavy-armor-icon.png"
+import ToolsIcon from "../assets/main-page-icons/tools-icon.png";
 import FeatsIcon from "../assets/main-page-icons/feats-icon.png"
 import CloseSession from "../assets/main-page-icons/exit-export.png"
 
@@ -35,6 +36,7 @@ function MainPage(){
                     <MainPageButton title={"Ver Clases"} img={ClassesIcon} redirect={"/classes"} />
                     <MainPageButton title={"Ver Armas"} img={WeaponsIcon} redirect={"/weapons"} />
                     <MainPageButton title={"Ver Armaduras"} img={ArmorsIcon} redirect={"/armors"} />
+                    <MainPageButton title={"Ver Herramientas"} img={ToolsIcon} redirect={"/tools"} />
                     <MainPageButton title={"Ver Dotes"} img={FeatsIcon} redirect={"/feats"} />
                     <MainPageButton title={"Cerrar Sesión"} img={CloseSession} redirect={"/"} action={logout}/>
                 </div>

@@ -18,6 +18,7 @@ import CoinsCards from "../components/row-4/block-2/coins-cards";
 import FeatsTraitsCard from "../components/row-5/block-1/feats-traits-card";
 import ProfsCard from "../components/row-5/block-2/profs-card";
 import LanguagesCard from "../components/row-5/block-2/languages-card";
+import ToolsCard from "../components/row-4/block-2/tools-card";
 
 function SheetMainPage({ character, setCharacter, reloadCharacter, abilities, weaponsOverlay, gearsOverlay, armorOverlay,
     savesOverlay, isLoading, setIsLoading }) {
@@ -65,6 +66,10 @@ function SheetMainPage({ character, setCharacter, reloadCharacter, abilities, we
                 <div className="sheet-column span-16">
                     <GridBox><AttacksCard character={character} weaponsOverlay={weaponsOverlay} reloadCharacter={reloadCharacter}
                         savesOverlay={savesOverlay} setIsLoading={setIsLoading}/></GridBox>
+                    <br></br>
+                    <GridBox>
+                        <ToolsCard character={character} />
+                    </GridBox>
                     <br></br>
                     <GridBox><GearCard character={character} gearsOverlay={gearsOverlay} reloadCharacter={reloadCharacter}
                         savesOverlay={savesOverlay} setIsLoading={setIsLoading}/>

@@ -10,6 +10,7 @@ import ClassPage from "../class-page/class-page.jsx";
 import WeaponsPage from "../weapons-page/weapons-page";
 import ArmorPage from "../armor-page/armor-page";
 import FeatsPage from "../feats-page/feats-page";
+import ToolsPage from "../tools-page/tools-page.jsx";
 import SignUp from "./welcome/sign-up";
 import UnauthorizedPage from "../unauthorized-page/unauthorized-page.jsx";
 
@@ -32,6 +33,7 @@ function Routing(){
                 <Route path={"/weapons"} element={<WeaponsPage />} />
                 <Route path={"/armors"} element={<ArmorPage />} />
                 <Route path={"/feats"} element={<FeatsPage />} />
+                <Route path={"/tools"} element={<ToolsPage />} />
                 <Route path={"/character-sheet/:id"} element={<CharacterSheet />} />
             </Routes>
         </BrowserRouter>
