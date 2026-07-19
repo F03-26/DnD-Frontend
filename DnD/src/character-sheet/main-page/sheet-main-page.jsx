@@ -20,7 +20,7 @@ import ProfsCard from "../components/row-5/block-2/profs-card";
 import LanguagesCard from "../components/row-5/block-2/languages-card";
 import ToolsCard from "../components/row-4/block-2/tools-card";
 
-function SheetMainPage({ character, setCharacter, reloadCharacter, abilities, weaponsOverlay, gearsOverlay, armorOverlay,
+function SheetMainPage({ character, setCharacter, reloadCharacter, abilities, weaponsOverlay, gearsOverlay, toolsOverlay, armorOverlay,
     savesOverlay, isLoading, setIsLoading }) {
 
     return(
@@ -68,7 +68,8 @@ function SheetMainPage({ character, setCharacter, reloadCharacter, abilities, we
                         savesOverlay={savesOverlay} setIsLoading={setIsLoading}/></GridBox>
                     <br></br>
                     <GridBox>
-                        <ToolsCard character={character} />
+                        <ToolsCard character={character} toolsOverlay={toolsOverlay} reloadCharacter={reloadCharacter}
+                            savesOverlay={savesOverlay} setIsLoading={setIsLoading}/>
                     </GridBox>
                     <br></br>
                     <GridBox><GearCard character={character} gearsOverlay={gearsOverlay} reloadCharacter={reloadCharacter}

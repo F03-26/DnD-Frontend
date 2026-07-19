@@ -12,6 +12,7 @@ import "./character-sheet.css";
 import SheetWeaponsAdd from "./main-page/sheet-weapons-add";
 import SheetGearsAdd from "./main-page/sheet-gears-add";
 import SheetArmorAdd from "./main-page/sheet-armor-add";
+import SheetToolsAdd from "./main-page/sheet-tools-add";
 import Loading from "../common/loading";
 import SavePopUp from "./components/save-pop-up";
 
@@ -22,6 +23,7 @@ function CharacterSheet(){
     const [class_, setClass] = useState({ClassesLevelSpells: [], ClassFeatureValues: []});
     const [abilities, setAbilities] = useState([]);
     const [addWeapons, setAddWeapons] = useState(false);
+    const [addTools, setAddTools] = useState(true);
     const [addGears, setAddGears] = useState(false);
     const [changeArmor, setChangeArmor] = useState(false);
     const [rollDice, setRollDice] = useState(false);
@@ -34,8 +36,6 @@ function CharacterSheet(){
     const pagesList = ["Principal", "Personalidad", "Niveles", "Conjuros"];
 
     const navigate = useNavigate();
-
-    const apiUrl = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
 
@@ -107,13 +107,14 @@ function CharacterSheet(){
             reloadCharacter={reloadCharacter} setIsLoading={setIsLoading} savesOverlay={setSavePopUp}/>}
         {addGears && <SheetGearsAdd character={character} gearsOverlay={setAddGears} reloadCharacter={reloadCharacter}
             savesOverlay={setSavePopUp} isLoading={isLoading} setIsLoading={setIsLoading}/>}
+        {addTools && <SheetToolsAdd character={character} toolsOverlay={setAddTools} reloadCharacter={reloadCharacter} savesOverlay={setSavePopUp} isLoading={isLoading} setIsLoading={setIsLoading}/>}
         {changeArmor && <SheetArmorAdd character={character} armorOverlay={setChangeArmor} reloadCharacter={reloadCharacter}
             isLoading={isLoading} setIsLoading={setIsLoading} savesOverlay={setSavePopUp}/>}
         {rollDice && <DiceRollCard die={dieSelected} closeCard={() => setRollDice(false)}/>}
         <div className="sheet-container">
             {page === "Principal" && 
                 <SheetMainPage character={character} setCharacter={setCharacter} reloadCharacter={reloadCharacter}
-                 abilities={abilities} weaponsOverlay={setAddWeapons} gearsOverlay={setAddGears} armorOverlay={setChangeArmor}
+                 abilities={abilities} weaponsOverlay={setAddWeapons} gearsOverlay={setAddGears} toolsOverlay={setAddTools} armorOverlay={setChangeArmor}
                  savesOverlay={setSavePopUp} isLoading={isLoading} setIsLoading={setIsLoading}/>
             }
             {page === "Personalidad" && 

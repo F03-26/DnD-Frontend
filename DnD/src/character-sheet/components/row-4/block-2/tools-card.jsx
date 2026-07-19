@@ -9,8 +9,9 @@ import inteligenceIcon from "../../../../assets/abilities-icons/inteligence-icon
 import wisdomIcon from "../../../../assets/abilities-icons/wisdom-icon.png";
 import charismaIcon from "../../../../assets/abilities-icons/charisma-icon.png";
 import InformationBox from "../../../../common/components/information-box";
+import BigInformationBox from "../../../../common/components/big-information-box";
 
-function ToolsCard({ character }){
+function ToolsCard({ character, toolsOverlay, reloadCharacter, savesOverlay, setIsLoading }){
 
     const [abilities, setAbilities] = useState([]);
 
@@ -30,6 +31,22 @@ function ToolsCard({ character }){
         fetchAbilities();
 
     }, []);
+
+    async function deleteTool(toolId){
+        try{
+            setIsLoading(true);
+            await savesOverlay(true);
+            await api.delete(`/charactertool/${toolId}`);
+            await reloadCharacter();
+        }
+        catch(error){
+            console.log(error);
+        }
+        finally{
+            setIsLoading(false);
+            await savesOverlay(false);
+        }
+    }
 
     const iconDict = {
         'Fuerza': strengthIcon,
@@ -66,26 +83,28 @@ function ToolsCard({ character }){
                 <tbody>
                     {character.Tools.map((tool, index) => (
                         <tr key={tool.name + index}>
-                            <td className="tools-list-item names-column">
-                                <span>{tool.name}</span>
+                            <td className="tools-card-list-item names-column">
+                                <BigInformationBox item={'tool'} data={tool}>
+                                    <span>{tool.name}</span>
+                                </BigInformationBox>
                             </td>
-                            <td className="tools-list-item">
+                            <td className="tools-card-list-item">
                                 <span className="tools-list-item-ability">{abilities[tool.ability_id - 1]?.type}
                                     <img className="tools-list-icon" src={iconDict[abilities[tool.ability_id - 1]?.type]} />
                                 </span>
                                 
                             </td>
-                            <td className="tools-list-item">
+                            <td className="tools-card-list-item">
                                 <span>{tool.profesion ? tool.profesion : ''}</span>
                             </td>
-                            <td className="tools-list-item">
+                            <td className="tools-card-list-item">
                                 <span>{tool.weight} lb.</span>
                             </td>
-                            <td className="tools-list-item">
+                            <td className="tools-card-list-item">
                                 <span>{tool.cost}</span>
                             </td>
                             <td>
-                                <button className="attacks-list-delete-button">Eliminar</button>
+                                <button className="attacks-list-delete-button" onClick={() => deleteTool(tool.association_id)}>Eliminar</button>
                             </td>
                         </tr>
                     ))}
@@ -93,7 +112,7 @@ function ToolsCard({ character }){
             </table>
             <br></br>
             <div className="attacks-list-buttons">
-                <button type="button" className="attacks-list-add-button">Añadir</button>
+                <button type="button" onClick={() => toolsOverlay(true)} className="attacks-list-add-button">Añadir</button>
             </div>
         </div>
         </>

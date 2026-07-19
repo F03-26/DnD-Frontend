@@ -498,9 +498,9 @@ function Step1Panel({setOverlay, title, icon, info, setCharacter, character, acc
                                         <label className="custom-checkbox">
                                             <input type="checkbox" checked={selectedTools.includes(tool)} onChange={() => handleChangeToolCheckbox(tool)}/>
                                             <span className="checkmark"></span>
-                                            <InformationBox text={tool.utilize}>
+                                            <BigInformationBox item={'tool'} data={tool}>
                                                 <span className="step1-panel-list">{tool.name}</span>
-                                            </InformationBox>
+                                            </BigInformationBox>
                                         </label>
                                     </li>
                                 ))}
