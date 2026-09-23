@@ -11,7 +11,7 @@ function SheetToolsAdd({ character, toolsOverlay, reloadCharacter, savesOverlay,
     const [tools, setTools] = useState([]);
     const [selectedTools, setSelectedTools] = useState([]);
     const [filteredTools, setFilteredTools] = useState([]);
-    const [view, setView] = useState("grid");
+    const [view, setView] = useState("list");
 
     useEffect(() => {
 

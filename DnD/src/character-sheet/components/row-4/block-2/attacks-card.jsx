@@ -83,7 +83,7 @@ function AttacksCard({ character, weaponsOverlay, reloadCharacter, savesOverlay,
     return(
         <>
         <div className="attacks-card-content">
-            <span className="attacks-card-title">Ataques</span>
+            <span className="attacks-card-title">Armas</span>
             <table className="attacks-table">
                 <thead>
                 <tr className="attacks-list-header">

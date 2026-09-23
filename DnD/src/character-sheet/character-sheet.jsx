@@ -23,7 +23,7 @@ function CharacterSheet(){
     const [class_, setClass] = useState({ClassesLevelSpells: [], ClassFeatureValues: []});
     const [abilities, setAbilities] = useState([]);
     const [addWeapons, setAddWeapons] = useState(false);
-    const [addTools, setAddTools] = useState(true);
+    const [addTools, setAddTools] = useState(false);
     const [addGears, setAddGears] = useState(false);
     const [changeArmor, setChangeArmor] = useState(false);
     const [rollDice, setRollDice] = useState(false);

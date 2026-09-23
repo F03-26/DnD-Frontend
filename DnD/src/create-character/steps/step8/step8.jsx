@@ -142,6 +142,7 @@ function Step8({character}){
                 hit_points: character.hit_points,
                 temporal_hit_points: character.temp_hit_points,
                 backstory: character.backstory,
+                appearance: character.appearance,
                 personality: character.personality,
                 copper_pieces: character.copper_pieces,
                 silver_pieces: character.silver_pieces,
