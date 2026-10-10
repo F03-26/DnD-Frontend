@@ -17,9 +17,9 @@ This repository has the code for the frontend of a Dungeons & Dragons character 
 
 ## Status
 
-- Character creator working without class Features and Spells.
+- Character creator working with editing.
 - Database working with spells, weapons, armor and items to consult information.
-- Planned to include more class information, options to update character data, level up.
+- Planned to allow uploading an image to represent the character.
 - Planned to include an AI assistant to help with ideas for character backstory, personality, name, etc.
 
 ## How to run locally
