@@ -4,7 +4,7 @@
 }
 
 .max-health-input{
-    width: 1em;
+    width: 1.5em;
     font-size: 2em;
     text-align: center;
     border: white solid;
@@ -39,7 +39,7 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 1em;
+    width: 1.5em;
     font-size: 2em;
     text-align: center;
     border: white solid;
@@ -47,8 +47,8 @@
 
 .temp-health-input{
     border: white solid;
-    width: 4.5vw;
-    font-size: 5vh;
+    width: 1.5em;
+    font-size: 2em;
     text-align: center;
 }
 
@@ -69,7 +69,8 @@
     display: flex;
     justify-content: center;
     margin-left: 1.5vw;
-    gap: 2vw;
+    gap: 1.2vw;
+    font-size: 1.5em;
 }
 
 .health-bottom-buttons{
