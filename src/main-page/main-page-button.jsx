@@ -15,7 +15,6 @@ function MainPageButton({img, title, redirect, action}){
         <>
         <button className="mainpage-button" type="button" onClick={onClick}>
             <img src={img} className="mainpage-button-img"></img>
-            <br></br><br></br>
             <span className="mainpage-button-name">{title}</span>
         </button>
         </>
