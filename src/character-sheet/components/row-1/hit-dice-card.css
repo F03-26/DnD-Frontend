@@ -92,3 +92,61 @@
     width: 2rem;
     height: auto;
 }
+
+@media (max-width: 700px) {
+    .card-health-text {
+        font-size: 2.5vh !important;
+    }
+    .hit-dice-number {
+        font-size: 3vh;
+        height: 4vh;
+        width: 3vw;
+    }
+    .use-die-button{
+        background-color: #ad0000;
+        border: white solid;
+        border-radius: 1vh;
+        height: 6vh;
+    }
+    .recover-dice-button{
+        background-color: #2eb000;
+        border: white solid;
+        border-radius: 1vh;
+        height: 6vh;
+    }
+    .dice-input-field{
+        border: white solid;
+        width: 4vw;
+        font-size: 3vh;
+        text-align: center;
+    }
+}
+
+@media (min-width: 701px) and (max-width: 1024px) {
+    .card-health-text {
+        font-size: 2em;
+    }
+    .hit-dice-number {
+        font-size: 4vh;
+        height: 5vh;
+        width: 3.5vw;
+    }
+    .use-die-button{
+        background-color: #ad0000;
+        border: white solid;
+        border-radius: 1vh;
+        height: 6vh;
+    }
+    .recover-dice-button{
+        background-color: #2eb000;
+        border: white solid;
+        border-radius: 1vh;
+        height: 6vh;
+    }
+    .dice-input-field{
+        border: white solid;
+        width: 4vw;
+        font-size: 3vh;
+        text-align: center;
+    }
+}

@@ -111,6 +111,7 @@
     overflow-x: auto;
 }
 
+/* Reduce font sizes for mobile */
 @media (max-width: 700px) {
     .attacks-card-title,
     .gear-card-title {
@@ -124,10 +125,6 @@
     .gear-card-table-container {
         font-size: 1.5vh;
     }
-}
-
-/* Reduce font sizes for mobile */
-@media (max-width: 700px) {
     .card-name-text,
     .card-race-class,
     .card-health-text,
@@ -136,12 +133,97 @@
     .temp-health-input {
         font-size: 2.5vh !important;
     }
-}
-
-/* Hide the log button on mobile */
-@media (max-width: 700px) {
     button {
         font-size: 2vh;
         padding: 0.5em 1em;
+    }
+}
+
+/* Reflow the grid for phones and tablets (landscape) */
+@media (max-width: 700px) {
+    .sheet-grid {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 0.5rem;
+    }
+    .sheet-column {
+        display: flex;
+        flex-direction: column;
+    }
+    /* Row 1: stack cards vertically */
+    .sheet-grid > .span-7,
+    .sheet-grid > .span-6,
+    .sheet-grid > .span-4 {
+        grid-column: span 12;
+    }
+    /* Row 2: two cards per row */
+    .sheet-grid > .span-3 {
+        grid-column: span 6;
+    }
+    /* Row 3: ability boxes two per row */
+    .sheet-grid > .span-4 {
+        grid-column: span 6;
+    }
+    /* Row 4: full width columns */
+    .sheet-grid > .span-8,
+    .sheet-grid > .span-16 {
+        grid-column: span 12;
+    }
+    /* Row 5: full width columns */
+    .sheet-grid > .span-12 {
+        grid-column: span 12;
+    }
+    /* Page buttons wrap */
+    .sheet-pages-buttons {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .sheet-pages-button,
+    .sheet-pages-button-selected {
+        font-size: 1rem;
+        padding: 0.3rem 0.6rem;
+    }
+}
+
+/* Tablet landscape (701px – 1024px) */
+@media (min-width: 701px) and (max-width: 1024px) {
+    .sheet-grid {
+        grid-template-columns: repeat(16, 1fr);
+        gap: 0.75rem;
+    }
+    /* Row 1: 3 cards per row */
+    .sheet-grid > .span-7 {
+        grid-column: span 5;
+    }
+    .sheet-grid > .span-6 {
+        grid-column: span 5;
+    }
+    .sheet-grid > .span-4 {
+        grid-column: span 6;
+    }
+    /* Row 2: 2 cards per row */
+    .sheet-grid > .span-3 {
+        grid-column: span 8;
+    }
+    /* Row 3: ability boxes 2 per row */
+    .sheet-grid > .span-4 {
+        grid-column: span 8;
+    }
+    /* Row 4: full width */
+    .sheet-grid > .span-8,
+    .sheet-grid > .span-16 {
+        grid-column: span 16;
+    }
+    /* Row 5: full width */
+    .sheet-grid > .span-12 {
+        grid-column: span 16;
+    }
+    .sheet-pages-buttons {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .sheet-pages-button,
+    .sheet-pages-button-selected {
+        font-size: 1rem;
+        padding: 0.3rem 0.6rem;
     }
 }

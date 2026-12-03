@@ -53,3 +53,56 @@
     height: 8vh;
     color: red;
 }
+
+.dice-icon {
+    height: 10vh;
+    width: auto;
+}
+
+@media (max-width: 700px) {
+    .dice-roll-card {
+        width: 80%;
+        padding: 0.5rem;
+    }
+    .roll-button {
+        font-size: 2vh;
+        padding: 0.5rem;
+    }
+    .dice-roll-result {
+        font-size: 6vh;
+        height: 7vh;
+        width: 15%;
+    }
+    .dice-roll-special-result-success,
+    .dice-roll-special-result-failure {
+        font-size: 3vh;
+        height: 3vh;
+    }
+    .dice-icon {
+        height: 5vh;
+    }
+}
+
+@media (min-width: 701px) and (max-width: 1024px) {
+    .dice-roll-card {
+        width: 50%;
+        padding: 0.75rem;
+    }
+    .roll-button {
+        font-size: 3vh;
+        padding: 0.75rem;
+    }
+    .dice-roll-result {
+        font-size: 8vh;
+        height: 9vh;
+        width: 12%;
+    }
+    .dice-roll-special-result-success,
+    .dice-roll-special-result-failure {
+        font-size: 4vh;
+        height: 4vh;
+    }
+    .dice-icon {
+        height: 7vh;
+    }
+}

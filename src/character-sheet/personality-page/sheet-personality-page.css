@@ -38,3 +38,34 @@
     width: 100%;
     font-size: 2rem;
 }
+
+@media (max-width: 700px) {
+    .sheet-personality-section {
+        width: 100%;
+        padding: 1%;
+    }
+    .sheet-personality-label {
+        font-size: 2rem;
+    }
+    .sheet-personality-alignment-display {
+        font-size: 1.5rem;
+    }
+    .sheet-personality {
+        font-size: 1.5rem;
+    }
+}
+
+@media (min-width: 701px) and (max-width: 1024px) {
+    .sheet-personality-section {
+        width: 90%;
+    }
+    .sheet-personality-label {
+        font-size: 3rem;
+    }
+    .sheet-personality-alignment-display {
+        font-size: 1.5rem;
+    }
+    .sheet-personality {
+        font-size: 1.5rem;
+    }
+}

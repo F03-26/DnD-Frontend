@@ -10,6 +10,13 @@
     border: white solid;
 }
 
+.temp-health-input{
+    border: white solid;
+    width: 1.5em;
+    font-size: 2em;
+    text-align: center;
+}
+
 .card-health{
     margin-top: 1vh;
     margin-left: 1vw;
@@ -30,7 +37,7 @@
 }
 
 .heart-icon{
-    height: 12vh;
+    height: 14vh;
     width: auto;
 }
 
@@ -45,13 +52,6 @@
     border: white solid;
 }
 
-.temp-health-input{
-    border: white solid;
-    width: 1.5em;
-    font-size: 2em;
-    text-align: center;
-}
-
 .absolute-health-content{
     display: flex;
     justify-content: center;
@@ -62,7 +62,7 @@
 .health-absolute-bottom-text{
     display: flex;
     justify-content: center;
-    gap: 3.5vw;
+    gap: 3vw;
 }
 
 .health-bottom-text{
@@ -121,13 +121,45 @@
 }
 
 @media (max-width: 700px) {
-    .temp-health-input
-    .current-health {
-        font-size: 3vh;
-    }
-    
-    .health-input-field
     .card-health-text {
         font-size: 2.5vh !important;
+    }
+    .heart-icon {
+        height: 20vh;
+    }
+    .current-health,
+    .max-health-input,
+    .temp-health-input {
+        font-size: 1.5em;
+        width: 1.2em;
+    }
+    .health-bottom-text {
+        font-size: 1em;
+    }
+    .health-input-field {
+        font-size: 2vh;
+        width: 3vw;
+    }
+}
+
+@media (min-width: 701px) and (max-width: 1024px) {
+    .card-health-text {
+        font-size: 2em;
+    }
+    .heart-icon {
+        height: 20vh;
+    }
+    .current-health,
+    .max-health-input,
+    .temp-health-input {
+        font-size: 1.5em;
+        width: 1.3em;
+    }
+    .health-bottom-text {
+        font-size: 1.2em;
+    }
+    .health-input-field {
+        font-size: 2.5vh;
+        width: 3.5vw;
     }
 }

@@ -99,7 +99,7 @@ function HitDiceCard({usedDice, maxDice, character, reloadCharacter, savesOverla
             <div className="hit-dice-buttons">
                 <div className="hit-dice-use">
                     <button type="button" className="use-die-button" onClick={useHitDice}>Usar Dados</button>
-                    <input type="text" className="health-input-field" onChange={e => changeUseDice(e.target.value)} value={useDice}></input>
+                    <input type="text" className="dice-input-field" onChange={e => changeUseDice(e.target.value)} value={useDice}></input>
                     <button type="button" className="recover-dice-button" onClick={recoverHitDice}>Recuperar Dados</button>
                 </div>
                 <div className="hit-die-container">

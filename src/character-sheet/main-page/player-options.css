@@ -101,3 +101,65 @@
     height: 5vh;
     width: auto;
 }
+
+/* Phones: push banner lower, shrink buttons */
+@media (max-width: 700px) {
+    .player-options {
+        bottom: -10%;
+    }
+    .player-options-banner {
+        height: 3.5rem;
+        width: 95%;
+        gap: 0.5rem;
+    }
+    .player-options button {
+        font-size: 0.9rem;
+        padding: 0.3rem 0.6rem;
+    }
+    .sheet-pages-button,
+    .sheet-pages-button-selected {
+        font-size: 0.9rem;
+        padding: 0.3rem 0.6rem;
+    }
+    .roll-dice-modal {
+        font-size: 2vh;
+    }
+    .roll-dice-modal button {
+        font-size: 0.9rem;
+        padding: 0.3rem 0.6rem;
+    }
+    .roll-dice-modal img {
+        height: 3vh;
+    }
+}
+
+/* Tablets landscape: push banner lower, shrink buttons */
+@media (min-width: 701px) and (max-width: 1024px) {
+    .player-options {
+        bottom: 0%;
+    }
+    .player-options-banner {
+        height: 4rem;
+        width: 92%;
+        gap: 0.75rem;
+    }
+    .player-options button {
+        font-size: 1rem;
+        padding: 0.4rem 0.8rem;
+    }
+    .sheet-pages-button,
+    .sheet-pages-button-selected {
+        font-size: 1rem;
+        padding: 0.4rem 0.8rem;
+    }
+    .roll-dice-modal {
+        font-size: 2.5vh;
+    }
+    .roll-dice-modal button {
+        font-size: 1rem;
+        padding: 0.4rem 0.8rem;
+    }
+    .roll-dice-modal img {
+        height: 4vh;
+    }
+}
