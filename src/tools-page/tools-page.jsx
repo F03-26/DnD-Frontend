@@ -1,6 +1,5 @@
 import "./tools-page.css";
 import { useNavigate } from "react-router-dom";
-import Navbar from "../common/navbar/Navbar";
 import BackButton from "../common/components/back-button";
 import ToolsList from "./tools-list";
 import ToolsGrid from "./tools-grid";
@@ -42,7 +41,6 @@ function ToolsPage() {
 
     return(
         <>
-        <Navbar />
         <div className="tools-page">
             <BackButton back={back} />
             <span className="tools-page-title">Herramientas</span>

@@ -1,5 +1,4 @@
 import "./gears-page.css";
-import Navbar from "../common/navbar/Navbar";
 import { useEffect, useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import BackButton from "../common/components/back-button";
@@ -58,19 +57,12 @@ function GearsPage() {
         setPage(1);
     }
 
-    function Log(){
-        console.log("Spells: ", gears);
-        console.log("Page Spells: ", pageGears);
-        console.log("Page: ", page);
-    }
-
     function back(){
         navigate(-1);
     }
 
     return (
         <>
-        <Navbar />
         <div className="spells-page">
             <BackButton back={back} />
             <span className="spells-page-title">Objetos</span>
@@ -106,8 +98,6 @@ function GearsPage() {
             :
                 <GearsGrid gears={pageGears} />
             }
-            <br></br>
-            <button onClick={Log}>Log</button>
         </div>
         </>
     );

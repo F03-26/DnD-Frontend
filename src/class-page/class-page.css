@@ -2,11 +2,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 15vh;
 }
 
 .class-page-title{
-    font-size: 4rem;
+    font-size: 8vh;
 }
 
 .class-list-item{

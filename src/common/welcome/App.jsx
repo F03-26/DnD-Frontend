@@ -1,13 +1,10 @@
-import { useAuth } from '../../auth/AuthContext'
 import './App.css'
-import Navbar from '../navbar/Navbar'
 import SignIn from './sign-in'
 
 function App() {
 
   return (
     <>
-      <Navbar />
       <div className='signin-container'>
         <SignIn />
       </div>

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import BackButton from '../common/components/back-button';
-import Navbar from '../common/navbar/Navbar';
 import api from "../services/api";
 import './weapons-page.css';
 import WeaponsList from './weapons-list';
@@ -47,7 +46,6 @@ function WeaponsPage(){
 
     return(
         <>
-        <Navbar />
         <div className="weapons-page">
             <BackButton back={back} />
             <span className="weapons-page-title">Armas</span>

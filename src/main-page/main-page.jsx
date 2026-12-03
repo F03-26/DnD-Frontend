@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
-import Navbar from "../common/navbar/Navbar";
 import "./main-page.css"
 import MainPageButton from "./main-page-button";
 import CreateCharacter from "../assets/main-page-icons/create-character-icon.png"
@@ -22,7 +21,6 @@ function MainPage(){
 
     return(
         <>
-            <Navbar />
             <div className="mainpage-body">
                 <span className="mainpage-title">Menú Principal</span>
                 <br></br>

@@ -1,4 +1,3 @@
-import Navbar from "../common/navbar/Navbar";
 import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import api from "../services/api";
@@ -101,8 +100,6 @@ function CharacterSheet(){
 
     return(
         <>
-        <Navbar />
-        <br></br>
         {savePopUp && <SavePopUp onClose={() => setSavePopUp(false)} isLoading={isLoading}/>}
         {addWeapons && <SheetWeaponsAdd character={character} weaponsOverlay={setAddWeapons} setAddWeapons={setAddWeapons}
             reloadCharacter={reloadCharacter} setIsLoading={setIsLoading} savesOverlay={setSavePopUp}/>}

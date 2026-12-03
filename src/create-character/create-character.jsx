@@ -79,8 +79,6 @@ function CreateCharacter(){
 
     return(
         <>
-        <Navbar />
-        <br></br><br></br><br></br>
         <BackButton back={back} />
         <CharacterCard character={character}/>
         <div className="create-character-body">

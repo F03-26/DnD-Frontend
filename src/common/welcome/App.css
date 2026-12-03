@@ -85,5 +85,52 @@
 
 .sign-up-link:hover{
     color: #303af8;
-    
+
+}
+
+/* Responsive: phones and tablets in landscape orientation.
+   Keeps the current sizes on desktop; only adjusts for narrow,
+   landscape screens where vw/vh units shrink too much. */
+@media (orientation: landscape) and (max-width: 1024px) {
+    .signin-container{
+        margin-top: 2vh;
+    }
+
+    .signin-box{
+        width: 30vw;
+        min-height: 30vh;
+        border-width: 0.25vh;
+        border-radius: 1.5vh;
+    }
+
+    .signin-title{
+        margin-top: 2vh;
+        font-size: 3vh;
+    }
+
+    .signin-field{
+        width: 14vw;
+        font-size: 1.5vh;
+    }
+
+    .signin-submit{
+        border-radius: 2vh;
+        padding-left: 1vw;
+        padding-right: 1vw;
+        padding-top: 0.5vh;
+        padding-bottom: 0.5vh;
+        font-size: 1.5vh;
+    }
+
+    .signin-submit:hover{
+        box-shadow: 0.25vw 0.5vh black;
+    }
+
+    .welcome-foot{
+        font-size: 1.2rem;
+    }
+
+    .sign-up-link{
+        font-size: 1rem;
+    }
 }

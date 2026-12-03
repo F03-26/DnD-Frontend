@@ -1,5 +1,4 @@
 import "./class-page.css";
-import Navbar from "../common/navbar/Navbar";
 import { useEffect, useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
@@ -50,7 +49,6 @@ function ClassPage(){
 
     return (    
         <>
-        <Navbar />
         <div className="class-page">
             <BackButton back={back} />
             <span className="class-page-title">Clases</span>

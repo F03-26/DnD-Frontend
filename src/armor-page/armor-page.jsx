@@ -1,4 +1,3 @@
-import Navbar from "../common/navbar/Navbar";
 import { useEffect, useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import "./armor-page.css";
@@ -47,7 +46,6 @@ function ArmorPage(){
 
     return (
         <>
-        <Navbar />
         <div className="armor-page">
             <BackButton back={back} />
             <span className="armor-page-title">Armaduras</span>

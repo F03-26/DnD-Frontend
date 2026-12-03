@@ -5,6 +5,7 @@ import CreateCharacter from "../create-character/create-character";
 import SpellsPage from "../spells-page/spells-page";
 import CharacterSheet from "../character-sheet/character-sheet";
 import CharactersPage from "../characers-page/characters-page";
+import CampaignPage from "../campaign-page/campaign-page";
 import GearsPage from "../gears-page/gears-page";
 import ClassPage from "../class-page/class-page.jsx";
 import WeaponsPage from "../weapons-page/weapons-page";
@@ -13,12 +14,15 @@ import FeatsPage from "../feats-page/feats-page";
 import ToolsPage from "../tools-page/tools-page.jsx";
 import SignUp from "./welcome/sign-up";
 import UnauthorizedPage from "../unauthorized-page/unauthorized-page.jsx";
+import Navbar from "./navbar/Navbar.jsx";
 
 function Routing(){
 
     return(
         <>
         <BrowserRouter>
+            <Navbar />
+            <br/><br/><br/><br/><br/><br/>
             <Routes>
                 <Route path={"/"} element={<App />}/>
                 <Route path={"/unauthorized"} element={<UnauthorizedPage />}/>
@@ -34,6 +38,7 @@ function Routing(){
                 <Route path={"/armors"} element={<ArmorPage />} />
                 <Route path={"/feats"} element={<FeatsPage />} />
                 <Route path={"/tools"} element={<ToolsPage />} />
+                <Route path={"/campaigns"} element={<CampaignPage />} />
                 <Route path={"/character-sheet/:id"} element={<CharacterSheet />} />
             </Routes>
         </BrowserRouter>

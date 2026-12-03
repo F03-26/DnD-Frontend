@@ -106,7 +106,6 @@ function SignUp(){
 
     return(
         <>
-        <Navbar />
         {isLoading && <AuthLoading status="Creando cuenta..."/>}
         <div className='signin-container'>
             <div className="signin-box">

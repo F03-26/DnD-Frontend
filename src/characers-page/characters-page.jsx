@@ -1,5 +1,4 @@
 import "./characters-page.css";
-import Navbar from "../common/navbar/Navbar";
 import BackButton from "../common/components/back-button";
 import CharactersBox from "./characters-box";
 import { useEffect, useState } from 'react';
@@ -40,7 +39,6 @@ function CharactersPage() {
 
     return (
         <>
-        <Navbar />
         <div className="characters-page-body">
             <BackButton back={back} />
             <br></br>

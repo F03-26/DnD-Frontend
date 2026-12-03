@@ -2,7 +2,6 @@ import "./feats-page.css";
 import api from "../services/api";
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import Navbar from "../common/navbar/Navbar";
 import BackButton from "../common/components/back-button";
 import FeatsGrid from "./feats-grid";
 import FeatsCategoriesDropbox from "./feats-categories-dropbox";
@@ -74,7 +73,6 @@ function FeatsPage(){
 
     return(
         <>
-        <Navbar />
         <div className="feats-page">
             <BackButton back={goBack}/>
             <span className="feats-page-title">Dotes</span>

@@ -1,4 +1,3 @@
-import Navbar from "../common/navbar/Navbar";
 import "./spells-page.css";
 import { useEffect, useState, useRef } from 'react';
 import { useNavigate } from "react-router-dom";
@@ -184,7 +183,6 @@ function SpellsPage(){
 
     return(
         <>
-        <Navbar />
         <div className="spells-page">
             <BackButton back={back} />
             <span className="spells-page-title">Conjuros</span>
