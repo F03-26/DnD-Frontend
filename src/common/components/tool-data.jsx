@@ -14,7 +14,6 @@ const iconDict = {
     "Sabiduría": wisdomIcon,
     "Carisma": charismaIcon
 }
-import { useEffect, useState } from "react";
 
 function ToolData({data}){
 

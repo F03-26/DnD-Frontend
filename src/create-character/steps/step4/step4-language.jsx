@@ -1,6 +1,6 @@
 import "./step4.css";
 
-function Step4Language({info, setOverlay, changeSelected, selected}){
+function Step4Language({info, changeSelected, selected}){
 
 
 

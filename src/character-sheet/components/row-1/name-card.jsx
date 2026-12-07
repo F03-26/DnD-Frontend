@@ -1,6 +1,5 @@
 import "./name-card.css";
 import { useState, useEffect } from "react";
-import axios from "axios";
 import api from "../../../services/api";
 import BarbarianIcon from "../../../assets/classes-icons/barbarian-icon.png"
 import BardIcon from "../../../assets/classes-icons/bard-icon.png"
@@ -25,8 +24,6 @@ function NameCard({character, name, class_, race, level, xp, reloadCharacter, sa
     const [currentLevel, setCurrentLevel] = useState(level);
 
     const [xpToUpdate, setXpToUpdate] = useState(100);
-
-    const apiUrl = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
 

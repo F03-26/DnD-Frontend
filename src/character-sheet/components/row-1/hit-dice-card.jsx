@@ -13,8 +13,6 @@ function HitDiceCard({usedDice, maxDice, character, reloadCharacter, savesOverla
     const [usedDiceTemp, setUsedDiceTemp] = useState(usedDice);
     const [useDice, setUseDice] = useState(1);
 
-    const apiUrl = import.meta.env.VITE_API_URL;
-
     function changeUseDice(e){
         if(e < 1000){
             setUseDice(e);

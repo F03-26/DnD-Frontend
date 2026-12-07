@@ -18,8 +18,6 @@ function FeatsPage(){
     const dropdownRef = useRef(null);
     const dropdownButtonRef = useRef(null);
 
-    const apiUrl = import.meta.env.VITE_API_URL;
-
     const navigate = useNavigate();
 
     useEffect(() => {

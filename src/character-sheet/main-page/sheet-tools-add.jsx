@@ -8,7 +8,6 @@ import api from "../../services/api";
 
 function SheetToolsAdd({ character, toolsOverlay, reloadCharacter, savesOverlay, setIsLoading }) {
 
-    const [tools, setTools] = useState([]);
     const [selectedTools, setSelectedTools] = useState([]);
     const [filteredTools, setFilteredTools] = useState([]);
     const [view, setView] = useState("list");
@@ -27,7 +26,6 @@ function SheetToolsAdd({ character, toolsOverlay, reloadCharacter, savesOverlay,
 
         function filterTools(toolsArray){
             const filteredTools = toolsArray.filter((tool) => isToolInCharacter(tool));
-            setTools(filteredTools);
             setFilteredTools(filteredTools);
         }
 
@@ -48,7 +46,7 @@ function SheetToolsAdd({ character, toolsOverlay, reloadCharacter, savesOverlay,
             await toolsOverlay(false);
             await savesOverlay(true);
             await setIsLoading(true);
-            const responses = await Promise.all(
+            await Promise.all(
             selectedTools.map(tool => {
                 const config = {
                     method: 'POST',

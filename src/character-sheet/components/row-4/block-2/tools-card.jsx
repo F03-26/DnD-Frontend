@@ -8,7 +8,6 @@ import constitutionIcon from "../../../../assets/abilities-icons/constitution-ic
 import inteligenceIcon from "../../../../assets/abilities-icons/inteligence-icon.png";
 import wisdomIcon from "../../../../assets/abilities-icons/wisdom-icon.png";
 import charismaIcon from "../../../../assets/abilities-icons/charisma-icon.png";
-import InformationBox from "../../../../common/components/information-box";
 import BigInformationBox from "../../../../common/components/big-information-box";
 
 function ToolsCard({ character, toolsOverlay, reloadCharacter, savesOverlay, setIsLoading }){

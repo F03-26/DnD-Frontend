@@ -1,4 +1,3 @@
-import React, { useState, useRef } from "react";
 import ArmorData from "./armor-data";
 import WeaponData from "./weapon-data";
 import GearData from "./gear-data";
@@ -8,6 +7,8 @@ import TraitData from "./trait-data";
 import SpellData from "./spell-data";
 import ToolData from "./tool-data";
 import PropertiesData from "./properties-data";
+
+import { useState, useRef } from "react";
 
 function BigInformationBox({children, item, data}){
 
@@ -37,7 +38,7 @@ function BigInformationBox({children, item, data}){
         }
     }
 
-    function handleMouseEnter(e){
+    function handleMouseEnter(){
         setVisible(true);
     };
 

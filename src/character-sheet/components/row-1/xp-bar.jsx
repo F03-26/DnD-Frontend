@@ -1,5 +1,3 @@
-import React from 'react';
-
 const XPBar = ({ xp, minXp, maxXp, current_level, next_level }) => {
   const percent = Math.min(Math.max((xp - minXp) / (maxXp - minXp), 0), 1) * 100;
 

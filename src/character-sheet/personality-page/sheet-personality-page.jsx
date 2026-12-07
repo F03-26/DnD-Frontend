@@ -1,4 +1,3 @@
-import React from "react";
 import { useState, useEffect } from "react";
 import "./sheet-personality-page.css";
 import api from "../../services/api";
@@ -12,14 +11,9 @@ import caoticGoodIcon from '../../assets/alignments-icons/caotic-good-icon.png';
 import caoticNeutralIcon from '../../assets/alignments-icons/caotic-neutral-icon.png';
 import caoticEvilIcon from '../../assets/alignments-icons/caotic-evil-icon.png';
 
-function SheetPersonalityPage({character, setCharacter}) {
+function SheetPersonalityPage({character}) {
 
     const [alignment, setAlignment] = useState({});
-
-    function handleChange(event){
-        const {name, value} = event.target;
-        setCharacter({...character, [name]: value});
-    }
 
     const alignmentDict = {
             "Legal bueno": lawfulGoodIcon,

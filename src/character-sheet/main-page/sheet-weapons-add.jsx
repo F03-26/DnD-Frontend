@@ -45,7 +45,7 @@ function SheetWeaponsAdd({ character, weaponsOverlay, setAddWeapons, reloadChara
             await setAddWeapons(false);
             await savesOverlay(true);
             await setIsLoading(true);
-            const responses = await Promise.all(
+            await Promise.all(
             selectedWeapons.map(weapon => {
                 const config = {
                     method: 'POST',

@@ -21,8 +21,6 @@ function Step7({character, setCharacter, setStep}){
 
     const [overlay, setOverlay] = useState(false);
 
-    const apiUrl = import.meta.env.VITE_API_URL;
-
     useEffect(() => {
 
         const fetchAlignments = async() => {

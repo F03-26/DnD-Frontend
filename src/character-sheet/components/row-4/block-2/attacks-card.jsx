@@ -1,5 +1,3 @@
-import { useState, useEffect } from "react";
-
 import BigInformationBox from "../../../../common/components/big-information-box";
 import "./attacks-card.css";
 

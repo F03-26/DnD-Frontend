@@ -1,5 +1,4 @@
 import axios from 'axios';
-import Navbar from '../navbar/Navbar'
 import { useNavigate } from "react-router-dom";
 import { useState, useContext } from "react";
 import AuthContext from "../../auth/AuthContext"
@@ -7,7 +6,7 @@ import AuthLoading from './auth-loading';
 
 function SignUp(){
 
-    const {token, setToken, setUsername, setId} = useContext(AuthContext);
+    const {setToken, setUsername, setId} = useContext(AuthContext);
 
     const [username, setUser] = useState('');
     const [email, setEmail] = useState('');

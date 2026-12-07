@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import "./step3.css";
 import api from "../../../services/api";
-import axios from "axios";
 
 import AasimarIcon from "../../../assets/races-icons/aasimar-icon.png";
 import DragonbornIcon from "../../../assets/races-icons/dragonborn-icon.png";
@@ -24,8 +23,6 @@ function Step3Panel({index, setOverlay, character, setCharacter, setStep}){
     const [selectedSize, setSelectedSize] = useState(null);
 
     const [errors, setErrors] = useState([]);
-
-    const apiUrl = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
 

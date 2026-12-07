@@ -3,7 +3,7 @@ import GearsList from "../../gears-page/gears-list";
 import "./sheet-gears-add.css";
 import api from "../../services/api";
 
-function SheetGearsAdd({ character, gearsOverlay, reloadCharacter, savesOverlay, isLoading, setIsLoading }){
+function SheetGearsAdd({ character, gearsOverlay, reloadCharacter, savesOverlay, setIsLoading }){
 
     const [gears, setGears] = useState([]);
     const [selectedGears, setSelectedGears] = useState([]);
@@ -90,7 +90,7 @@ function SheetGearsAdd({ character, gearsOverlay, reloadCharacter, savesOverlay,
             await gearsOverlay(false);
             await setIsLoading(true);
             await savesOverlay(true);
-            const responses = await Promise.all(
+            await Promise.all(
             selectedGears.map(gear => {
                 const config = {
                     method: 'POST',

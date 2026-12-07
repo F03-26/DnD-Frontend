@@ -11,19 +11,6 @@ import SorcererIcon from "../assets/classes-icons/sorcerer-icon.png"
 import WarlockIcon from "../assets/classes-icons/warlock-icon.png"
 import WizardIcon from "../assets/classes-icons/wizard-icon.png"
 
-import AasimarIcon from "../assets/races-icons/aasimar-icon.png";
-import DragonbornIcon from "../assets/races-icons/dragonborn-icon.png";
-import DwarfIcon from "../assets/races-icons/dwarf-icon.png";
-import ElfIcon from "../assets/races-icons/elf-icon.png";
-import GnomeIcon from "../assets/races-icons/gnome-icon.png";
-import GoliatIcon from "../assets/races-icons/goliat-icon.png";
-import HalfelfIcon from "../assets/races-icons/halfelf-icon.png";
-import HalflingIcon from "../assets/races-icons/halfling-icon.png";
-import HumanIcon from "../assets/races-icons/human-icon.png";
-import OrcIcon from "../assets/races-icons/orc-icon.png";
-import TieflingIcon from "../assets/races-icons/tiefling-icon.png";
-
-
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
@@ -49,21 +36,6 @@ function CharactersBox({ character }){
             "Druida": DruidIcon,
             "Brujo": WarlockIcon,
             "Bardo": BardIcon
-        }
-
-    const imgDict = {
-            "Aasimar": AasimarIcon,
-            "Dracónido": DragonbornIcon,
-            "Enano": DwarfIcon,
-            "Elfo": ElfIcon,
-            "Gnomo": GnomeIcon,
-            "Goliat": GoliatIcon,
-            "Halfling": HalflingIcon,
-            "Humano": HumanIcon,
-            "Semielfo": HalfelfIcon,
-            "Orco": OrcIcon,
-            "Tiefling": TieflingIcon,
-            "Semiorco": OrcIcon
         }
 
     async function deleteCharacter(){

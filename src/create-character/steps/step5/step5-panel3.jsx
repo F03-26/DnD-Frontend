@@ -246,7 +246,7 @@ function Step5Panel3({setOverlay, character, setCharacter, setStep, abilities}){
                                     <ul>
                                         {open[index] &&
                                         ability.Abilities.map((ab) => (
-                                            <li>
+                                            <li key={ab.id}>
                                                 <InformationBox text={ab.description}>
                                                     <span className="step5-panel-sublist">{ab.name}: {setModifier(scores[index])}</span>
                                                 </InformationBox>

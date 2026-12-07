@@ -31,7 +31,7 @@ function ClassPage(){
                 setAbilities(response.data);
                 console.log(response.data);
             }
-            catch{
+            catch(error){
                 console.error(error);
             }
         }

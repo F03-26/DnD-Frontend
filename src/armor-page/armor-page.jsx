@@ -10,9 +10,7 @@ function ArmorPage(){
     const [armor, setArmor] = useState([]);
     const [filteredArmor, setFilteredArmor] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
-    const [page, setPage] = useState(1);
     const navigate = useNavigate();
-    const apiUrl = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
 
@@ -37,7 +35,6 @@ function ArmorPage(){
         const search = searchTerm.toLowerCase();
         const filtered = armor.filter(item => item.name.toLowerCase().includes(search));
         setFilteredArmor(filtered);
-        setPage(1);
     }
 
     function back(){

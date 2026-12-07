@@ -17,7 +17,7 @@ function SavingThrows(){
         setSuccessMarks(newSuccessMarks);
     }
 
-    function deactivateSuccessMarks(index) {
+    function deactivateSuccessMarks() {
         const newSuccessMarks = [false, false, false];
         setSuccessMarks(newSuccessMarks);
     }
@@ -30,7 +30,7 @@ function SavingThrows(){
         setFailureMarks(newFailureMarks);
     }
 
-    function deactivateFailureMarks(index) {
+    function deactivateFailureMarks() {
         const newFailureMarks = [false, false, false];
         setFailureMarks(newFailureMarks);
     }
@@ -75,8 +75,8 @@ function SavingThrows(){
                 <div className="success-container">
                     {failureMarks.map((mark, index) => (
                         <div key={index} className={`failure`}
-                        onMouseEnter={() => activateFailureMarks(index)} 
-                        onMouseLeave={() => deactivateFailureMarks(index)}
+                        onMouseEnter={() => activateFailureMarks()} 
+                        onMouseLeave={() => deactivateFailureMarks()}
                         onClick={() => handleFailureClick(index)}>
                             {mark && failure < index + 1 && <span className="mark-text-faded">X</span>}
                             {failure > index && <span className="mark-text">X</span>}

@@ -3,8 +3,9 @@ import "./information-box.css"
 
 function TraitData({data}){
 
-    const [description, setDescription] = useState(data.description.split(';'));
     const [list, setList] = useState([]);
+
+    const description = data.description.split(';');
 
     useEffect(() => {
 

@@ -29,7 +29,6 @@ import InformationBox from "../../../common/components/information-box";
 
 function Step5Panel2({setOverlay, character, setCharacter, setStep, abilities}){
 
-    const [rolled, setRolled] = useState([false, false, false, false]);
     const [results, setResults] = useState([null, null, null, null]);
     const [min, setMin] = useState(0);
 
@@ -142,7 +141,6 @@ function Step5Panel2({setOverlay, character, setCharacter, setStep, abilities}){
 
     function resetResults(){
         setScores([null, null, null, null, null, null]);
-        setRolled([false, false, false, false]);
         setOpen([false, false, false, false, false, false]);
         setResults([null, null, null, null]);
         setIsAbilityListOpen(false);
@@ -199,7 +197,7 @@ function Step5Panel2({setOverlay, character, setCharacter, setStep, abilities}){
         setCharacter(c);
     }
 
-    function selectAbility(ability, index, score){
+    function selectAbility(ability, index){
         let list = [...selectedAbilities];
         let stringList = [...selectedAbilitiesString];
         const abilityId = list.find(ab => ab.type === ability.type).id - 1;
@@ -221,10 +219,6 @@ function Step5Panel2({setOverlay, character, setCharacter, setStep, abilities}){
         let abilityString = selectedAbilitiesString[index];
         let ability = abilities.find(ab => ab.type === abilityString);
         return ability.id - 1;
-    }
-
-    function Log(){
-        console.log(selectedAbilities);
     }
 
     return(

@@ -5,7 +5,6 @@ import platinumPiece from "../../../../assets/coins-icons/platinum-piece.png";
 import electrumPiece from "../../../../assets/coins-icons/electrum-piece.png";
 import { useState } from "react";
 import api from "../../../../services/api";
-import axios from "axios";
 import "./coins-cards.css";
 
 function CoinCards({ character, reloadCharacter }) {

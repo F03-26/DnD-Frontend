@@ -1,7 +1,4 @@
-import { useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
-import { useNavigate } from "react-router-dom";
-import api from "../services/api";
 import "./main-page.css"
 import MainPageButton from "./main-page-button";
 import CreateCharacter from "../assets/main-page-icons/create-character-icon.png"

@@ -10,7 +10,6 @@ function WeaponsPage(){
     const [weapons, setWeapons] = useState([]);
     const [filteredWeapons, setFilteredWeapons] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
-    const [page, setPage] = useState(1);
 
     const navigate = useNavigate();
 
@@ -37,7 +36,6 @@ function WeaponsPage(){
         const search = searchTerm.toLowerCase();
         const filteredWeapons = weapons.filter(weapon => weapon.name.toLowerCase().includes(search));
         setFilteredWeapons(filteredWeapons);
-        setPage(1);
     }
 
     function back(){

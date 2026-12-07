@@ -5,7 +5,7 @@ import AuthContext from "../../auth/AuthContext";
 
 function Navbar(){
 
-    const {token, logout, username} = useContext(AuthContext);
+    const {logout, username} = useContext(AuthContext);
 
     return(
         <div className="navbar-background">

@@ -1,9 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import api from "../../../services/api";
 
 function Step6Assistant({character, field, setOverlay, setIsLoading, setPersonality, setAppearance, setBackstory}){
 
-    const [result, setResult] = useState('');
     const [notes, setNotes] = useState('');
 
     const fieldDict = {
@@ -29,7 +28,6 @@ function Step6Assistant({character, field, setOverlay, setIsLoading, setPersonal
             await setIsLoading(true);
             await setOverlay(false);
             const response = await api.post(`/ai-agent/${fieldDict[field]}`, body);
-            await setResult(response.data.text);
             await actionDict[field](response.data.text);
         }
         catch(error){

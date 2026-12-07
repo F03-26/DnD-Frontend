@@ -7,7 +7,7 @@ function InformationBox({children, text}){
     const [position, setPosition] = useState({x:0, y:0});
     const tooltipRef = useRef(null);
 
-    function handleMouseEnter(e){
+    function handleMouseEnter(){
         setVisible(true);
     };
 

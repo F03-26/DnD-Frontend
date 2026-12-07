@@ -15,7 +15,6 @@ function GearsPage() {
     const [pageGears, setPageGears] = useState([]);
     const [view, setView] = useState("list");
     const [searchTerm, setSearchTerm] = useState('');
-    const apiUrl = import.meta.env.VITE_API_URL;
 
     const navigate = useNavigate();
 

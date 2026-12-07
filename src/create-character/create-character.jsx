@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Navbar from "../common/navbar/Navbar";
 import Step1 from "./steps/step1/step1";
 import Step2 from "./steps/step2/step2";
 import "./create-character.css";

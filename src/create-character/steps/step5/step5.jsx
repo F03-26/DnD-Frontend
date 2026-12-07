@@ -13,8 +13,6 @@ function Step5({character, setCharacter, setStep}){
     const [overlay3, setOverlay3] = useState(false);
 
     const [abilities, setAbilities] = useState([{}]);
-
-    const apiUrl = import.meta.env.VITE_API_URL;
     
     useEffect(() => {
 

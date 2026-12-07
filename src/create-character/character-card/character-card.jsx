@@ -61,7 +61,6 @@ function CharacterCard({character}){
     ]);
 
     const [abilitiesMods, setAbilitiesMods] = useState([{id: 1, name: '', description: ''}]);
-    const [armorClass, setArmorClass] = useState(0);
     const [armorTrain, setArmorTrain] = useState([]);
 
     const cardRef = useRef(null);
@@ -308,7 +307,7 @@ function CharacterCard({character}){
                     <span className="character-card-subtitle">Habilidades:</span>
                     <div className="character-card-ability-list">
                         <ul>
-                            {abilitiesMods[0] !== undefined && abilitiesMods.map((ab, index) => (
+                            {abilitiesMods[0] !== undefined && abilitiesMods.map((ab) => (
                                 <li key={ab.id}>
                                     <InformationBox text={ab.description}>
                                         <span className="character-card-ability-item" style={{color: `${checkSkillProf(ab.name) ? 'yellow' : 'white'}`}}>{ab.name}: {ab.modifier}</span>

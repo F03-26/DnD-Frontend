@@ -17,8 +17,6 @@ function SignIn(){
 
     const navigate = useNavigate();
 
-    const apiUrl = import.meta.env.VITE_API_URL;
-
     const handleSubmit = async(e) => {
         e.preventDefault();
         await handleLogin();

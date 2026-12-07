@@ -8,9 +8,6 @@ function Step4({character, setCharacter, setStep}){
 
     const [languages, setLanguages] = useState([]);
     const [selected, setSelected] = useState([]);
-    const [overlay, setOverlay] = useState(false);
-
-    const apiUrl = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
 
@@ -77,7 +74,7 @@ function Step4({character, setCharacter, setStep}){
             <div className="step2-ability-box">
                 {languages.map((language) => (
                     <div className="step2-buttons" key={language.id}>
-                        <Step4Language info={language} setOverlay={setOverlay} changeSelected={changeSelected} selected={selected}/>
+                        <Step4Language info={language} changeSelected={changeSelected} selected={selected}/>
                     </div>
                 ))}
             </div>

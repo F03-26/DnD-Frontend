@@ -126,7 +126,7 @@ function SheetSpellsAdd({character, class_, reloadCharcter, savesOverlay, setIsL
     async function submitSelectedSpells(allSelectedSpells){
         try{
             await api.delete(`/characterspell/character/${character.id}`);
-            const responses = await Promise.all(
+            await Promise.all(
             allSelectedSpells.map(spell => {
                 const config = {
                     method: 'POST',

@@ -34,6 +34,7 @@ function AuthProvider({children}){
             return JSON.parse(json);
         }
         catch(error){
+            console.error(error);
             return null;
         }
     }

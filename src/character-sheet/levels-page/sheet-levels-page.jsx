@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import "./sheet-levels-page.css";
 import SheetLevelsTable from "./sheet-levels-table";
 import SheetLevelsFeatures from "./sheet-levels-features";
@@ -8,29 +8,10 @@ import SheetFeatsAdd from "./sheet-feats-add";
 
 function SheetLevelsPage({character, class_, reloadCharacter, savesOverlay, setIsLoading}){
 
-    const [classFeaturesList, setClassFeaturesList] = useState([]);
-    const [classFeaturesValuesList, setClassFeaturesValuesList] = useState([]);
     const [page, setPage] = useState("Bonificadores por Competencia");
     const [featsOverlay, setFeatsOverlay] = useState(false);
 
-    useEffect(() => {
-
-        function createClassFeaturesList(class_){
-            let featuresList = [];
-            if(class_.feature_1){
-                featuresList.push(class_.feature_1);
-            }
-            if(class_.feature_2){
-                featuresList.push(class_.feature_2);
-            }
-            if(class_.feature_3){
-                featuresList.push(class_.feature_3);
-            }
-
-            setClassFeaturesList(featuresList);
-        }
-
-    }, []);
+    const classFeaturesList = [];
 
     function createClassFeaturesValuesList(index){
             let featuresValuesList = [];

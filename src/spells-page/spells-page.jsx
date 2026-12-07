@@ -169,14 +169,6 @@ function SpellsPage(){
         setIsOpenLevel(false);
     }
 
-    function Log(){
-        console.log("Spells: ", spells);
-        console.log("Page Spells: ", pageSpells);
-        console.log("Class Search: ", classSearch);
-        console.log("Classes: ", classes);
-        console.log("Page: ", page);
-    }
-
     function back(){
         navigate(-1);
     }

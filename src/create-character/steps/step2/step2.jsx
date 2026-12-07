@@ -15,9 +15,7 @@ function Step2({character, setCharacter, setStep}){
 
     const [primaryAbilities, setPrimaryAbilities] = useState([{}]);
     const [recommendedBackgrounds, setRecommendedBackgrounds] = useState([]);
-
-    const apiUrl = import.meta.env.VITE_API_URL;
-
+    
     useEffect(() => {
 
         const fetchBackgrounds = async() => {

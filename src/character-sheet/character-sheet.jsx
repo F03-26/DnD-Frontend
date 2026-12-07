@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import api from "../services/api";
 import PlayerOptions from "./main-page/player-options";
@@ -31,10 +31,6 @@ function CharacterSheet(){
     const [isLoading, setIsLoading] = useState(false);
 
     const [page, setPage] = useState("Principal");
-
-    const pagesList = ["Principal", "Personalidad", "Niveles", "Conjuros"];
-
-    const navigate = useNavigate();
 
     useEffect(() => {
 

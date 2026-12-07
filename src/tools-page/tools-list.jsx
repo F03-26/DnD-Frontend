@@ -6,8 +6,6 @@ import inteligenceIcon from "../assets/abilities-icons/inteligence-icon.png";
 import wisdomIcon from "../assets/abilities-icons/wisdom-icon.png";
 import charismaIcon from "../assets/abilities-icons/charisma-icon.png";
 import "./tools-page.css";
-import api from "../services/api";
-import { useState, useEffect } from "react";
 
 function ToolsList({tools, selectable=false, addTool=null, isSelected=null}){
 

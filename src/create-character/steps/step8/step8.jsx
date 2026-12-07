@@ -372,7 +372,7 @@ function Step8({character}){
     }
 
     async function createProfs(){
-        const responses = await Promise.all(
+        await Promise.all(
             character.profs.map(prof => {
                 try{
                     if(prof.type === 'skill'){
@@ -410,6 +410,7 @@ function Step8({character}){
                     }
                 }
                 catch(error){
+                    console.error(error);
                     console.log("Prof:", prof.type);
                 }
             })

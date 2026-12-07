@@ -29,8 +29,8 @@ function SheetLevelsFeats({character, setFeatsOverlay, reloadCharacter, savesOve
         <br></br>
         {character.Feats.length > 0 && character.Feats.map((feat) => {
             return (
-            <div>
-              <FeatBox key={feat.id} feat={feat}
+            <div key={feat.id}>
+              <FeatBox feat={feat}
                     benefitsList={feat.benefits
                     ? feat.benefits.split(";").map(s => s.trim()).filter(Boolean) : []}
                     isDeletable={true} isSelectable={false} onDelete={deleteFeat} /> 

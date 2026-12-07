@@ -22,8 +22,6 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
 
     const [errors, setErrors] = useState([]);
 
-    const apiUrl = import.meta.env.VITE_API_URL;
-
     const icon_dict = {
         "Fuerza": strengthIcon,
         "Destreza": dexterityIcon,
@@ -49,7 +47,7 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
 
     useEffect(() => {
 
-        const fetchFeat = async(ctx) => {
+        const fetchFeat = async() => {
             try{
                 const response = await api.get(`/feats/${info.feat_id}`);
                 setFeat(response.data);
@@ -59,7 +57,7 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
             }
         }
 
-        const fetchAbilities = async(ctx) => {
+        const fetchAbilities = async() => {
             try {
                 const response1 = await api.get(`/abilities/${info.skill_prof_1}`);
                 const response2 = await api.get(`/abilities/${info.skill_prof_2}`);
@@ -70,7 +68,7 @@ function Step2Panel({info, setOverlay, abilities, setStep, character, setCharact
             }
         }
 
-        const fetchToolProfs = async(ctx) => {
+        const fetchToolProfs = async() => {
             try {
                 let tools = info.tool_profs.split(',');
                 if(tools.length > 1){

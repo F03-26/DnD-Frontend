@@ -27,7 +27,7 @@ function SheetFeatsAdd({ character, setOverlay, savesOverlay, setIsLoading, relo
             await setOverlay(false);
             await setIsLoading(true);
             await savesOverlay(true);
-            const responses = await Promise.all(
+            await Promise.all(
                 selectedFeats.map(feat => {
                     return api.post(`/characterfeat`, {
                         character_id: character.id,
