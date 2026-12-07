@@ -10,7 +10,6 @@ function SquareButton({img, title, action, selected}){
         <>
         <button className={selected ? "square-button-selected" : "square-button"} type="button" onClick={onClick}>
             <img src={img} className="square-button-img"></img>
-            <br></br><br></br>
             <span className="square-button-name">{title}</span>
         </button>
         </>

@@ -38,7 +38,7 @@
 }
 
 .step5-img{
-    height: 2rem;
+    height: 5vh;
     width: auto;
     margin-right: 0.5vw;
 }
@@ -155,7 +155,7 @@
 }
 
 .step5-panel-list-item{
-    font-size: 2rem;
+    font-size: 4vh;
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -167,10 +167,10 @@
     border-radius: 1vh;
     cursor: pointer;
 
-    height: 4vh;
+    height: 7vh;
     width: 7vw;
 
-    font-size: 1rem;
+    font-size: 3vh;
 }
 
 .step5-panel-asign-button:hover{
@@ -191,22 +191,24 @@
     padding-left: 3rem;
     padding-right: 3rem;
     gap: 2vh;
+    width: 40vw;
+    max-height: 80vh;
+    overflow-y: auto;
 }
 
 .step5-panel-ability-selector-title{
-    font-size: 2rem;
+    font-size: 5vh;
 }
 
 .step5-panel-ability-selector-list-item{
-    font-size: 1.5rem;
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 2vh;
     cursor: pointer;
     border: white solid;
-    height: 3rem;
-    padding-left: 1rem;
+    padding: 2vh;
     background-color: #020051;
+    font-size: 3vh;
 }
 
 .step5-panel-ability-selector-list-item:hover{
@@ -216,14 +218,14 @@
 }
 
 .step5-panel-ability-selector-img{
-    height: 4vh;
+    height: 5vh;
     width: auto;
 }
 
 .step5-panel-ability-selector-close{
     background-color: #a00000;
     border: white solid;
-    font-size: 1rem;
+    font-size: 2vh;
     text-align: center;
     align-self: center;
 }
@@ -238,11 +240,11 @@
     border: white solid;
     border-radius: 1vh;
     cursor: pointer;
-    height: 3rem;
+    height: 10vh;
     width: auto;
     padding-left: 1vw;
     padding-right: 1vw;
-    font-size: 2rem;
+    font-size: 3vh;
     display: flex;
     align-items: center;
     justify-content: center;

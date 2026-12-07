@@ -7,14 +7,13 @@
     justify-content: center;
     color: white;
     border-radius: 1vh;
-    font-size: 1rem;
-    height: 5rem;
-    width: 15rem;
+    height: 10vh;
+    width: 15vw;
 }
 
 .spell-selected-box-name {
     font-weight: bold;
-    font-size: 1.5rem;
+    font-size: 3vh;
     margin-bottom: 0.5rem;
 }
 

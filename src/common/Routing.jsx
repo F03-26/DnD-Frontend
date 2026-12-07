@@ -22,8 +22,8 @@ function Routing(){
         <>
         <BrowserRouter>
             <Navbar />
-            <br/><br/><br/><br/><br/><br/>
-            <Routes>
+            <div className="routing-container">
+                <Routes>
                 <Route path={"/"} element={<App />}/>
                 <Route path={"/unauthorized"} element={<UnauthorizedPage />}/>
                 <Route path={"/sign-in"} element={<App />}/>
@@ -41,6 +41,8 @@ function Routing(){
                 <Route path={"/campaigns"} element={<CampaignPage />} />
                 <Route path={"/character-sheet/:id"} element={<CharacterSheet />} />
             </Routes>
+            </div>
+            
         </BrowserRouter>
         </>
     )

@@ -3,6 +3,7 @@ import "./step8.css";
 import api from "../../../services/api";
 import { useNavigate } from "react-router-dom";
 import SavePopUp from "../../../character-sheet/components/save-pop-up";
+import CharacterImageInput from "./character-image-upload";
 
 function Step8({character}){
 
@@ -10,6 +11,7 @@ function Step8({character}){
 
     const [name, setName] = useState('');
     const [gender, setGender] = useState('Selecciona');
+    const [imageFile, setImageFile] = useState(null);
     const [isOpen, setIsOpen] = useState(false);
     const [errors, setErrors] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
@@ -51,7 +53,7 @@ function Step8({character}){
         }
 
         createCharacterAttributes();
-    }, [characterId])
+    }, [characterId]);
 
     function verify(){
         let error = [];
@@ -121,6 +123,7 @@ function Step8({character}){
             const character_data = {
                 uid: userId,
                 name: name,
+                gender: gender,
                 class_id: class_id,
                 level: character.level,
                 background_id: background_id,
@@ -149,10 +152,15 @@ function Step8({character}){
                 electrum_pieces: character.electrum_pieces,
                 gold_pieces: character.gold_pieces,
                 platinum_pieces: character.platinum_pieces,
-                notes: character.notes
+                notes: character.notes,
             }
 
-            const response = await api.post('/character', character_data);
+            const formData = new FormData();
+            formData.append('character', JSON.stringify(character_data));
+            if(imageFile){
+                formData.append('image', imageFile);
+            }
+            const response = await api.post('/character', formData);
             setCharacterId(response.data.id);
             console.log(response.data);
         }
@@ -438,11 +446,7 @@ function Step8({character}){
                 }
                 <br></br><br></br>
                 <span className="step6-instructions">Imagen del personaje:</span>
-                <br></br><br></br>
-                <input type="file" style={{marginLeft: '2vw'}}/>
-                <br></br><br></br>
-                <span style={{color: 'red', fontSize: '3vh', marginLeft: '2vw'}}>(Aún no disponible)</span>
-                <br></br><br></br><br></br>
+                <CharacterImageInput file={imageFile} onChange={setImageFile}/>
                 
                 <div className="step1-panel-skilllist">
                 {errors.map((error, index) => (

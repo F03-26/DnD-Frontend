@@ -46,6 +46,7 @@ function SheetPersonalityPage({character, setCharacter}) {
         }
 
         fetchAlignment();
+        console.log(character);
 
     }, []);
 
@@ -64,7 +65,11 @@ function SheetPersonalityPage({character, setCharacter}) {
             </div>
             <div className="sheet-personality-section">
                 <label className="sheet-personality-label">Apariencia:</label>
-                <p className="sheet-personality">{character.appearance || "No definido"}</p>
+                <div className="sheet-personality-appearance-container">
+                    <img src={character.image_url} alt="Imagen del personaje" className="sheet-personality-image"/>
+                    <p className="sheet-personality">{character.appearance || "No definido"}</p>
+                    
+                </div>
             </div>
             <div className="sheet-personality-section">
                 <label className="sheet-personality-label">Historia:</label>

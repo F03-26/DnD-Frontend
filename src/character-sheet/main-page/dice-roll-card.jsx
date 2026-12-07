@@ -57,8 +57,8 @@ function DiceRollCard({ die, closeCard }) {
 
     return (
         <div className="overlay">
+            <CloseCardButton closeCard={closeCard} />
             <div className="dice-roll-card">
-                <CloseCardButton closeCard={closeCard} />
                 <span className="dice-roll-result">{result}</span>
                 <br></br>
                 

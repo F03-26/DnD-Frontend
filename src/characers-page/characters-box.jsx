@@ -91,7 +91,7 @@ function CharactersBox({ character }){
                         <img src={icon_dict[character.Class.name]} className="characters-box-button-image"/>
                     </div>
                 </div>
-                <img src={imgDict[character.Race.name]} className="characters-box-image"></img>
+                <img src={character.image_url} className="characters-box-image"></img>
             </div>
             
             <br></br>

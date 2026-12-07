@@ -75,14 +75,11 @@ function Step4({character, setCharacter, setStep}){
             </div>
             <br></br>
             <div className="step2-ability-box">
-            <br></br><br></br>
                 {languages.map((language) => (
                     <div className="step2-buttons" key={language.id}>
                         <Step4Language info={language} setOverlay={setOverlay} changeSelected={changeSelected} selected={selected}/>
-                        <br></br>
                     </div>
                 ))}
-            <br></br><br></br>
             </div>
         </div>
         </>

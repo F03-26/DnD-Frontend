@@ -15,7 +15,6 @@
     background-color: #020051;
     border: white solid;
     border-radius: 2vh;
-    width: 50vw;
     min-height: 90vh;
 
     text-align: start;
@@ -29,7 +28,7 @@
     font-size: 3vh;
     cursor: pointer;
 
-    width: 45vw;
+    width: 50vw;
     height: 8vh;
 }
 
@@ -48,7 +47,7 @@
     cursor: pointer;
     transform: scale(1.05);
 
-    width: 45vw;
+    width: 50vw;
     height: 8vh;
 }
 
