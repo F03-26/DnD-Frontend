@@ -1,0 +1,85 @@
+.mainpage-body{
+    text-align: center;
+}
+
+.mainpage-title{
+    font-size: 8vh;
+}
+
+.mainpage-subtitle{
+    font-size: 4vh;
+}
+
+.mainpage-grid{
+    display: grid;
+    width: fit-content;
+    margin: 0 auto;
+    margin-bottom: 0;
+    gap: 2rem;
+    grid-template-columns: 20vh 20vh 20vh 20vh;
+    grid-template-rows: 20vh 20vh 20vh;
+    z-index: 4;
+}
+
+.mainpage-button{
+    background-color: #020051;
+    border: white solid;
+    border-width: 2px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    overflow: hidden;
+}
+
+.mainpage-button:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    transform: scale(1.1);
+    box-shadow: 1vh 0.5vw black;
+}
+
+.mainpage-button-img{
+    height: 12vh;
+    width: auto;
+}
+
+.mainpage-button-name{
+    font-family: "Jersey 10", sans-serif;
+    font-size: 2vh;
+}
+
+/* Responsive: phones and tablets (landscape) */
+@media (max-width: 900px) {
+    .mainpage-grid {
+        grid-template-columns: repeat(4, 20vh);
+        grid-template-rows: repeat(3, 20vh);
+        gap: 1rem;
+    }
+
+    .mainpage-button {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem;
+        overflow: hidden;
+    }
+
+    .mainpage-button-img {
+        height: 12vh;
+        width: auto;
+        max-width: 100%;
+    }
+
+    .mainpage-button-name {
+        font-size: 2vh;
+        max-width: 100%;
+        overflow: hidden;
+    }
+}

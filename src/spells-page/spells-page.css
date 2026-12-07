@@ -1,0 +1,297 @@
+.spells-page{
+    text-align: center;
+}
+
+.spells-page-title{
+    font-size: 8vh;
+}
+
+.spells-page-view-buttons-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2vh;
+}
+
+.spells-page-view-buttons{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #020051;
+    border-radius: 1vh;
+    border: white solid;
+}
+
+.spells-page-view-buttons:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
+}
+
+.spells-page-view-buttons img{
+    height: 5vh;
+    width: auto;
+}
+
+.spells-page-pagination{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2vh;
+    gap: 1rem;
+}
+
+.spells-page-pagination button{
+    background-color: #020051;
+    color: white;
+    border: 2px white solid;
+    padding: 1vh 2vw;
+    border-radius: 0.2rem;
+    cursor: pointer;
+}
+
+.spells-page-pagination button:hover{
+    background-color: #2781ff;
+    border: 2px yellow solid;
+    box-shadow: 0 0 10px yellow;
+}
+
+.spells-list{
+    border-width: 0.5vh;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+}
+
+.spells-list table {
+    width: 100%;
+    border-spacing: 0.5rem 0.5rem;
+    border-collapse: separate;
+    font-size: 3vh;
+}
+
+.spells-list-item{
+    background-color: #194f99;
+    border: white solid;
+    height: 8vh;
+    cursor: pointer;
+    text-align: center;
+}
+
+.spells-list-item-selected{
+    border: yellow solid;
+    background-color: #2eb000;
+    box-shadow: 0 0 10px yellow;
+    height: 8vh;
+    text-align: center;
+    cursor: pointer;
+}
+
+.spells-list-item-selected:hover{
+    background-color: #55ff00;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
+}
+
+.spells-list-item img{
+    height: 3vh;
+    width: auto;
+}
+
+.spell-category-school{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1vw;
+    font-size: 2vh;
+}
+
+.spell-category-school img{
+    height: 2vh;
+    width: auto;
+}
+
+.spells-list-item-selected img{
+    height: 3vh;
+    width: auto;
+}
+
+.spell-list-item-school{
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.spells-list tr:not(:has(td.spells-list-item-selected)):hover td {
+    border: yellow solid;
+    background-color: #2781ff;
+    box-shadow: 0 0 10px yellow;
+}
+
+.spells-list tr:has(td.spells-list-item-selected):hover td {
+    border: yellow solid;
+    background-color: #55ff00;
+    box-shadow: 0 0 10px yellow;
+}
+
+.spells-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 1rem;
+    padding: 2rem;
+}
+
+.spell-box{
+    background-color: #020051;
+    border: white solid;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    color: white;
+    border-radius: 1vh;
+    padding: 2%;
+}
+
+.spell-box-selected{
+    background-color: #2781ff;
+    border: yellow solid;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    color: white;
+    border-radius: 1vh;
+    padding: 2%;
+    box-shadow: 0 0 10px yellow;
+    transform: scale(1.01);
+}
+
+.spell-box-select-button {
+    cursor: pointer;
+    background-color: #2eb000;
+    color: white;
+    border: 2px white solid;
+    padding: 1vh 2vw;
+    border-radius: 0.2rem;
+    font-size: 2vh;
+}
+
+.spell-box-deselect-button {
+    cursor: pointer;
+    background-color: #a00000;
+    color: white;
+    border: 2px white solid;
+    padding: 1vh 2vw;
+    border-radius: 0.2rem;
+    font-size: 2vh;
+}
+
+.spell-box-select-button:hover {
+    background-color: #55ff00;
+    border: 2px yellow solid;
+    box-shadow: 0 0 10px yellow;
+    transform: scale(1.05);
+}
+
+.spell-box-deselect-button:hover {
+    background-color: red;
+    border: 2px yellow solid;
+    box-shadow: 0 0 10px yellow;
+    transform: scale(1.05);
+}
+
+.spell-name{
+    font-size: 5vh;
+}
+
+.spell-box p,
+.spell-box-selected p{
+    margin: 0;
+}
+
+.spell-category{
+    font-size: 2vh;
+    font-weight: 1000;
+    color: yellow;
+}
+
+.spell-info{
+    font-size: 2vh;
+    text-align: justify;
+}
+
+.spells-page-search-form{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.spells-page-search-form input{
+    width: 30vw;
+    height: 5vh;
+    border-radius: 0.2rem;
+    padding-left: 0.5rem;
+    border: 2px white solid;
+    font-size: 1rem;
+}
+
+.spells-page-search-button{
+    background-color: #020051;
+    color: white;
+    border: 2px white solid;
+    padding: 1.5vh 2vw;
+    border-radius: 0.2rem;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.spells-page-search-button:hover{
+    background-color: #2781ff;
+    border: 2px yellow solid;
+    box-shadow: 0 0 10px yellow;
+}
+
+.spells-page-class-dropdown{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    z-index: 10;
+    width: max-content;
+    min-width: 120px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.spells-page-class-dropdown button{
+    background-color: #020051;
+    color: white;
+    border: 2px white solid;
+    padding: 1vh 2vw;
+    cursor: pointer;
+    font-size: 1.5rem;
+    text-align: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.spells-page-class-dropdown button img{
+    height: 1.5rem;
+    width: auto;
+}
+
+.spells-page-class-dropdown button:hover{
+    background-color: #2781ff;
+    border: 2px yellow solid;
+    box-shadow: 0 0 10px yellow;
+}

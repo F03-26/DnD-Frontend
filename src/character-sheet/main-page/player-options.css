@@ -1,0 +1,165 @@
+.player-options{
+    position: fixed;
+    bottom: -5%;
+    z-index: 1000;
+    width: 100%;
+    transition: bottom 0.1s ease-in-out;
+}
+
+.player-options:hover{
+    bottom: 0;
+}
+
+.player-options-banner{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    width: 90%;
+    height: 5rem;
+    padding-left: 5%;
+    padding-right: 5%;
+    background-color: #020051;
+    border-top: white solid;
+}
+
+.player-options button{
+    border: white solid;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 3vh;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.player-options-pages-buttons{
+    display: flex;
+    gap: 1rem;
+}
+
+.roll-dice-button{
+    background-color: #020051;
+}
+
+.exit-button{
+    background-color: #9c0202;
+}
+
+.exit-button:hover{
+    background-color: #ff0000;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
+}
+
+.roll-dice-button:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
+}
+
+.roll-dice-modal{
+    background-color: #020051;
+    border: white solid;
+    position: relative;
+    left: 0%;
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1rem;
+    font-size: 3vh;
+}
+
+.roll-dice-modal button{
+    background-color: #020051;
+    color: white;
+    border: white solid;
+    padding: 0.5rem 1rem;
+    border-radius: 3vh;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.roll-dice-modal button:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
+}
+
+.roll-dice-modal-buttons{
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 1rem;
+}
+
+.roll-dice-modal img{
+    height: 5vh;
+    width: auto;
+}
+
+/* Phones: push banner lower, shrink buttons */
+@media (max-width: 700px) {
+    .player-options {
+        bottom: -10%;
+    }
+    .player-options-banner {
+        height: 3.5rem;
+        width: 95%;
+        gap: 0.5rem;
+    }
+    .player-options button {
+        font-size: 0.9rem;
+        padding: 0.3rem 0.6rem;
+    }
+    .sheet-pages-button,
+    .sheet-pages-button-selected {
+        font-size: 0.9rem;
+        padding: 0.3rem 0.6rem;
+    }
+    .roll-dice-modal {
+        font-size: 2vh;
+    }
+    .roll-dice-modal button {
+        font-size: 0.9rem;
+        padding: 0.3rem 0.6rem;
+    }
+    .roll-dice-modal img {
+        height: 3vh;
+    }
+}
+
+/* Tablets landscape: push banner lower, shrink buttons */
+@media (min-width: 701px) and (max-width: 1024px) {
+    .player-options {
+        bottom: 0%;
+    }
+    .player-options-banner {
+        height: 4rem;
+        width: 92%;
+        gap: 0.75rem;
+    }
+    .player-options button {
+        font-size: 1rem;
+        padding: 0.4rem 0.8rem;
+    }
+    .sheet-pages-button,
+    .sheet-pages-button-selected {
+        font-size: 1rem;
+        padding: 0.4rem 0.8rem;
+    }
+    .roll-dice-modal {
+        font-size: 2.5vh;
+    }
+    .roll-dice-modal button {
+        font-size: 1rem;
+        padding: 0.4rem 0.8rem;
+    }
+    .roll-dice-modal img {
+        height: 4vh;
+    }
+}

@@ -1,0 +1,126 @@
+.card-name{
+    border-bottom: white solid;
+    margin-top: 1vh;
+    margin-left: 1vw;
+    margin-right: 1vw;
+}
+
+.card-name-text{
+    font-size: 7vh;
+}
+
+.card-race-class{
+    font-size: 4vh;
+    margin-top: 0.5vh;
+    margin-left: 0.5vw;
+    margin-right: 1vw;
+
+    display: flex;
+    align-items: center;
+}
+
+.card-class-img{
+    height: 5vh;
+    width: auto;
+}
+
+.xp-bar{
+    margin-left: 0.5vw;
+}
+
+.xp-add-button{
+    background-color: #2eb000;
+    border: white solid;
+    border-radius: 1vh;
+    font-size: 1rem;
+    padding: 1%;
+}
+
+.xp-add-button:hover{
+    background-color: #2eb000;
+    border: yellow solid;
+    transform: scale(1.1, 1.1)
+}
+
+.xp-add-button:active{
+    transform: scale(1, 1)
+}
+
+.xp-subtract-button{
+    background-color: #ad0000;
+    border: white solid;
+    border-radius: 1vh;
+    font-size: 1rem;
+    padding: 1%;
+}
+
+.xp-subtract-button:hover{
+    background-color: #ff0000;
+    border: yellow solid;
+    transform: scale(1.1, 1.1)
+}
+
+.xp-subtract-button:active{
+    transform: scale(1, 1)
+}
+
+.xp-buttons{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1vw;
+}
+
+.xp-input-field{
+    border: white solid;
+    width: 5rem;
+    font-size: 3vh;
+    text-align: center;
+}
+
+.xp-buttons input[type=number]::-webkit-outer-spin-button,
+.xp-buttons input[type=number]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.xp-buttons input[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.xp-save-container{
+    display: flex;
+    justify-content: center;
+    gap: 1vw;
+    margin-top: 1vh;
+}
+
+.xp-save-button{
+    background-color: #2eb000;
+    border: white solid;
+    font-size: 1rem;
+    text-align: center;
+    height: 2.5rem;
+    width: 6rem;
+}
+
+.xp-save-button:hover{
+    background-color: #2eb000;
+    border: yellow solid;
+    transform: scale(1.1, 1.1)
+}
+
+.xp-restore-button{
+    background-color: #b79200;
+    border: white solid;
+    font-size: 1rem;
+    text-align: center;
+    height: 2.5rem;
+    width: 6rem;
+}
+
+.xp-restore-button:hover{
+    background-color: #ffff00;
+    border: yellow solid;
+    transform: scale(1.1, 1.1)
+}

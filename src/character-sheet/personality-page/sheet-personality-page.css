@@ -1,0 +1,82 @@
+.sheet-personality-page{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.sheet-personality-section{
+    background-color: #020051;
+    border: white solid;
+    width: 80%;
+    padding: 2%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sheet-personality-alignment-display{
+    display: flex;
+    align-items: center;
+    gap: 1vw;
+    font-size: 2rem;
+}
+
+.sheet-personality-label{
+    color: white;
+    font-size: 4rem;
+    margin-bottom: 2vh;
+}
+
+.sheet-personality-alignment-icon{
+    height: 5vh;
+    width: auto;
+}
+
+.sheet-personality{
+    width: 100%;
+    font-size: 2rem;
+}
+
+.sheet-personality-image{
+    width: 10vw;
+    height: auto;
+}
+
+.sheet-personality-appearance-container{
+    display: flex;
+    align-items: start;
+    gap: 2vw;
+}
+
+@media (max-width: 700px) {
+    .sheet-personality-section {
+        width: 100%;
+        padding: 1%;
+    }
+    .sheet-personality-label {
+        font-size: 2rem;
+    }
+    .sheet-personality-alignment-display {
+        font-size: 1.5rem;
+    }
+    .sheet-personality {
+        font-size: 1.5rem;
+    }
+}
+
+@media (min-width: 701px) and (max-width: 1024px) {
+    .sheet-personality-section {
+        width: 90%;
+    }
+    .sheet-personality-label {
+        font-size: 3rem;
+    }
+    .sheet-personality-alignment-display {
+        font-size: 1.5rem;
+    }
+    .sheet-personality {
+        font-size: 1.5rem;
+    }
+}

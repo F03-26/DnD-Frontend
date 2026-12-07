@@ -1,0 +1,108 @@
+.dice-roll-card{
+    background-color: #020051;
+    border: white solid;
+    border-radius: 2vh;
+    padding: 1rem;
+    width: 30%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes dice-roll-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(720deg); }
+}
+
+.dice-icon.rolling {
+    animation: dice-roll-spin 1s cubic-bezier(0.4, 0.2, 0.2, 1) forwards;
+}
+
+.roll-button{
+    background-color: #020051;
+    border: white solid;
+    border-radius: 1vh;
+    font-size: 5vh;
+    padding: 1rem;
+}
+
+.roll-button:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
+}
+
+.dice-roll-result{
+    font-size: 15vh;
+    text-align: center;
+    height: 17vh;
+    width: 10%;
+    border-bottom: 5px white solid;
+}
+
+.dice-roll-special-result-success{
+    font-size: 8vh;
+    height: 8vh;
+    color: rgb(0, 255, 0);
+}
+
+.dice-roll-special-result-failure{
+    font-size: 8vh;
+    height: 8vh;
+    color: red;
+}
+
+.dice-icon {
+    height: 10vh;
+    width: auto;
+}
+
+@media (max-width: 700px) {
+    .dice-roll-card {
+        width: 80%;
+        padding: 0.5rem;
+    }
+    .roll-button {
+        font-size: 2vh;
+        padding: 0.5rem;
+    }
+    .dice-roll-result {
+        font-size: 6vh;
+        height: 7vh;
+        width: 15%;
+    }
+    .dice-roll-special-result-success,
+    .dice-roll-special-result-failure {
+        font-size: 3vh;
+        height: 3vh;
+    }
+    .dice-icon {
+        height: 5vh;
+    }
+}
+
+@media (min-width: 701px) and (max-width: 1024px) {
+    .dice-roll-card {
+        width: 50%;
+        padding: 0.75rem;
+    }
+    .roll-button {
+        font-size: 3vh;
+        padding: 0.75rem;
+    }
+    .dice-roll-result {
+        font-size: 8vh;
+        height: 9vh;
+        width: 12%;
+    }
+    .dice-roll-special-result-success,
+    .dice-roll-special-result-failure {
+        font-size: 4vh;
+        height: 4vh;
+    }
+    .dice-icon {
+        height: 7vh;
+    }
+}

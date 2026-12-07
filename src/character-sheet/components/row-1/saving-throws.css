@@ -1,0 +1,54 @@
+.card-name-2{
+    margin-top: 1vh;
+    margin-left: 1vw;
+    margin-right: 1vw;
+}
+
+.card-name-small-text{
+    font-size: 4vh;
+    text-align:center;
+}
+
+.saving-throws-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.success-container{
+    display: flex;
+    gap: 1vw;
+    margin-top: 2vh;
+}
+
+.mark-text-faded{
+    font-size: 5.3vh;
+    position: relative;
+    left: 0.5vw;
+    bottom: 2vh;
+    cursor: pointer;
+    color: rgb(255, 255, 255, 0.5);
+}
+
+.mark-text{
+    font-size: 5.3vh;
+    position: relative;
+    left: 0.5vw;
+    bottom: 2vh;
+    cursor: pointer;
+}
+
+.success{
+    border: white solid;
+    width: 4vh;
+    height: 4vh;
+    background-color: #2eb000;
+    cursor: pointer;
+}
+
+.failure{
+    border: white solid;
+    width: 4vh;
+    height: 4vh;
+    background-color: #ff4d53;
+}

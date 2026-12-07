@@ -1,0 +1,136 @@
+.attacks-card-content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.attacks-card-title{
+    font-size: 5vh;
+    text-align: center;
+    margin-bottom: 2vh;
+
+    width: 100%;
+    border-bottom: white solid;
+}
+
+.attacks-table{
+    width: 100%;
+    overflow-y: scroll;
+}
+
+.gear-card-table-container{
+    width: 100%;
+    overflow-y: auto;
+}
+
+.attacks-table-header{
+    display: flex;
+    justify-content: space-between;
+    background-color: #020051;
+    color: white;
+    padding: 0.5vh 0.5vw;
+    font-size: 4vh;
+}
+
+.attacks-list-item{
+    background-color: #2781ff;
+    border: white solid;
+    font-size: 3vh;
+    padding-left: 0.5vw;
+    cursor: pointer;
+}
+
+.names-column{
+    width: 10%;
+}
+
+.ranges-column{
+    width: 20%;
+}
+
+.bonus-column{
+    width: 10%;
+}
+
+.damage-column{
+    width: 30%;
+}
+
+.properties-column{
+    width: 30%;
+}
+
+.attacks-list-die{
+    display: flex;
+    align-items: center;
+    gap: 0.5vw;
+}
+
+.attacks-list-img{
+    width: 3vh;
+    height: 3vh;
+}
+
+.attacks-card-textarea-title{
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 2.5vh;
+    margin-bottom: 1vh;
+}
+
+.attacks-list-buttons{
+    display: flex;
+    gap: 1rem;
+}
+
+.attacks-list-add-button{
+    background-color: #2eb000;
+    border: white solid;
+    font-size: 1rem;
+    text-align: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.attacks-list-add-button:hover{
+    background-color: #55ff00;
+    border: yellow solid;
+    transform: scale(1.05);
+}
+
+.attacks-list-delete-button{
+    background-color: #9c0202;
+    border: white solid;
+    font-size: 1rem;
+    text-align: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.attacks-list-delete-button:hover{
+    background-color: #ff0000;
+    border: yellow solid;
+    transform: scale(1.05);
+}
+
+.attacks-list-reset-button{
+    background-color: #b79200;
+    border: white solid;
+    font-size: 1rem;
+    text-align: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.attacks-list-reset-button:hover{
+    background-color: #ffcc00;
+    border: yellow solid;
+    transform: scale(1.05);
+}

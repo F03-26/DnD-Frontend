@@ -1,0 +1,39 @@
+.card-name-3{
+    display: flex;
+    flex-direction: column;
+    gap: 0vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.armor-name-text{
+    font-size: 4vh;
+    text-align: center;
+    margin-top: 1vh;
+}
+
+.armor-class-text{
+    font-size: 4rem;
+    text-align: center;
+}
+
+.armor-class-content{
+    display: flex;
+    gap: 0.5vw;
+    justify-content: center;
+    align-items: center;
+    border: white solid;
+    width: 50%;
+    background-color: #194f99;
+}
+
+.armor-class-content:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    transform: scale(1.1);
+}
+
+.armor-icon{
+    height: 4rem;
+    width: auto;
+}

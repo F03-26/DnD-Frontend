@@ -1,0 +1,48 @@
+.tools-card{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.tools-card-title{
+    font-size: 5vh;
+    text-align: center;
+    margin-bottom: 2vh;
+
+    width: 100%;
+    border-bottom: white solid;
+}
+
+.tools-table{
+    width: 100%;
+    overflow-y: scroll;
+}
+
+.tools-list-header{
+    background-color: #020051;
+    color: white;
+    padding: 0.5vh 0.5vw;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.tools-card-list-item{
+    background-color: #2781ff;
+    border: white solid;
+    font-size: 3vh;
+    padding-left: 0.5vw;
+    cursor: pointer;
+}
+
+.tools-list-item-ability{
+    display: flex;
+    align-items: center;
+    gap: 0.5vw;
+}
+
+.tools-list-icon{
+    height: 1.3rem;
+    width: auto;
+}
