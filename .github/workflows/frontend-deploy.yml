@@ -51,11 +51,15 @@ jobs:
         env:
           VITE_API_URL: ${{ vars.VITE_API_URL }}
 
-      - name: Verificar que no queden referencias a localhost
+      - name: Verificar la URL de la API en el build
         run: |
-          if grep -rq "localhost" "$BUILD_DIR"; then
-            echo "!! El build contiene referencias a localhost"
-            grep -rl "localhost" "$BUILD_DIR" | head
+          if ! grep -rq "api.creador-de-personajes-ttrpg.cl" "$BUILD_DIR"; then
+            echo "!! El build no contiene la URL de la API de producción (¿falta VITE_API_URL?)"
+            exit 1
+          fi
+          if grep -rEq "localhost:[0-9]+" "$BUILD_DIR"; then
+            echo "!! El build apunta a una URL local con puerto"
+            grep -rEo ".{40}localhost:[0-9]+.{40}" "$BUILD_DIR" | head
             exit 1
           fi
 
