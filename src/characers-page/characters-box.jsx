@@ -11,6 +11,8 @@ import SorcererIcon from "../assets/classes-icons/sorcerer-icon.png"
 import WarlockIcon from "../assets/classes-icons/warlock-icon.png"
 import WizardIcon from "../assets/classes-icons/wizard-icon.png"
 
+import NoImageIcon from "../assets/main-page-icons/create-character-icon.png"
+
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
@@ -63,7 +65,7 @@ function CharactersBox({ character }){
                         <img src={icon_dict[character.Class.name]} className="characters-box-button-image"/>
                     </div>
                 </div>
-                <img src={character.image_url} className="characters-box-image"></img>
+                <img src={character.image_url || NoImageIcon} className="characters-box-image"></img>
             </div>
             
             <br></br>

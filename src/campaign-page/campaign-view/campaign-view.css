@@ -1,0 +1,100 @@
+.campaign-view{
+    text-align: center;
+    padding: 2vw;
+}
+
+.campaign-view-body{
+    display: flex;
+    gap: 2vw;
+}
+
+.campaign-view-players{
+    display: flex;
+    flex-direction: column;
+    width: 20vw
+}
+
+.campaign-view-content{
+    display: flex;
+    flex-direction: column;
+    width: 70vw;
+}
+
+.campaign-view h1{
+    font-size: 7vh;
+    font-weight: 100;
+}
+
+.campaign-view p {
+    font-size: 2vh;
+    text-align: justify;
+    font-weight: 100;
+}
+
+.campaign-view span {
+    font-size: 2vh;
+    text-align: justify;
+    font-weight: 100;
+}
+
+.campaign-view-players-list{
+    font-size: 2vh;
+    text-align: left;
+}
+
+.campaign-view-players-box{
+  background-color: #020051;
+  border: white solid;
+  border-width: 2px;
+  padding: 1vw;
+  margin-bottom: 2vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 1vw;
+}
+
+.campaign-view-players-box img{
+    height: 2vh;
+    width: auto;
+}
+
+.campaign-view-logs{
+    background-color: #020051;
+    border: white solid;
+    border-width: 2px;
+    padding: 1vw;
+    margin-bottom: 2vh;
+    height: 40vh;
+    overflow-y: scroll;
+}
+
+.campaign-view-logs-input{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1vw;
+}
+
+.campaign-view-logs-input input{
+    width: 80vw;
+    height: 3vh;
+    border: white solid;
+}
+
+.campaign-view-logs-input button{
+    width: 5vw;
+    height: 3vh;
+    font-size: 2vh;
+    background-color: #020051;
+    border: white solid;
+}
+
+.campaign-view-logs-input button:hover{
+    background-color: #2781ff;
+    border: yellow solid;
+    box-shadow: 0 0 10px yellow;
+    border-width: 2px;
+    transform: scale(1.1);
+}

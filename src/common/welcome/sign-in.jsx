@@ -75,7 +75,7 @@ function SignIn(){
                 <br></br>
                 <div className="center">
                     <label htmlFor="password" className="signin-label">Contraseña: </label>
-                    <input type="password" id="password" name="password" value={password} onChange={e => setPassWord(e.target.value)} className="signin-field"></input>
+                    <input type="password" id="password" name="password" value={password} onChange={e => setPassWord(e.target.value)} className="signin-field" maxLength="16" minLength="6"></input>
                 </div>
                 <br></br>
                 {error !== '' &&

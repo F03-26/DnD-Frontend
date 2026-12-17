@@ -1,12 +1,10 @@
-import axios from 'axios';
 import { useNavigate } from "react-router-dom";
-import { useState, useContext } from "react";
-import AuthContext from "../../auth/AuthContext"
+import { useState } from "react";
+import { useAuth } from "../../auth/AuthContext";
 import AuthLoading from './auth-loading';
 
 function SignUp(){
-
-    const {setToken, setUsername, setId} = useContext(AuthContext);
+    const { login, register } = useAuth();
 
     const [username, setUser] = useState('');
     const [email, setEmail] = useState('');
@@ -18,8 +16,6 @@ function SignUp(){
     const [isLoading, setIsLoading] = useState(false);
 
     const navigate = useNavigate();
-
-    const apiUrl = import.meta.env.VITE_API_URL;
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -33,13 +29,7 @@ function SignUp(){
 
     async function handleSignup(){
         try{
-            const response = await axios.post(`${apiUrl}/signup`, {
-                username,
-                email,
-                password,
-                role: "client"
-            });
-            console.log(response);
+            await register({username: username, email: email, password: password});
             setError('');
             await handleLogin();
         }
@@ -52,24 +42,8 @@ function SignUp(){
     }
 
     async function handleLogin() {
-        try{
-            const response = await axios.post(`${apiUrl}/login`, {
-                email,
-                password
-            });
-            const access_token = response.data.access_token;
-            setToken(access_token);
-            setId(response.data.id);
-            setUsername(response.data.username);
-            navigate('/home');
-        }
-        catch(error){
-            console.error(error);
-            setError(getErrorMessage(error));
-        }
-        finally{
-            setIsLoading(false);
-        }
+        login({ email: email, password: password });
+        navigate('/home');
     }
 
     function validateForm() {
@@ -97,8 +71,11 @@ function SignUp(){
             if(error.message === "Network Error"){
                 return "Error de red. Por favor, verifica tu conexión.";
             }
+            else if(error.response?.data?.message === "The user already exists."){
+                return "El usuario ya existe. Por favor, elige otro nombre de usuario.";
+            }
             else{
-                return "Error al crear la cuenta";
+                return "Error al crear la cuenta. Por favor, inténtalo de nuevo más tarde.";
             }
         }
     }
@@ -127,13 +104,13 @@ function SignUp(){
                         <div>
                             <label htmlFor="password" className="signin-label">Contraseña: </label>
                             <br></br>
-                            <input type="password" id="password" name="password" value={password} onChange={e => setPassWord(e.target.value)} className="signin-field"></input>
+                            <input type="password" id="password" name="password" value={password} onChange={e => setPassWord(e.target.value)} className="signin-field" maxLength="16" minLength="6"></input>
                         </div>
                         <br></br>
                         <div>
                             <label htmlFor="confirmPassword" className="signin-label">Confirmar Contraseña: </label>
                             <br></br>
-                            <input type="password" id="confirmPassword" name="confirmPassword" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} className="signin-field"></input>
+                            <input type="password" id="confirmPassword" name="confirmPassword" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} className="signin-field" maxLength="16" minLength="6"></input>
                         </div>
                     </div>
                     <br></br>
