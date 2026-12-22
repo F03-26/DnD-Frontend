@@ -10,6 +10,7 @@ import WeaponsIcon from "../assets/weapons-icons/martial-weapons.png"
 import ArmorsIcon from "../assets/armor-icons/heavy-armor-icon.png"
 import ToolsIcon from "../assets/main-page-icons/tools-icon.png";
 import FeatsIcon from "../assets/main-page-icons/feats-icon.png"
+import CampaignsIcon from "../assets/main-page-icons/campaign-icon.png"
 import CloseSession from "../assets/main-page-icons/exit-export.png"
 
 function MainPage(){
@@ -26,6 +27,7 @@ function MainPage(){
                 <div className="mainpage-grid">
                     <MainPageButton title={"Crear Personaje"} img={CreateCharacter} redirect={"/create-character"} />
                     <MainPageButton title={"Ver Personajes"} img={ShowCharacters} redirect={"/characters-page"} />
+                    <MainPageButton title={"Menú de Campañas"} img={CampaignsIcon} redirect={"/campaigns"} />
                     <MainPageButton title={"Ver Conjuros"} img={SpellsIcon} redirect={"/spells"} />
                     <MainPageButton title={"Ver Objetos"} img={GearsIcon} redirect={"/gears"} />
                     <MainPageButton title={"Ver Clases"} img={ClassesIcon} redirect={"/classes"} />

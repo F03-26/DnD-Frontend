@@ -12,6 +12,7 @@ import WeaponsPage from "../weapons-page/weapons-page";
 import ArmorPage from "../armor-page/armor-page";
 import FeatsPage from "../feats-page/feats-page";
 import ToolsPage from "../tools-page/tools-page.jsx";
+import CampaignView from "../campaign-page/campaign-view/campaign-view.jsx";
 import SignUp from "./welcome/sign-up";
 import UnauthorizedPage from "../unauthorized-page/unauthorized-page.jsx";
 import Navbar from "./navbar/Navbar.jsx";
@@ -40,6 +41,7 @@ function Routing(){
                 <Route path={"/tools"} element={<ToolsPage />} />
                 <Route path={"/campaigns"} element={<CampaignPage />} />
                 <Route path={"/character-sheet/:id"} element={<CharacterSheet />} />
+                <Route path={"/campaign-view/:id"} element={<CampaignView />} />
             </Routes>
             </div>
             

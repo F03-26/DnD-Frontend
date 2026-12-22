@@ -84,6 +84,14 @@ label{
   margin-top: 12vh;
 }
 
+.box{
+  background-color: #020051;
+  border: white solid;
+  border-width: 2px;
+  padding: 1vw;
+  margin-bottom: 2vh;
+}
+
 @media (max-width: 900px) {
   .routing-container{
     width: 100%;

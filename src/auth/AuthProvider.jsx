@@ -81,7 +81,7 @@ function AuthProvider({children}){
     }
 
     async function register(credentials){
-        const res = await api.post('/register', credentials);
+        const res = await api.post('/signup', credentials);
         let t = res.data?.token;
         let u = res.data?.user;
         let i = res.data?.id;
@@ -90,7 +90,7 @@ function AuthProvider({children}){
     }
 
     return(
-        <AuthContext.Provider value={{logout, login, register, username, id}}>
+        <AuthContext.Provider value={{logout, login, register, username, id, token}}>
             {children}
         </AuthContext.Provider>
     )
